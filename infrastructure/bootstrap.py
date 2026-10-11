@@ -250,18 +250,28 @@ async def setup_dependencies(bot: Any) -> None:
       4. bootstrap_features — Feature use cases + external adapters
 
     FIX M-5: I/O resources tracked and closed in reverse order on failure.
-    L-020: Double-init protection — warns when re-wiring.
+    L-020: Double-init protection — idempotent when wiring is requested twice.
     """
     from infrastructure.bootstrap_auth import setup_auth
     from infrastructure.bootstrap_core import setup_core
     from infrastructure.bootstrap_features import setup_features
     from infrastructure.bootstrap_repos import setup_repositories
 
-    # Double-init protection
-    if hasattr(bot, "_di_container"):
+    # Double-init protection.
+    #
+    # FakeBot / DepsBot create an *empty* ``_di_container`` in ``__init__``, so
+    # the mere presence of that attribute cannot distinguish "never wired" from
+    # "already wired" — the previous ``hasattr`` check therefore warned on the
+    # very first wiring and would silently re-register (punq overwrites on
+    # duplicate keys) on a genuine second call, leaking the previous Redis
+    # client, HTTP session and DB engine.  Track wiring with a dedicated flag
+    # and make re-wiring a no-op so resources are never duplicated/overwritten.
+    if getattr(bot, "_di_wired", False):
         logger.warning(
-            "[Bootstrap] Container already wired — re-wiring may overwrite existing registrations.",
+            "[Bootstrap] Container already wired — skipping re-wiring to avoid "
+            "overwriting registrations and leaking I/O resources.",
         )
+        return
 
     logger.info("[Bootstrap] ── Starting dependency wiring ──────────────────")
 
@@ -310,6 +320,7 @@ async def setup_dependencies(bot: Any) -> None:
             file_storage=core.file_storage,
         )
 
+        bot._di_wired = True
         logger.info("[Bootstrap] ── Dependency wiring complete ──")
 
     except Exception as exc:

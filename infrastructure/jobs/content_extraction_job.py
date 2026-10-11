@@ -92,7 +92,7 @@ def _extract_text_from_pdf(file_path: str) -> tuple[list[str], list[Chapter]]:
                 paragraphs.append(current_paragraph)
 
         doc.close()
-    except OSError as exc:
+    except Exception as exc:
         logger.warning("[ContentExtraction] PDF extraction failed for %s: %s", file_path, exc)
 
     return paragraphs, chapters
@@ -155,7 +155,7 @@ def _extract_text_from_epub(file_path: str) -> tuple[list[str], list[Chapter]]:
                 paragraphs.append(current_paragraph)
 
         doc.close()
-    except OSError as exc:
+    except Exception as exc:
         logger.warning("[ContentExtraction] EPUB extraction failed for %s: %s", file_path, exc)
 
     return paragraphs, chapters
@@ -252,7 +252,7 @@ async def _extract_content(
         )
         return True
 
-    except OSError as exc:
+    except Exception as exc:
         logger.error(
             "[ContentExtraction] Unexpected error for book_id=%s: %s",
             book_id,
@@ -265,7 +265,7 @@ async def _extract_content(
         if tmp_path:
             try:
                 os.unlink(tmp_path)
-            except OSError as exc:
+            except Exception as exc:
                 logger.debug("[ContentExtraction] Failed to remove temp file %s: %s", tmp_path, exc)
 
 
@@ -329,7 +329,7 @@ async def run_content_extraction_loop(
         except asyncio.CancelledError:
             logger.info("[ContentExtraction] Loop cancelled — exiting.")
             raise
-        except OSError as exc:
+        except Exception as exc:
             consecutive_errors += 1
             consecutive_successes = 0
             logger.error(
@@ -379,7 +379,7 @@ async def _find_books_needing_extraction(
             )
             for row in rows:
                 results.append((str(row.id), row.file_url))
-    except OSError as exc:
+    except Exception as exc:
         logger.error("[ContentExtraction] Failed to query books: %s", exc)
 
     return results

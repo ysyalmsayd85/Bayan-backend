@@ -8,16 +8,17 @@ archive/README.md. Archive bodies are frozen history and intentionally excluded
 
 Exit 0 = all links resolve. Exit 1 = list offenders.
 """
+
 from __future__ import annotations
 
 import re
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LINK = re.compile(r"\[[^\]]*\]\(([^)#\s][^)\s]*)")
 
-SCOPE = sorted((ROOT / "docs").rglob("*.md")) + [
+SCOPE = [
+    *sorted((ROOT / "docs").rglob("*.md")),
     ROOT / "archive" / "plans" / "SYSTEM_DOCUMENTATION_AUDIT_AND_RECREATION_PLAN.md",
     ROOT / "archive" / "README.md",
 ]

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
@@ -51,6 +52,29 @@ class TestInitSentry:
         init_sentry(dsn="https://key@o0.ingest.sentry.io/123")
         call_kwargs = mock_sdk.init.call_args[1]
         assert call_kwargs["environment"] == "ci"
+
+    @patch("shared.sentry.sentry_sdk")
+    def test_dsn_falls_back_to_settings(self, mock_sdk) -> None:
+        # The worker/bot entrypoints call init_sentry() without a DSN and never
+        # load .env; a DSN configured only in .env must still be picked up.
+        fake_settings = SimpleNamespace(
+            SENTRY_DSN="https://key@o0.ingest.sentry.io/999",
+            SENTRY_ENVIRONMENT="production",
+        )
+        with patch("config.settings.get_settings", return_value=fake_settings):
+            init_sentry()
+        mock_sdk.init.assert_called_once()
+        call_kwargs = mock_sdk.init.call_args[1]
+        assert call_kwargs["dsn"] == "https://key@o0.ingest.sentry.io/999"
+        assert call_kwargs["environment"] == "production"
+
+    @patch("shared.sentry.sentry_sdk")
+    def test_settings_fallback_failure_is_non_fatal(self, mock_sdk, caplog) -> None:
+        caplog.set_level("INFO")
+        with patch("config.settings.get_settings", side_effect=RuntimeError("no env")):
+            init_sentry()
+        mock_sdk.init.assert_not_called()
+        assert "SENTRY_DSN not set" in caplog.text
 
     @patch("shared.sentry.sentry_sdk")
     def test_service_tag_set(self, mock_sdk, caplog: pytest.LogCaptureFixture) -> None:
@@ -105,6 +129,11 @@ class TestPiiScrubbing:
     def test_sensitive_keys_are_lowercase(self) -> None:
         assert frozenset(k.lower() for k in _PII_SENSITIVE_KEYS) == _PII_SENSITIVE_KEYS
         assert "email" in _PII_SENSITIVE_KEYS
+
+    def test_api_and_encryption_keys_are_scrubbed(self) -> None:
+        for key in ("api_key", "client_secret", "encryption_key", "totp_secret", "private_key"):
+            assert key in _PII_SENSITIVE_KEYS
+            assert _scrub_dict({key: "leak"}) == {key: "[FILTERED]"}
 
 
 class TestSentryShutdown:

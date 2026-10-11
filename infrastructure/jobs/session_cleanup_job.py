@@ -90,7 +90,7 @@ async def run_session_cleanup_loop(
                     logger.error("[SessionCleanup] cleanup failed: %s", err)
         except asyncio.CancelledError:
             raise
-        except OSError:
+        except Exception:
             logger.exception(
                 "[SessionCleanup] Unexpected error — continuing …",
             )

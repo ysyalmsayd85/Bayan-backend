@@ -23,6 +23,34 @@ logger = logging.getLogger(__name__)
 # same value the server-default would produce.
 DEFAULT_TENANT = "00000000000000000000000000000000"
 
+# Fixed key for the transaction-scoped advisory lock that serialises concurrent
+# seeding.  Chosen arbitrarily but stable so every process contends on the same
+# lock; the value only needs to be unique within this application's keyspace.
+_SEED_ADVISORY_LOCK_KEY = 0x5BA7A9E0D
+
+
+async def _acquire_seed_lock(session: AsyncSession) -> None:
+    """Serialise concurrent RBAC seeding on PostgreSQL.
+
+    API workers, the bot and the worker all seed at boot.  Without a lock the
+    ``DELETE``/re-insert of ``role_permissions`` in overlapping transactions can
+    interleave and deadlock.  ``pg_advisory_xact_lock`` is released
+    automatically when the surrounding transaction ends (commit/rollback below),
+    so it cannot leak.  On non-PostgreSQL backends (e.g. SQLite in tests) this
+    is a no-op.
+    """
+    try:
+        dialect = session.get_bind().dialect.name
+    except Exception:  # pragma: no cover — unbound session
+        return
+    if dialect != "postgresql":
+        return
+    await session.execute(
+        text("SELECT pg_advisory_xact_lock(:key)"),
+        {"key": _SEED_ADVISORY_LOCK_KEY},
+    )
+
+
 # ── Permission catalogue ──────────────────────────────────────────────────────
 
 PERMISSION_DEFINITIONS: list[dict[str, str]] = [
@@ -135,6 +163,7 @@ async def seed_rbac(session: AsyncSession) -> list[dict]:
 
     Idempotent — rows are skipped if their slug/code already exists.
     """
+    await _acquire_seed_lock(session)
     logger.info("[SeedRBAC] Seeding permissions …")
     inserted_permissions: dict[str, int] = {}
 

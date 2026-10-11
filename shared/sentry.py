@@ -38,12 +38,25 @@ _PII_SENSITIVE_KEYS: frozenset[str] = frozenset(
         "phone_number",
         "ip_address",
         "password",
+        "password_hash",
+        "hashed_password",
         "token",
         "access_token",
         "refresh_token",
         "authorization",
+        "api_key",
+        "x-api-key",
+        "secret",
+        "client_secret",
+        "secret_key",
+        "encryption_key",
+        "private_key",
         "totp",
+        "totp_secret",
         "recovery_code",
+        "recovery_codes",
+        "cookie",
+        "set-cookie",
     }
 )
 
@@ -113,6 +126,25 @@ def init_sentry(
     import os
 
     effective_dsn = dsn or os.environ.get("SENTRY_DSN", "")
+    env = environment or os.environ.get("SENTRY_ENVIRONMENT", "")
+
+    # Fall back to the central Settings singleton.  The worker and bot
+    # entrypoints call ``init_sentry()`` without a DSN and never load ``.env``,
+    # so a DSN configured only in ``.env`` used to leave those services
+    # untracked while the API — which passes ``settings.SENTRY_DSN``
+    # explicitly — reported errors normally.  ``get_settings`` is imported
+    # lazily to avoid a config<->shared import cycle and guarded because it
+    # requires other env (e.g. DATABASE_URL) that may be absent in tests.
+    if not effective_dsn or not env:
+        try:
+            from config.settings import get_settings
+
+            _settings = get_settings()
+            effective_dsn = effective_dsn or (_settings.SENTRY_DSN or "")
+            env = env or (_settings.SENTRY_ENVIRONMENT or "")
+        except Exception as exc:
+            logger.debug("[Sentry] Settings fallback unavailable (%s) — using env only.", exc)
+
     if not effective_dsn:
         logger.info("[Sentry] SENTRY_DSN not set — error tracking disabled.")
         return
@@ -121,7 +153,7 @@ def init_sentry(
         logger.warning("[Sentry] sentry-sdk not installed — error tracking disabled.")
         return
 
-    env = environment or os.environ.get("SENTRY_ENVIRONMENT", "development")
+    env = env or "development"
 
     sentry_sdk.init(
         dsn=effective_dsn,

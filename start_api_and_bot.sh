@@ -105,34 +105,66 @@ cleanup() {
 }
 trap cleanup INT TERM
 
-# Wait for either process to exit; if it's the API, exit non-zero
-if [ "$_BOT_DISABLED" = "false" ] && [ "$_WORKER_DISABLED" = "false" ]; then
-    wait -n "$API_PID" "$BOT_PID" "$WORKER_PID" 2>/dev/null || true
-elif [ "$_BOT_DISABLED" = "false" ]; then
-    wait -n "$API_PID" "$BOT_PID" 2>/dev/null || true
-elif [ "$_WORKER_DISABLED" = "false" ]; then
-    wait -n "$API_PID" "$WORKER_PID" 2>/dev/null || true
-else
-    wait "$API_PID" 2>/dev/null || true
-fi
-EXIT_CODE=$?
+# ── Supervision loop ────────────────────────────────────────────────────────
+# `wait -n` returns the exit status of the first child that terminates, but the
+# old `wait -n ... || true` reduced it to 0 every time — so a crashed worker was
+# logged as a clean "code=0" exit and never brought back. Capture the real
+# status, treat a dead API as fatal (non-zero), and restart dead sidecars.
+restart_sidecar() {
+    case "$1" in
+        bot)
+            HEALTH_PORT=8081 uv run python -m entrypoints.bot_main &
+            BOT_PID=$!
+            echo "[start] Bot health server restarted (PID=$BOT_PID)."
+            ;;
+        worker)
+            uv run python -m entrypoints.worker_main &
+            WORKER_PID=$!
+            echo "[start] Worker restarted (PID=$WORKER_PID)."
+            ;;
+    esac
+}
 
-if ! kill -0 "$API_PID" 2>/dev/null; then
-    echo "[start] FATAL: API process exited (code=$EXIT_CODE) — stopping container." >&2
+while true; do
+    _pids=("$API_PID")
     if [ "$_BOT_DISABLED" = "false" ]; then
-        kill -TERM "$BOT_PID" 2>/dev/null || true
+        _pids+=("$BOT_PID")
     fi
     if [ "$_WORKER_DISABLED" = "false" ]; then
-        kill -TERM "$WORKER_PID" 2>/dev/null || true
+        _pids+=("$WORKER_PID")
     fi
-    exit "${EXIT_CODE:-1}"
-fi
 
-# If a sidecar exited, keep the API running (non-fatal)
-if [ "$_BOT_DISABLED" = "false" ] && ! kill -0 "$BOT_PID" 2>/dev/null; then
-    echo "[start] Bot health server exited (code=$EXIT_CODE) — API continues."
-fi
-if [ "$_WORKER_DISABLED" = "false" ] && ! kill -0 "$WORKER_PID" 2>/dev/null; then
-    echo "[start] Worker exited (code=$EXIT_CODE) — API continues."
-fi
-wait "$API_PID" 2>/dev/null || true
+    _status=0
+    wait -n "${_pids[@]}" || _status=$?
+
+    # A dead API is fatal: stop the container so Railway restarts it.
+    if ! kill -0 "$API_PID" 2>/dev/null; then
+        echo "[start] FATAL: API process exited (code=$_status) — stopping container." >&2
+        if [ "$_BOT_DISABLED" = "false" ]; then
+            kill -TERM "$BOT_PID" 2>/dev/null || true
+            wait "$BOT_PID" 2>/dev/null || true
+        fi
+        if [ "$_WORKER_DISABLED" = "false" ]; then
+            kill -TERM "$WORKER_PID" 2>/dev/null || true
+            wait "$WORKER_PID" 2>/dev/null || true
+        fi
+        # Never report success for an API that died without a shutdown signal.
+        if [ "$_status" -eq 0 ]; then
+            _status=1
+        fi
+        exit "$_status"
+    fi
+
+    # Sidecars are non-fatal but must be brought back; a persistent daemon that
+    # silently dies means jobs are never processed.
+    if [ "$_BOT_DISABLED" = "false" ] && ! kill -0 "$BOT_PID" 2>/dev/null; then
+        echo "[start] Bot health server exited (code=$_status) — restarting in 2s." >&2
+        sleep 2
+        restart_sidecar bot
+    fi
+    if [ "$_WORKER_DISABLED" = "false" ] && ! kill -0 "$WORKER_PID" 2>/dev/null; then
+        echo "[start] Worker exited (code=$_status) — restarting in 2s." >&2
+        sleep 2
+        restart_sidecar worker
+    fi
+done

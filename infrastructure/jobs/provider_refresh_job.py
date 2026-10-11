@@ -95,7 +95,7 @@ async def run_provider_refresh_loop(
                     logger.error("[ProviderRefresh] refresh failed: %s", err)
         except asyncio.CancelledError:
             raise
-        except OSError:
+        except Exception:
             logger.exception(
                 "[ProviderRefresh] Unexpected error — continuing …",
             )

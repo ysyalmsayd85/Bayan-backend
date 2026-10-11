@@ -11,7 +11,7 @@ from __future__ import annotations
 import os
 from functools import lru_cache
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -167,6 +167,15 @@ class AuthSettings(BaseSettings):
         description="Password/token hashing algorithm (argon2 or bcrypt).",
     )
 
+    # ── Environment ───────────────────────────────────────────
+    ENVIRONMENT: str = Field(
+        default="development",
+        description=(
+            'Runtime environment: "development" or "production".  Used to '
+            "enable production-only requirements (e.g. a real TOTP key)."
+        ),
+    )
+
     # ── TOTP Encryption ───────────────────────────────────────
     TOTP_ENCRYPTION_KEY: str = Field(
         default="",
@@ -174,17 +183,41 @@ class AuthSettings(BaseSettings):
         "If empty, falls back to base64 encoding (insecure, for migration only).",
     )
 
-    @field_validator("TOTP_ENCRYPTION_KEY")
-    @classmethod
-    def totp_encryption_key_required_in_production(cls, v: str) -> str:
-        import os
+    @model_validator(mode="after")
+    def totp_encryption_key_valid(self) -> AuthSettings:
+        """Validate ``TOTP_ENCRYPTION_KEY`` shape and production requirement.
 
-        if os.environ.get("ENVIRONMENT", "").lower() == "production" and not v:
+        Reading ``ENVIRONMENT`` as a declared field (instead of the previous
+        ``os.environ`` peek from a ``field_validator``) means the production
+        check also honours values supplied via ``.env`` / ``BAYAN_ENV_FILE``,
+        not just the raw process environment.
+
+        An invalid key is rejected loudly rather than silently downgraded:
+        ``TotpEncryptor`` used to fall back to plain base64 when the key was
+        not valid hex, which would store TOTP secrets unprotected while the
+        operator believed AES-256-GCM was in effect.
+        """
+        key = self.TOTP_ENCRYPTION_KEY.strip()
+        if not key:
+            if self.ENVIRONMENT.lower() == "production":
+                raise ValueError(
+                    "TOTP_ENCRYPTION_KEY must be set in production. "
+                    "Without it, TOTP secrets are stored with only base64 encoding (insecure)."
+                )
+            return self
+        try:
+            raw = bytes.fromhex(key)
+        except ValueError as exc:
             raise ValueError(
-                "TOTP_ENCRYPTION_KEY must be set in production. "
-                "Without it, TOTP secrets are stored with only base64 encoding (insecure)."
+                "TOTP_ENCRYPTION_KEY must be 64 hexadecimal characters (32 bytes). "
+                'Generate one with: python -c "import secrets; print(secrets.token_hex(32))"'
+            ) from exc
+        if len(raw) != 32:
+            raise ValueError(
+                f"TOTP_ENCRYPTION_KEY must decode to exactly 32 bytes, got {len(raw)}. "
+                'Generate one with: python -c "import secrets; print(secrets.token_hex(32))"'
             )
-        return v
+        return self
 
     # ── Email ──────────────────────────────────────────────────
     SMTP_HOST: str | None = Field(

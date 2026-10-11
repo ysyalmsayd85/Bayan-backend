@@ -96,7 +96,7 @@ async def run_account_purge_loop(
                     logger.error("[AccountPurge] purge failed: %s", err)
         except asyncio.CancelledError:
             raise
-        except OSError:
+        except Exception:
             logger.exception("[AccountPurge] Unexpected error — continuing …")
 
         await _interruptible_sleep(interval_seconds)

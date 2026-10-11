@@ -132,3 +132,42 @@ class TestTotpSecretEncryptedAtRest:
         encoded = unkeyed.encrypt(secret)
         assert encoded == base64.b64encode(secret.encode()).decode()
         assert unkeyed.decrypt(encoded) == secret
+
+
+class TestTotpEncryptorKeyValidation:
+    """A configured-but-malformed key must fail loudly, never downgrade silently."""
+
+    def test_invalid_hex_key_raises(self) -> None:
+        with pytest.raises(ValueError, match="valid hex"):
+            TotpEncryptor("not-a-hex-key")
+
+    def test_wrong_length_key_raises(self) -> None:
+        with pytest.raises(ValueError, match="32 bytes"):
+            TotpEncryptor("00" * 16)
+
+    def test_whitespace_only_key_is_treated_as_unset(self) -> None:
+        enc = TotpEncryptor("   ")
+        assert enc.is_aes_available is False
+
+    def test_valid_key_enables_aes(self) -> None:
+        assert TotpEncryptor(TEST_KEY).is_aes_available is True
+
+
+class TestLegacyBase64Migration:
+    """Legacy base64 rows must still decrypt once a key is configured.
+
+    AES-GCM raises :class:`cryptography.exceptions.InvalidTag` (not an
+    ``OSError``) on a legacy row; the old ``except OSError`` never fired, so
+    enabling ``TOTP_ENCRYPTION_KEY`` broke every pre-existing secret.
+    """
+
+    def test_keyed_decrypt_reads_legacy_base64(self) -> None:
+        keyed = TotpEncryptor(TEST_KEY)
+        secret = pyotp.random_base32()
+        legacy = base64.b64encode(secret.encode()).decode()
+        assert keyed.decrypt(legacy) == secret
+
+    def test_keyed_roundtrip(self) -> None:
+        keyed = TotpEncryptor(TEST_KEY)
+        secret = pyotp.random_base32()
+        assert keyed.decrypt(keyed.encrypt(secret)) == secret

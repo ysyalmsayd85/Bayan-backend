@@ -17,6 +17,8 @@ import contextlib
 import logging
 import os
 import sys
+from collections.abc import Awaitable, Callable
+from functools import partial
 
 import aiohttp.web
 from sqlalchemy import text
@@ -343,6 +345,32 @@ async def _interruptible_sleep(seconds: float) -> None:
         await asyncio.wait_for(_shutdown_event.wait(), timeout=seconds)
 
 
+async def _supervise(name: str, factory: Callable[[], Awaitable[None]]) -> None:
+    """Run a background loop, restarting it after an unexpected exit or crash.
+
+    Without this, any loop that raises while shutdown has not been requested
+    propagates through ``asyncio.gather`` in :func:`main`, where the top-level
+    handler logs and returns — so the worker exits with status 0 and the
+    supervisor sees a *clean* stop (a silent outage). Keeping each loop
+    supervised lets one faulty loop self-heal instead of killing the process.
+    """
+    while not _shutdown_is_set():
+        try:
+            await factory()
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logger.critical("[Worker] Loop '%s' crashed: %s", name, exc, exc_info=True)
+        if _shutdown_is_set():
+            return
+        logger.error(
+            "[Worker] Loop '%s' exited unexpectedly — restarting in %.0fs.",
+            name,
+            _ERROR_SLEEP,
+        )
+        await _interruptible_sleep(_ERROR_SLEEP)
+
+
 async def _interruptible_idle_sleep(seconds: float) -> None:
     if _queue_notify_event is None or _shutdown_event is None:
         await _interruptible_sleep(seconds)
@@ -631,27 +659,35 @@ async def main() -> None:
     dsn = os.environ.get("DATABASE_URL", "")
 
     try:
-        tasks = [
-            _run_worker_loop(harvest_uc, queue_repo, book_repo),
-            _listen_for_queue_notifications(dsn),
-            _run_health_server(container),
+        # Each loop is registered as a *factory* so the supervisor can restart
+        # it if it dies; a coroutine object can only be awaited once.
+        loop_specs: list[tuple[str, Callable[[], Awaitable[None]]]] = [
+            ("harvest", partial(_run_worker_loop, harvest_uc, queue_repo, book_repo)),
+            ("queue-notify", partial(_listen_for_queue_notifications, dsn)),
+            ("health", partial(_run_health_server, container)),
         ]
 
         if discovery_uc is not None:
             logger.info("[Worker] Daily Discovery ENABLED — scheduling discovery loop.")
-            tasks.append(_run_discovery_loop(discovery_uc))
+            loop_specs.append(("discovery", partial(_run_discovery_loop, discovery_uc)))
 
         if purge_uc is not None:
             logger.info("[Worker] Account purge ENABLED — scheduling purge loop.")
-            tasks.append(run_account_purge_loop(purge_uc, shutdown_event=_shutdown_event))
+            loop_specs.append(
+                ("account-purge", partial(run_account_purge_loop, purge_uc, shutdown_event=_shutdown_event))
+            )
 
         if refresh_uc is not None:
             logger.info("[Worker] Provider refresh ENABLED — scheduling refresh loop.")
-            tasks.append(run_provider_refresh_loop(refresh_uc, shutdown_event=_shutdown_event))
+            loop_specs.append(
+                ("provider-refresh", partial(run_provider_refresh_loop, refresh_uc, shutdown_event=_shutdown_event))
+            )
 
         if session_repo is not None:
             logger.info("[Worker] Session cleanup ENABLED — scheduling cleanup loop.")
-            tasks.append(run_session_cleanup_loop(session_repo, shutdown_event=_shutdown_event))
+            loop_specs.append(
+                ("session-cleanup", partial(run_session_cleanup_loop, session_repo, shutdown_event=_shutdown_event))
+            )
 
         monitoring_uc: EvaluateMonitoringRulesUseCase | None = None
         if _MONITORING_EVALUATOR_ENABLED:
@@ -665,24 +701,38 @@ async def main() -> None:
 
         if monitoring_uc is not None:
             logger.info("[Worker] Monitoring evaluator ENABLED — scheduling monitoring loop.")
-            tasks.append(run_monitoring_evaluator_loop(monitoring_uc, shutdown_event=_shutdown_event))
+            loop_specs.append(
+                ("monitoring", partial(run_monitoring_evaluator_loop, monitoring_uc, shutdown_event=_shutdown_event))
+            )
 
         if reader_repo is not None and file_storage is not None:
             logger.info("[Worker] Content extraction ENABLED — scheduling extraction loop.")
-            tasks.append(
-                run_content_extraction_loop(book_repo, reader_repo, file_storage, shutdown_event=_shutdown_event)
+            loop_specs.append(
+                (
+                    "content-extraction",
+                    partial(
+                        run_content_extraction_loop,
+                        book_repo,
+                        reader_repo,
+                        file_storage,
+                        shutdown_event=_shutdown_event,
+                    ),
+                )
             )
 
         if _BACKUP_ENABLED:
             logger.info("[Worker] Automated backups ENABLED — scheduling backup loop.")
-            tasks.append(_run_backup_loop())
+            loop_specs.append(("backup", _run_backup_loop))
 
-        logger.info("[Worker] Running %d background loop(s).", len(tasks))
-        await asyncio.gather(*tasks)
+        logger.info("[Worker] Running %d supervised background loop(s).", len(loop_specs))
+        await asyncio.gather(*(_supervise(name, factory) for name, factory in loop_specs))
     except asyncio.CancelledError:
         logger.info("[Worker] Main task cancelled.")
     except Exception as exc:
         logger.critical("[Worker] Fatal unhandled exception in worker loop: %s", exc, exc_info=True)
+        # Re-raise so the process exits non-zero. Swallowing it here made the
+        # worker stop with code 0, indistinguishable from a clean shutdown.
+        raise
     finally:
         logger.info("[Worker] Entering teardown …")
         await teardown_worker_dependencies(container)

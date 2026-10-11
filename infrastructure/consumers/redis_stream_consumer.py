@@ -321,7 +321,13 @@ class RedisStreamDeliveryConsumer:
                 _DLQ_DEPTH.set(depth)
                 # Lower-limit guard on (~): a non-empty DLQ means delivery is
                 # broken; keep the metric disabled until it is actively scraped.
-                _DLQ_DEPTH.lower_limit_on(~_DLQ_DEPTH, only_if_used=True)
+                # ``lower_limit_on`` is a private prometheus_client knob that no
+                # longer exists in ≥0.25 — calling it unconditionally raised
+                # AttributeError inside dead-letter reporting, turning a DLQ
+                # event into a consumer crash. Guard it so newer clients skip.
+                lower_limit_on = getattr(_DLQ_DEPTH, "lower_limit_on", None)
+                if callable(lower_limit_on):
+                    lower_limit_on(~_DLQ_DEPTH, only_if_used=True)
             except RedisError as exc:
                 logger.debug("[RedisStreamConsumer] could not read DLQ depth: %s", exc)
 

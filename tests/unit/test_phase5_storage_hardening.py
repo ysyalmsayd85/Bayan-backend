@@ -15,7 +15,8 @@ from __future__ import annotations
 
 import asyncio
 from pathlib import Path
-from unittest.mock import MagicMock
+from typing import Any
+from unittest.mock import MagicMock, patch
 
 import pytest
 from botocore.exceptions import ClientError
@@ -233,6 +234,106 @@ class TestR2StreamingFetch:
         assert result.is_ok()
         with pytest.raises(RuntimeError):
             asyncio.run(self._drain(result.unwrap()))
+
+
+class _InMemoryS3:
+    """Minimal in-memory S3 double exercising the adapter's real write/read path.
+
+    Patching ``boto3.client`` (rather than the adapter methods) means
+    ``save_file``/``fetch_file``/``get_file_size``/``delete_file`` run their
+    actual logic against object storage instead of only being inspected.
+    """
+
+    def __init__(self) -> None:
+        self.objects: dict[str, bytes] = {}
+        self.deleted: list[str] = []
+
+    # boto3 passes CamelCase kwargs (Bucket, Key, Body, ...), so accept them via
+    # **kwargs rather than naming the parameters (ruff N803).
+    def put_object(self, **kwargs: Any) -> dict:
+        self.objects[kwargs["Key"]] = kwargs["Body"]
+        return {}
+
+    def _body(self, data: bytes) -> MagicMock:
+        state = {"pos": 0}
+
+        def _read(size: int = -1) -> bytes:
+            pos = state["pos"]
+            chunk = data[pos:] if size is None or size < 0 else data[pos : pos + size]
+            state["pos"] = pos + len(chunk)
+            return chunk
+
+        body = MagicMock()
+        body.read = MagicMock(side_effect=_read)
+        return body
+
+    def get_object(self, **kwargs: Any) -> dict:
+        key = kwargs["Key"]
+        if key not in self.objects:
+            raise ClientError({"Error": {"Code": "NoSuchKey", "Message": "no"}}, "GetObject")
+        data = self.objects[key]
+        return {"Body": self._body(data), "ContentLength": len(data)}
+
+    def head_object(self, **kwargs: Any) -> dict:
+        key = kwargs["Key"]
+        if key not in self.objects:
+            raise ClientError({"Error": {"Code": "NoSuchKey", "Message": "no"}}, "HeadObject")
+        return {"ContentLength": len(self.objects[key])}
+
+    def delete_object(self, **kwargs: Any) -> dict:
+        key = kwargs["Key"]
+        self.objects.pop(key, None)
+        self.deleted.append(key)
+        return {}
+
+    def generate_presigned_url(self, *args: object, **kwargs: object) -> str:
+        return "https://signed.example/object"
+
+
+class TestR2EndToEndRoundTrip:
+    def _adapter(self, fake: _InMemoryS3, **kwargs: object) -> R2StorageAdapter:
+        with patch("infrastructure.adapters.r2_storage_adapter.boto3.client", return_value=fake):
+            return R2StorageAdapter(
+                bucket="b",
+                endpoint_url="https://r2.example.invalid",
+                access_key_id="key",
+                secret_access_key="secret",
+                public_base_url=_PUBLIC,
+                max_object_bytes=1024,
+                **kwargs,
+            )
+
+    def test_save_fetch_size_delete_roundtrip(self) -> None:
+        fake = _InMemoryS3()
+        adapter = self._adapter(fake)
+        payload = b"%PDF-1.7 hello world"
+
+        url = asyncio.run(adapter.save_file(payload, "pdf")).unwrap()
+        assert url.startswith(f"{_PUBLIC}/books/")
+
+        assert asyncio.run(adapter.fetch_file(url)).unwrap() == payload
+        assert asyncio.run(adapter.get_file_size(url)).unwrap() == len(payload)
+
+        assert asyncio.run(adapter.delete_file(url)).is_ok()
+        assert fake.deleted  # delete actually reached storage
+        assert asyncio.run(adapter.fetch_file(url)).unwrap_err() == AppError.NOT_FOUND
+
+    def test_save_with_explicit_key_downloads_to_path(self, tmp_path) -> None:
+        fake = _InMemoryS3()
+        adapter = self._adapter(fake)
+
+        url = asyncio.run(adapter.save_file(b"content", "txt", object_key="books/x.txt")).unwrap()
+        assert url == f"{_PUBLIC}/books/x.txt"
+
+        dest = str(tmp_path / "out.txt")
+        assert asyncio.run(adapter.download_to_path(url, dest)).is_ok()
+        assert Path(dest).read_bytes() == b"content"
+
+    def test_presigned_mode_returns_signed_url(self) -> None:
+        fake = _InMemoryS3()
+        adapter = self._adapter(fake, presign=True)
+        url = asyncio.run(adapter.get_public_url("books/x.pdf")).unwrap()
+        assert url == "https://signed.example/object"
 
 
 class TestLocalStorageCaps:
