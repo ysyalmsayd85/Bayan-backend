@@ -121,7 +121,13 @@ async def _listen_for_queue_notifications(dsn: str) -> None:
     try:
         async with engine.connect() as conn:
             raw = await conn.get_raw_connection()
-            pg_conn = raw.dbapi_connection
+            # ``raw.dbapi_connection`` is SQLAlchemy's ``AsyncAdapt_asyncpg_connection``
+            # adapter, which does NOT expose ``add_listener``.  The real asyncpg
+            # ``Connection`` (which does) lives one level deeper at
+            # ``.driver_connection``.  Reaching for the adapter made LISTEN always
+            # fail, so the loop exited and was restarted every 30s.
+            dbapi_connection = raw.dbapi_connection
+            pg_conn = getattr(dbapi_connection, "driver_connection", dbapi_connection)
             await pg_conn.add_listener(_NOTIFY_CHANNEL, _on_queue_notification)
             logger.info("[Worker] Listening for queue notifications on channel '%s'.", _NOTIFY_CHANNEL)
 
