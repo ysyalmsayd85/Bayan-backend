@@ -1,0 +1,397 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+  UV_VERSION: "latest"
+
+jobs:
+  lint:
+    name: Lint & Format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          cache-suffix: ${{ runner.os }}-${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen
+      - name: Ruff lint (fail-fast)
+        run: uv run ruff check . --fail-fast
+      - name: Ruff format check
+        run: uv run ruff format --check .
+
+  type-check:
+    name: Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          cache-suffix: ${{ runner.os }}-${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen
+      - name: mypy
+        run: uv run mypy . --exclude migrations/
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bayan_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          cache-suffix: ${{ runner.os }}-${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen
+      - name: Apply migrations
+        run: uv run alembic upgrade head
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_test
+      - name: Run tests
+        run: uv run pytest tests/ -m "not integration" -v --timeout=60 --cov=. --cov-report=xml --cov-report=term
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_test
+          REDIS_URL: redis://localhost:6379/0
+          JWT_SECRET_KEY: test_jwt_secret_key_32_chars_long!!
+          ADMIN_API_KEY: ci-test-admin-key
+          OTEL_TRACES_EXPORTER: none
+      - uses: codecov/codecov-action@v4
+        with:
+          file: ./coverage.xml
+          fail_ci_if_error: false
+
+  integration:
+    name: Integration Suite
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bayan_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          cache-suffix: ${{ runner.os }}-${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen
+      - name: Apply migrations
+        run: uv run alembic upgrade head
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_test
+      - name: Run integration suite
+        run: uv run pytest tests/integration -m integration -v --timeout=60
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_test
+          REDIS_URL: redis://localhost:6379/0
+          JWT_SECRET_KEY: test_jwt_secret_key_32_chars_long!!
+          ADMIN_API_KEY: ci-test-admin-key
+          STORAGE_BACKEND: local
+          OTEL_TRACES_EXPORTER: none
+
+  schema-check:
+    name: Migration & Config Schema Check
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bayan_schema
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5433:5432
+    env:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5433/bayan_schema
+      OTEL_TRACES_EXPORTER: none
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          cache-suffix: ${{ runner.os }}-${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen
+      - name: Config-schema check (.env.example documents all settings)
+        run: uv run python scripts/check_env_schema.py
+      - name: Migration round-trip (upgrade -> downgrade -> upgrade)
+        run: |
+          uv run alembic upgrade head
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5433/bayan_schema
+      - name: Schema drift check (ORM vs migrations)
+        run: uv run python scripts/check_migration_drift.py
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5433/bayan_schema
+
+  provisioning-sql:
+    name: Provisioning SQL drift check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          cache-suffix: ${{ runner.os }}-${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen
+      - name: Regenerate neon_database.sql and fail on drift
+        run: |
+          uv run python scripts/regenerate_provisioning_sql.py
+          git diff --exit-code -- neon_database.sql
+          echo "neon_database.sql is up to date with the ORM schema."
+
+  security-scan:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          cache-suffix: ${{ runner.os }}-${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen
+      - name: Bandit security scan
+        run: uv run bandit -r application domain infrastructure presentation shared entrypoints database config --configfile pyproject.toml --format sarif --output bandit-results.sarif
+      - name: Upload Bandit results as SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: bandit-results.sarif
+      - name: pip-audit
+        run: uv run pip-audit
+      - name: Import-linter architecture check
+        run: uv run lint-imports --config ops/importlinter.ini
+
+  docker-build:
+    name: Docker image build
+    runs-on: ubuntu-latest
+    needs: [lint, type-check, test]
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: bayan-core:ci-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: false
+      - name: Run container smoke test
+        run: |
+          docker run --rm --name bayan-smoke bayan-core:ci-${{ github.sha }} echo "image runs"
+
+  trivy-scan:
+    name: Image vulnerability scan (Trivy)
+    runs-on: ubuntu-latest
+    needs: docker-build
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build image (for scanning)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: bayan-core:scan-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: false
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: bayan-core:scan-${{ github.sha }}
+          format: sarif
+          output: trivy-results.sarif
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "0"
+      - name: Upload Trivy results as SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: trivy-results.sarif
+
+  legacy-smoke:
+    name: Legacy live-server smoke suites
+    runs-on: ubuntu-latest
+    needs: test
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bayan_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          cache-suffix: ${{ runner.os }}-${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen
+      - name: Apply migrations
+        run: uv run alembic upgrade head
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_test
+      - name: Start API server
+        run: |
+          uv run uvicorn entrypoints.api_main:app --host 0.0.0.0 --port 8000 &
+          sleep 3
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/health/ready; then break; fi
+            sleep 2
+          done
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_test
+          REDIS_URL: redis://localhost:6379/0
+          JWT_SECRET_KEY: test_jwt_secret_key_32_chars_long!!
+          ADMIN_API_KEY: ci-test-admin-key
+          STORAGE_BACKEND: local
+          OTEL_TRACES_EXPORTER: none
+      - name: Run legacy smoke suites
+        run: |
+          set -e
+          failed=0
+          for script in tests/legacy_smoke/test_security.py \
+                        tests/legacy_smoke/test_business.py \
+                        tests/legacy_smoke/test_jobs.py \
+                        tests/legacy_smoke/test_resilience.py \
+                        tests/legacy_smoke/test_performance.py; do
+            echo "== running $script =="
+            uv run python "$script" || failed=1
+          done
+          exit $failed
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_test
+          REDIS_URL: redis://localhost:6379/0
+          JWT_SECRET_KEY: test_jwt_secret_key_32_chars_long!!
+          ADMIN_API_KEY: ci-test-admin-key
+          STORAGE_BACKEND: local
+          OTEL_TRACES_EXPORTER: none

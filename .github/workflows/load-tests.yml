@@ -1,0 +1,125 @@
+name: Load Tests (k6 regression gate)
+
+on:
+  schedule:
+    # Weekly baseline check — Monday 03:00 UTC
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      baseline_mode:
+        description: 'compare -> fail on regression vs baseline; record -> refresh baseline.json'
+        required: true
+        default: 'compare'
+        type: choice
+        options: ['compare', 'record']
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tests/load/**'
+      - 'presentation/api/**'
+      - 'application/**'
+      - 'infrastructure/adapters/sqlalchemy_book_repo.py'
+      - 'infrastructure/adapters/sqlalchemy_search*.py'
+
+concurrency:
+  group: load-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+  UV_VERSION: "latest"
+  DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/bayan_test
+  REDIS_URL: redis://localhost:6379/0
+  BOT_TOKEN: test_bot_token_12345
+  ADMIN_ID: "42"
+  JWT_SECRET_KEY: test_jwt_secret_key_32_chars_long!!
+  ADMIN_API_KEY: ci-test-admin-key
+  OTEL_TRACES_EXPORTER: none
+  STORAGE_BACKEND: local
+  # Load-test deployments relax per-IP/auth rate limits (see tests/load/README.md).
+  RATE_LIMIT_REQUESTS: "1000000"
+  AUTH_RATE_LIMIT_ATTEMPTS: "1000000"
+
+jobs:
+  load-tests:
+    name: k6 baseline + regression gate
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bayan_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: ${{ env.UV_VERSION }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen
+      - name: Apply migrations
+        run: uv run alembic upgrade head
+      - name: Seed load-test corpus
+        run: uv run python tests/load/seed_load_test_data.py
+      - name: Start API (4 workers)
+        run: |
+          nohup uv run uvicorn entrypoints.api_main:app \
+            --host 0.0.0.0 --port 8000 --workers 4 \
+            --log-level warning > api-server.log 2>&1 &
+          echo $! > api-server.pid
+        env:
+          API_WORKERS: "4"
+      - name: Wait for API readiness
+        run: |
+          for i in $(seq 1 90); do
+            if curl -sf http://localhost:8000/health/ready > /dev/null 2>&1; then
+              echo "API ready after ${i}s"; exit 0
+            fi
+            sleep 1
+          done
+          echo "API failed to become ready"; tail -50 api-server.log; exit 1
+      - name: Run k6 load suite
+        run: bash tests/load/run_k6.sh
+        env:
+          BASE_URL: http://localhost:8000
+          TEST_USER_EMAIL: loadtest@example.com
+          TEST_USER_PASSWORD: LoadTest123!
+          BOOK_IDS: 1,2,3,4,5,6,7,8,9,10
+          ALLOW_THRESHOLD_FAILURE: "1"
+      - name: Regression gate vs baseline
+        id: gate
+        run: |
+          if [ "${{ github.event.inputs.baseline_mode }}" = "record" ]; then
+            uv run python tests/load/compare_baseline.py --record
+          else
+            uv run python tests/load/compare_baseline.py
+          fi
+      - name: Upload load-test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-test-results
+          path: |
+            tests/load/results/
+            tests/load/baseline.json
+            api-server.log
+          if-no-files-found: ignore
