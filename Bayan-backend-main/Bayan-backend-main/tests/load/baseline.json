@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-09-04T21:38:42+00:00",
+  "note": "Recorded baseline for the Bayan API load suite.",
+  "thresholds": {
+    "max_latency_regression_pct": 20.0,
+    "error_rate_budget": 0.05,
+    "min_requests": 20
+  },
+  "tests": {
+    "auth_load": {
+      "p95_ms": 3140.77,
+      "avg_ms": 548.18,
+      "http_req_failed_rate": 0.666667,
+      "http_reqs": 390
+    },
+    "book_detail_load": {
+      "p95_ms": 2935.32,
+      "avg_ms": 529.74,
+      "http_req_failed_rate": 0.0,
+      "http_reqs": 1267
+    },
+    "search_load": {
+      "p95_ms": 111.12,
+      "avg_ms": 45.52,
+      "http_req_failed_rate": 0.0,
+      "http_reqs": 5092
+    },
+    "mixed_load": {
+      "p95_ms": 7330.63,
+      "avg_ms": 2886.47,
+      "http_req_failed_rate": 0.0,
+      "http_reqs": 773
+    }
+  }
+}

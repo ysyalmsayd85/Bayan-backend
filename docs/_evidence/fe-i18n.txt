@@ -1,0 +1,116 @@
+Unique t('…') keys found in source: 1181
+  ✓ ar: all 1699 keys present
+    ℹ  518 keys in ar.json are not referenced in source code
+  ✓ bn: all 1687 keys present
+    ℹ  506 keys in bn.json are not referenced in source code
+  ✓ en: all 1699 keys present
+    ℹ  518 keys in en.json are not referenced in source code
+  ✓ es: all 1683 keys present
+    ℹ  502 keys in es.json are not referenced in source code
+  ✓ fr: all 1687 keys present
+    ℹ  506 keys in fr.json are not referenced in source code
+  ✓ hi: all 1687 keys present
+    ℹ  506 keys in hi.json are not referenced in source code
+  ✓ pt: all 1687 keys present
+    ℹ  506 keys in pt.json are not referenced in source code
+  ✓ ru: all 1687 keys present
+    ℹ  506 keys in ru.json are not referenced in source code
+  ✓ ur: all 1687 keys present
+    ℹ  506 keys in ur.json are not referenced in source code
+  ✓ zh: all 1687 keys present
+    ℹ  506 keys in zh.json are not referenced in source code
+
+Quality check — literal copy detection (per-key identical values):
+  ✓ ar vs bn: only 66/1682 (3.9%) identical values
+  ✓ ar vs en: only 4/1695 (0.2%) identical values
+  ✓ ar vs es: only 66/1678 (3.9%) identical values
+  ✓ ar vs fr: only 66/1682 (3.9%) identical values
+  ✓ ar vs hi: only 66/1682 (3.9%) identical values
+  ✓ ar vs pt: only 66/1682 (3.9%) identical values
+  ✓ ar vs ru: only 66/1682 (3.9%) identical values
+  ✓ ar vs ur: only 70/1682 (4.2%) identical values
+  ✓ ar vs zh: only 66/1681 (3.9%) identical values
+  ✓ bn vs ar: only 66/1682 (3.9%) identical values
+  ✓ bn vs en: only 24/1682 (1.4%) identical values
+  ✓ bn vs es: only 76/1679 (4.5%) identical values
+  ✓ bn vs fr: only 80/1683 (4.8%) identical values
+  ✓ bn vs hi: only 81/1683 (4.8%) identical values
+  ✓ bn vs pt: only 81/1683 (4.8%) identical values
+  ✓ bn vs ru: only 81/1683 (4.8%) identical values
+  ✓ bn vs ur: only 81/1683 (4.8%) identical values
+  ✓ bn vs zh: only 80/1682 (4.8%) identical values
+  ✓ en vs ar: only 4/1695 (0.2%) identical values
+  ✓ en vs bn: only 24/1682 (1.4%) identical values
+  ✓ en vs es: only 32/1678 (1.9%) identical values
+  ✓ en vs fr: only 69/1682 (4.1%) identical values
+  ✓ en vs hi: only 19/1682 (1.1%) identical values
+  ✓ en vs pt: only 52/1682 (3.1%) identical values
+  ✓ en vs ru: only 19/1682 (1.1%) identical values
+  ✓ en vs ur: only 19/1682 (1.1%) identical values
+  ✓ en vs zh: only 18/1681 (1.1%) identical values
+  ✓ es vs ar: only 66/1678 (3.9%) identical values
+  ✓ es vs bn: only 76/1679 (4.5%) identical values
+  ✓ es vs en: only 32/1678 (1.9%) identical values
+  ✓ es vs fr: only 82/1679 (4.9%) identical values
+  ✓ es vs hi: only 76/1679 (4.5%) identical values
+  ✓ es vs pt: only 207/1679 (12.3%) identical values
+  ✓ es vs ru: only 76/1679 (4.5%) identical values
+  ✓ es vs ur: only 76/1679 (4.5%) identical values
+  ✓ es vs zh: only 75/1678 (4.5%) identical values
+  ✓ fr vs ar: only 66/1682 (3.9%) identical values
+  ✓ fr vs bn: only 80/1683 (4.8%) identical values
+  ✓ fr vs en: only 69/1682 (4.1%) identical values
+  ✓ fr vs es: only 82/1679 (4.9%) identical values
+  ✓ fr vs hi: only 80/1683 (4.8%) identical values
+  ✓ fr vs pt: only 99/1683 (5.9%) identical values
+  ✓ fr vs ru: only 80/1683 (4.8%) identical values
+  ✓ fr vs ur: only 80/1683 (4.8%) identical values
+  ✓ fr vs zh: only 79/1682 (4.7%) identical values
+  ✓ hi vs ar: only 66/1682 (3.9%) identical values
+  ✓ hi vs bn: only 81/1683 (4.8%) identical values
+  ✓ hi vs en: only 19/1682 (1.1%) identical values
+  ✓ hi vs es: only 76/1679 (4.5%) identical values
+  ✓ hi vs fr: only 80/1683 (4.8%) identical values
+  ✓ hi vs pt: only 80/1683 (4.8%) identical values
+  ✓ hi vs ru: only 80/1683 (4.8%) identical values
+  ✓ hi vs ur: only 81/1683 (4.8%) identical values
+  ✓ hi vs zh: only 80/1682 (4.8%) identical values
+  ✓ pt vs ar: only 66/1682 (3.9%) identical values
+  ✓ pt vs bn: only 81/1683 (4.8%) identical values
+  ✓ pt vs en: only 52/1682 (3.1%) identical values
+  ✓ pt vs es: only 207/1679 (12.3%) identical values
+  ✓ pt vs fr: only 99/1683 (5.9%) identical values
+  ✓ pt vs hi: only 80/1683 (4.8%) identical values
+  ✓ pt vs ru: only 81/1683 (4.8%) identical values
+  ✓ pt vs ur: only 80/1683 (4.8%) identical values
+  ✓ pt vs zh: only 79/1682 (4.7%) identical values
+  ✓ ru vs ar: only 66/1682 (3.9%) identical values
+  ✓ ru vs bn: only 81/1683 (4.8%) identical values
+  ✓ ru vs en: only 19/1682 (1.1%) identical values
+  ✓ ru vs es: only 76/1679 (4.5%) identical values
+  ✓ ru vs fr: only 80/1683 (4.8%) identical values
+  ✓ ru vs hi: only 80/1683 (4.8%) identical values
+  ✓ ru vs pt: only 81/1683 (4.8%) identical values
+  ✓ ru vs ur: only 80/1683 (4.8%) identical values
+  ✓ ru vs zh: only 79/1682 (4.7%) identical values
+  ✓ ur vs ar: only 70/1682 (4.2%) identical values
+  ✓ ur vs bn: only 81/1683 (4.8%) identical values
+  ✓ ur vs en: only 19/1682 (1.1%) identical values
+  ✓ ur vs es: only 76/1679 (4.5%) identical values
+  ✓ ur vs fr: only 80/1683 (4.8%) identical values
+  ✓ ur vs hi: only 81/1683 (4.8%) identical values
+  ✓ ur vs pt: only 80/1683 (4.8%) identical values
+  ✓ ur vs ru: only 80/1683 (4.8%) identical values
+  ✓ ur vs zh: only 80/1682 (4.8%) identical values
+  ✓ zh vs ar: only 66/1682 (3.9%) identical values
+  ✓ zh vs bn: only 80/1683 (4.8%) identical values
+  ✓ zh vs en: only 18/1682 (1.1%) identical values
+  ✓ zh vs es: only 75/1679 (4.5%) identical values
+  ✓ zh vs fr: only 79/1683 (4.7%) identical values
+  ✓ zh vs hi: only 80/1683 (4.8%) identical values
+  ✓ zh vs pt: only 79/1683 (4.7%) identical values
+  ✓ zh vs ru: only 79/1683 (4.7%) identical values
+  ✓ zh vs ur: only 80/1683 (4.8%) identical values
+
+✓ All translation keys are present in every locale, and no locale is a literal copy of another.
+exit=0

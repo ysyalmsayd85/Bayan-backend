@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.env
+venv/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+Pipfile
+Pipfile.lock
+node_modules/
+*.log
+bayan.log
+docs/erd/
+
+# k6 load-test run output (baseline.json IS tracked)
+tests/load/results/
+api-server.log

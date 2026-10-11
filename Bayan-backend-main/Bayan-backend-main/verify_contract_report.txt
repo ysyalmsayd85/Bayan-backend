@@ -1,0 +1,59 @@
+[1mHardened API Contract Verification (GATE-3)[0m
+  Base URL: http://localhost:8000
+  Time: 2026-07-04T01:12:07.125756
+============================================================
+[92m✓ Server is up[0m
+
+[1m── System (root) ──[0m
+
+[1m── Metrics (no auth / admin JWT) ──[0m
+
+[1m── Registering User A for authenticated tests ──[0m
+[92m✓ Got JWT token A[0m
+
+[1m── Auth ──[0m
+
+[1m── Books ──[0m
+
+[1m── Categories ──[0m
+
+[1m── Roles ──[0m
+
+[1m── Reviews ──[0m
+
+[1m── Discover ──[0m
+
+[1m── Admin ──[0m
+
+[1m── Billing ──[0m
+
+[1m── API Keys ──[0m
+
+[1m── Reader (content, bookmarks, notes) ──[0m
+
+[1m── Chat ──[0m
+
+[1m── Requests ──[0m
+
+[1m── Sessions ──[0m
+
+[1m── Refresh Token Reuse ──[0m
+
+[1m── Registering User B for IDOR probes ──[0m
+[92m✓ Got JWT token B[0m
+
+[1m── IDOR Probes ──[0m
+
+[1m── Requests ──[0m
+
+[1m── Sessions ──[0m
+
+[1m── Reader (content, bookmarks, notes) ──[0m
+
+[1m── Reviews ──[0m
+
+[1m============================================================[0m
+[1m  VERIFICATION REPORT[0m
+[1m============================================================[0m
+
+  Total: 133  |  [92mPassed: 133[0m  |  [91mFailed: 0[0m  |  [93mSkipped: 0[0m

@@ -1,0 +1,434 @@
+{
+  "__inputs": [],
+  "__requires": [],
+  "title": "Bayan Library — System Overview",
+  "uid": "bayan-system",
+  "version": 3,
+  "tags": ["bayan", "library", "saas"],
+  "timezone": "browser",
+  "editable": true,
+  "panels": [
+    {
+      "title": "HTTP Request Rate",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "rate(bayan_http_requests_total[1m])",
+          "legendFormat": "{{method}} {{path}}",
+          "interval": "15s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        }
+      },
+      "description": "Requests per second, grouped by method and path."
+    },
+    {
+      "title": "HTTP Latency (p50 / p95 / p99)",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, rate(bayan_http_request_duration_seconds_bucket[1m]))",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "histogram_quantile(0.95, rate(bayan_http_request_duration_seconds_bucket[1m]))",
+          "legendFormat": "p95"
+        },
+        {
+          "expr": "histogram_quantile(0.99, rate(bayan_http_request_duration_seconds_bucket[1m]))",
+          "legendFormat": "p99"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "description": "HTTP latency percentiles over the last minute."
+    },
+    {
+      "title": "Per-Endpoint HTTP Breakdown",
+      "type": "timeseries",
+      "gridPos": {"x": 16, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "topk(10, rate(bayan_http_requests_total[5m])) by (path)",
+          "legendFormat": "{{path}}",
+          "interval": "30s"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        }
+      },
+      "description": "Top-10 HTTP endpoints by request rate over 5 minutes."
+    },
+    {
+      "title": "Active Connections",
+      "type": "stat",
+      "gridPos": {"x": 28, "y": 0, "w": 4, "h": 4},
+      "targets": [
+        {
+          "expr": "sqlalchemy_pool_connections_active",
+          "legendFormat": "active"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {"color": "green", "value": 0},
+              {"color": "yellow", "value": 30},
+              {"color": "red", "value": 40}
+            ]
+          }
+        }
+      },
+      "description": "Current active database connections."
+    },
+    {
+      "title": "System Uptime",
+      "type": "stat",
+      "gridPos": {"x": 28, "y": 4, "w": 4, "h": 4},
+      "targets": [
+        {
+          "expr": "time() - process_start_time_seconds{job=~\"bayan-.*\"}",
+          "legendFormat": "uptime"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "description": "Process uptime in seconds."
+    },
+    {
+      "title": "LLM Call Rate",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 8, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "rate(bayan_llm_calls_total[1m])",
+          "legendFormat": "{{provider}} {{method}} {{outcome}}"
+        }
+      ],
+      "description": "LLM calls per second, split by provider, method, and outcome."
+    },
+    {
+      "title": "LLM Latency (p50 / p95)",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 8, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, rate(bayan_llm_duration_seconds_bucket[1m]))",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "histogram_quantile(0.95, rate(bayan_llm_duration_seconds_bucket[1m]))",
+          "legendFormat": "p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "description": "LLM latency percentiles over the last minute."
+    },
+    {
+      "title": "LLM Fallback Rate",
+      "type": "timeseries",
+      "gridPos": {"x": 16, "y": 8, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "rate(bayan_llm_fallback_total[1m])",
+          "legendFormat": "{{method}}"
+        }
+      ],
+      "description": "Calls routed to the fallback provider per minute."
+    },
+    {
+      "title": "LLM Token Usage",
+      "type": "timeseries",
+      "gridPos": {"x": 24, "y": 8, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "rate(bayan_llm_tokens_total[1m])",
+          "legendFormat": "{{provider}} {{token_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      },
+      "description": "Token usage rate per provider and token type (prompt / completion / total)."
+    },
+    {
+      "title": "Queue Depth & Rate of Change",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 16, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "bayan_queue_depth",
+          "legendFormat": "depth {{status}}"
+        },
+        {
+          "expr": "bayan_notification_outbox_depth",
+          "legendFormat": "outbox {{status}}"
+        },
+        {
+          "expr": "deriv(bayan_queue_depth[5m])",
+          "legendFormat": "Δ depth/sec"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      },
+      "description": "Queue depth (absolute) and rate of change (derivative over 5m) for daily_download_queue and notification_outbox."
+    },
+    {
+      "title": "Scraper Result Rate",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 16, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "rate(bayan_scraper_results_total[1m])",
+          "legendFormat": "{{source}} {{status}}"
+        }
+      ],
+      "description": "Scraper result rate per source and status."
+    },
+    {
+      "title": "Scraper Latency (p95)",
+      "type": "timeseries",
+      "gridPos": {"x": 16, "y": 16, "w": 8, "h": 4},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, rate(bayan_scraper_duration_seconds_bucket[5m])) by (source, operation)",
+          "legendFormat": "{{source}} {{operation}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "description": "P95 scraper operation latency per source and operation (search / download)."
+    },
+    {
+      "title": "Scraper Retry Rate",
+      "type": "timeseries",
+      "gridPos": {"x": 24, "y": 16, "w": 8, "h": 4},
+      "targets": [
+        {
+          "expr": "rate(bayan_scraper_retries_total[1m])",
+          "legendFormat": "{{source}}"
+        }
+      ],
+      "description": "Scraper retries per second (standard → nuclear fallback) per source."
+    },
+    {
+      "title": "Tenant Count",
+      "type": "stat",
+      "gridPos": {"x": 16, "y": 20, "w": 4, "h": 4},
+      "targets": [
+        {
+          "expr": "bayan_tenant_count",
+          "legendFormat": "tenants"
+        }
+      ],
+      "description": "Total number of active tenants."
+    },
+    {
+      "title": "Rate Limited Requests",
+      "type": "stat",
+      "gridPos": {"x": 20, "y": 20, "w": 4, "h": 4},
+      "targets": [
+        {
+          "expr": "rate(bayan_http_requests_total{status=\"429\"}[5m])",
+          "legendFormat": "per sec"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {"color": "green", "value": 0},
+              {"color": "yellow", "value": 0.1},
+              {"color": "red", "value": 1}
+            ]
+          }
+        }
+      },
+      "description": "Rate of rate-limited requests."
+    },
+    {
+      "title": "Active Alerts",
+      "type": "stat",
+      "gridPos": {"x": 24, "y": 20, "w": 4, "h": 4},
+      "targets": [
+        {
+          "expr": "count(ALERTS{alertstate=\"firing\"})",
+          "legendFormat": "firing"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              {"color": "green", "value": 0},
+              {"color": "yellow", "value": 1},
+              {"color": "red", "value": 3}
+            ]
+          }
+        }
+      },
+      "description": "Number of currently firing alerts."
+    },
+    {
+      "title": "Error Rate",
+      "type": "timeseries",
+      "gridPos": {"x": 28, "y": 20, "w": 4, "h": 4},
+      "targets": [
+        {
+          "expr": "rate(bayan_http_requests_total{status=~\"5..\"}[1m]) / rate(bayan_http_requests_total[1m])",
+          "legendFormat": "5xx error rate"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "steps": [
+              {"color": "green", "value": 0},
+              {"color": "yellow", "value": 0.01},
+              {"color": "red", "value": 0.05}
+            ]
+          }
+        }
+      },
+      "description": "Proportion of HTTP 5xx responses per minute."
+    },
+    {
+      "title": "Database Connections",
+      "type": "timeseries",
+      "gridPos": {"x": 0, "y": 24, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "sqlalchemy_pool_connections_active",
+          "legendFormat": "active"
+        },
+        {
+          "expr": "sqlalchemy_pool_connections_idle",
+          "legendFormat": "idle"
+        },
+        {
+          "expr": "sqlalchemy_pool_connections_total",
+          "legendFormat": "total"
+        }
+      ],
+      "description": "Database connection pool status."
+    },
+    {
+      "title": "Database Query Duration",
+      "type": "timeseries",
+      "gridPos": {"x": 8, "y": 24, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, rate(bayan_db_query_duration_seconds_bucket[1m]))",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "histogram_quantile(0.95, rate(bayan_db_query_duration_seconds_bucket[1m]))",
+          "legendFormat": "p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "description": "Database query duration percentiles."
+    },
+    {
+      "title": "Redis Memory Usage",
+      "type": "timeseries",
+      "gridPos": {"x": 16, "y": 24, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "redis_memory_used_bytes",
+          "legendFormat": "used"
+        },
+        {
+          "expr": "redis_memory_max_bytes",
+          "legendFormat": "max"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        }
+      },
+      "description": "Redis memory usage vs max allocation."
+    },
+    {
+      "title": "Redis Operations",
+      "type": "timeseries",
+      "gridPos": {"x": 24, "y": 24, "w": 8, "h": 8},
+      "targets": [
+        {
+          "expr": "rate(redis_commands_processed_total[1m])",
+          "legendFormat": "commands/sec"
+        },
+        {
+          "expr": "rate(redis_keyspace_hits_total[1m])",
+          "legendFormat": "hits/sec"
+        },
+        {
+          "expr": "rate(redis_keyspace_misses_total[1m])",
+          "legendFormat": "misses/sec"
+        }
+      ],
+      "description": "Redis operations per second."
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "datasource": "Prometheus",
+        "enable": true,
+        "expr": "ALERTS{alertstate=\"firing\"}",
+        "name": "Firing Alerts",
+        "iconColor": "red"
+      }
+    ]
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "instance",
+        "type": "query",
+        "query": "label_values(bayan_http_requests_total, instance)",
+        "refresh": 2,
+        "includeAll": true,
+        "multi": true
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "refresh": "30s",
+  "schemaVersion": 39
+}

@@ -1,0 +1,130 @@
+x-common-env: &common-env
+  env_file: .env
+  environment:
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    DB_POOL_MIN: ${DB_POOL_MIN:-2}
+    DB_POOL_MAX: ${DB_POOL_MAX:-6}
+
+services:
+  migrations:
+    build: .
+    command: python scripts/run_migrations.py
+    <<: *common-env
+    restart: "no"
+    mem_limit: 512m
+    cpus: 0.5
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  bayan-bot:
+    build: .
+    command: python -m entrypoints.bot_main
+    <<: *common-env
+    restart: on-failure:3
+    ports:
+      - "${BOT_PORT:-8080}:8080"
+    mem_limit: 512m
+    cpus: 0.5
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 2
+      start_period: 15s
+
+  bayan-api:
+    build: .
+    command: python -m entrypoints.api_main
+    <<: *common-env
+    restart: on-failure:3
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      API_WORKERS: ${API_WORKERS:-4}
+    mem_limit: 1024m
+    cpus: 2
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health/ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 2
+      start_period: 15s
+
+  bayan-worker:
+    build: .
+    command: python -m entrypoints.worker_main
+    <<: *common-env
+    restart: on-failure:3
+    environment:
+      DISCOVERY_ENABLED: ${DISCOVERY_ENABLED:-true}
+      DISCOVERY_INTERVAL_HOURS: ${DISCOVERY_INTERVAL_HOURS:-24}
+      DISCOVERY_INITIAL_DELAY_SECONDS: ${DISCOVERY_INITIAL_DELAY_SECONDS:-60}
+      AUTH_PURGE_ENABLED: ${AUTH_PURGE_ENABLED:-true}
+      AUTH_REFRESH_ENABLED: ${AUTH_REFRESH_ENABLED:-true}
+      AUTH_SESSION_CLEANUP_ENABLED: ${AUTH_SESSION_CLEANUP_ENABLED:-true}
+      BACKUP_ENABLED: ${BACKUP_ENABLED:-true}
+      BACKUP_INTERVAL_HOURS: ${BACKUP_INTERVAL_HOURS:-6}
+      WORKER_HEALTH_PORT: ${WORKER_HEALTH_PORT:-9090}
+    ports:
+      - "${WORKER_HEALTH_PORT:-9090}:9090"
+    mem_limit: 1024m
+    cpus: 1
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9090/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 2
+      start_period: 15s
+
+  # F-06: infra services stay on the internal compose network only — no host
+  # port bindings, and Redis requires a strong password from the environment.
+  redis:
+    image: redis:7.4-alpine
+    restart: always
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--requirepass", "${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Local PostgreSQL for development (internal network only) ──
+  postgres:
+    image: postgres:15-alpine
+    command: postgres -c max_connections=200
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-bayan}
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+  redis_data:

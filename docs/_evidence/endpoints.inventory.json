@@ -1,0 +1,1388 @@
+{
+ "meta": {
+  "rev": "800f0f2",
+  "method": "static source parse (decorators + include-chain)",
+  "ops": 197
+ },
+ "ops": [
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/backup/status",
+   "ref": "admin_backup_routes.py:67",
+   "auth": "admin",
+   "file": "admin_backup_routes.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/backup/create",
+   "ref": "admin_backup_routes.py:121",
+   "auth": "admin",
+   "file": "admin_backup_routes.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/backup/restore/{backup_name}",
+   "ref": "admin_backup_routes.py:202",
+   "auth": "admin",
+   "file": "admin_backup_routes.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/backup/toggle-auto",
+   "ref": "admin_backup_routes.py:275",
+   "auth": "admin",
+   "file": "admin_backup_routes.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/backup/download/{backup_name}",
+   "ref": "admin_backup_routes.py:314",
+   "auth": "admin",
+   "file": "admin_backup_routes.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/books/upload-urls",
+   "ref": "admin_books_router.py:97",
+   "auth": "admin",
+   "file": "admin_books_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/books/ingest",
+   "ref": "admin_books_router.py:152",
+   "auth": "admin",
+   "file": "admin_books_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/books/ingest-jobs",
+   "ref": "admin_books_router.py:202",
+   "auth": "admin",
+   "file": "admin_books_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/admin/books/ingest-jobs/{job_id}",
+   "ref": "admin_books_router.py:230",
+   "auth": "admin",
+   "file": "admin_books_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/books/ingest-jobs/{job_id}/retry",
+   "ref": "admin_books_router.py:257",
+   "auth": "admin",
+   "file": "admin_books_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/admin/books/ingest-jobs/{job_id}",
+   "ref": "admin_books_router.py:272",
+   "auth": "admin",
+   "file": "admin_books_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/admin/books/{book_id}",
+   "ref": "admin_books_router.py:303",
+   "auth": "admin",
+   "file": "admin_books_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/admin/books/{book_id}",
+   "ref": "admin_books_router.py:350",
+   "auth": "admin",
+   "file": "admin_books_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/monitoring/rules",
+   "ref": "admin_monitoring_reports.py:56",
+   "auth": "admin",
+   "file": "admin_monitoring_reports.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/monitoring/rules",
+   "ref": "admin_monitoring_reports.py:85",
+   "auth": "admin",
+   "file": "admin_monitoring_reports.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/admin/system/monitoring/rules/{rule_id}",
+   "ref": "admin_monitoring_reports.py:153",
+   "auth": "admin",
+   "file": "admin_monitoring_reports.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/monitoring/alerts",
+   "ref": "admin_monitoring_reports.py:183",
+   "auth": "admin",
+   "file": "admin_monitoring_reports.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/reports/types",
+   "ref": "admin_monitoring_reports.py:210",
+   "auth": "admin",
+   "file": "admin_monitoring_reports.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/reports/generate",
+   "ref": "admin_monitoring_reports.py:234",
+   "auth": "admin",
+   "file": "admin_monitoring_reports.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/stats",
+   "ref": "admin_router.py:121",
+   "auth": "admin",
+   "file": "admin_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/audit-log",
+   "ref": "admin_router.py:135",
+   "auth": "admin",
+   "file": "admin_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/users",
+   "ref": "admin_router.py:153",
+   "auth": "admin",
+   "file": "admin_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/users/{user_id}/toggle-status",
+   "ref": "admin_router.py:192",
+   "auth": "admin",
+   "file": "admin_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/users/{user_id}/toggle-admin",
+   "ref": "admin_router.py:220",
+   "auth": "admin",
+   "file": "admin_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/admin-users",
+   "ref": "admin_router.py:269",
+   "auth": "admin",
+   "file": "admin_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/admin-users/grant",
+   "ref": "admin_router.py:294",
+   "auth": "admin",
+   "file": "admin_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/admin-users/revoke",
+   "ref": "admin_router.py:311",
+   "auth": "admin",
+   "file": "admin_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/requests",
+   "ref": "admin_router.py:331",
+   "auth": "admin",
+   "file": "admin_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/admin/requests/{request_id}",
+   "ref": "admin_router.py:355",
+   "auth": "admin",
+   "file": "admin_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/health",
+   "ref": "admin_system_health.py:58",
+   "auth": "admin",
+   "file": "admin_system_health.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/metrics",
+   "ref": "admin_system_health.py:106",
+   "auth": "admin",
+   "file": "admin_system_health.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/config",
+   "ref": "admin_system_health.py:197",
+   "auth": "admin",
+   "file": "admin_system_health.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/cache",
+   "ref": "admin_system_health.py:218",
+   "auth": "admin",
+   "file": "admin_system_health.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/cache/flush",
+   "ref": "admin_system_health.py:239",
+   "auth": "admin",
+   "file": "admin_system_health.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/cache/flush-pattern",
+   "ref": "admin_system_health.py:255",
+   "auth": "admin",
+   "file": "admin_system_health.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/jobs",
+   "ref": "admin_system_ops.py:44",
+   "auth": "admin",
+   "file": "admin_system_ops.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/audit-stats",
+   "ref": "admin_system_ops.py:71",
+   "auth": "admin",
+   "file": "admin_system_ops.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/ingestion-stats",
+   "ref": "admin_system_ops.py:125",
+   "auth": "admin",
+   "file": "admin_system_ops.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/maintenance/purge-failed-jobs",
+   "ref": "admin_system_ops.py:155",
+   "auth": "admin",
+   "file": "admin_system_ops.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/maintenance/cleanup-sessions",
+   "ref": "admin_system_ops.py:173",
+   "auth": "admin",
+   "file": "admin_system_ops.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/maintenance/vacuum-db",
+   "ref": "admin_system_ops.py:193",
+   "auth": "admin",
+   "file": "admin_system_ops.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/maintenance/rebuild-search-index",
+   "ref": "admin_system_ops.py:207",
+   "auth": "admin",
+   "file": "admin_system_ops.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/storage",
+   "ref": "admin_system_ops.py:224",
+   "auth": "admin",
+   "file": "admin_system_ops.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/services",
+   "ref": "admin_system_ops.py:243",
+   "auth": "admin",
+   "file": "admin_system_ops.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/services/{service_name}/toggle",
+   "ref": "admin_system_ops.py:265",
+   "auth": "admin",
+   "file": "admin_system_ops.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/stats-overview",
+   "ref": "admin_system_ops.py:308",
+   "auth": "admin",
+   "file": "admin_system_ops.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/users/presence",
+   "ref": "admin_user_mgmt_routes.py:75",
+   "auth": "admin",
+   "file": "admin_user_mgmt_routes.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/queue",
+   "ref": "admin_user_mgmt_routes.py:152",
+   "auth": "admin",
+   "file": "admin_user_mgmt_routes.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/admin-room/permissions",
+   "ref": "admin_user_mgmt_routes.py:207",
+   "auth": "admin",
+   "file": "admin_user_mgmt_routes.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/admin-room/assign",
+   "ref": "admin_user_mgmt_routes.py:268",
+   "auth": "admin",
+   "file": "admin_user_mgmt_routes.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/system/admin-room/revoke",
+   "ref": "admin_user_mgmt_routes.py:317",
+   "auth": "admin",
+   "file": "admin_user_mgmt_routes.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/system/admin-room/audit",
+   "ref": "admin_user_mgmt_routes.py:364",
+   "auth": "admin",
+   "file": "admin_user_mgmt_routes.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/api-keys",
+   "ref": "api_key_router.py:48",
+   "auth": "user(JWT)",
+   "file": "api_key_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/api-keys",
+   "ref": "api_key_router.py:73",
+   "auth": "user(JWT)",
+   "file": "api_key_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/api-keys/{key_id}",
+   "ref": "api_key_router.py:105",
+   "auth": "user(JWT)",
+   "file": "api_key_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/telegram",
+   "ref": "auth_router.py:172",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/google",
+   "ref": "auth_router.py:202",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/refresh",
+   "ref": "auth_router.py:234",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/logout",
+   "ref": "auth_router.py:287",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/login",
+   "ref": "auth_router.py:341",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/register",
+   "ref": "auth_router.py:388",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/verify-email",
+   "ref": "auth_router.py:416",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/resend-verification",
+   "ref": "auth_router.py:436",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/link-email",
+   "ref": "auth_router.py:455",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/export-data",
+   "ref": "auth_router.py:489",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/forgot-password",
+   "ref": "auth_router.py:552",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/reset-password",
+   "ref": "auth_router.py:567",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/2fa",
+   "ref": "auth_router.py:590",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/otp/send",
+   "ref": "auth_router.py:635",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/otp/verify",
+   "ref": "auth_router.py:679",
+   "auth": "public+mixed",
+   "file": "auth_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/authors",
+   "ref": "authors_router.py:37",
+   "auth": "public",
+   "file": "authors_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/authors/{author_id}",
+   "ref": "authors_router.py:67",
+   "auth": "public",
+   "file": "authors_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/billing/tiers",
+   "ref": "billing_router.py:108",
+   "auth": "user(JWT)",
+   "file": "billing_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/billing/select",
+   "ref": "billing_router.py:129",
+   "auth": "user(JWT)",
+   "file": "billing_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/billing/current",
+   "ref": "billing_router.py:143",
+   "auth": "user(JWT)",
+   "file": "billing_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/billing/checkout",
+   "ref": "billing_router.py:166",
+   "auth": "user(JWT)",
+   "file": "billing_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/billing/history",
+   "ref": "billing_router.py:185",
+   "auth": "user(JWT)",
+   "file": "billing_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/billing/webhook",
+   "ref": "billing_router.py:224",
+   "auth": "user(JWT)",
+   "file": "billing_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/books/search",
+   "ref": "books_router.py:106",
+   "auth": "mixed",
+   "file": "books_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/books/{book_id}",
+   "ref": "books_router.py:202",
+   "auth": "mixed",
+   "file": "books_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/books/{book_id}/license",
+   "ref": "books_router.py:240",
+   "auth": "mixed",
+   "file": "books_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/books/{book_id}/download",
+   "ref": "books_router.py:272",
+   "auth": "mixed",
+   "file": "books_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/books/{book_id}/download-file",
+   "ref": "books_router.py:322",
+   "auth": "mixed",
+   "file": "books_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/categories",
+   "ref": "categories_router.py:20",
+   "auth": "public",
+   "file": "categories_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/chat/send",
+   "ref": "chat_router.py:120",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/chat/images/upload",
+   "ref": "chat_router.py:163",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/chat/history",
+   "ref": "chat_router.py:193",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/chat/history",
+   "ref": "chat_router.py:241",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/chat/conversations",
+   "ref": "chat_router.py:262",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/chat/conversations",
+   "ref": "chat_router.py:292",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/chat/conversations/{conversation_id}/rename",
+   "ref": "chat_router.py:318",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/chat/conversations/{conversation_id}/pin",
+   "ref": "chat_router.py:342",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/chat/conversations/{conversation_id}/archive",
+   "ref": "chat_router.py:364",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/chat/conversations/{conversation_id}",
+   "ref": "chat_router.py:386",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/chat/messages/{message_id}/react",
+   "ref": "chat_router.py:406",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/chat/messages/{message_id}/react",
+   "ref": "chat_router.py:431",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/chat/messages/{message_id}",
+   "ref": "chat_router.py:456",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/chat/messages/{message_id}",
+   "ref": "chat_router.py:474",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/chat/regenerate",
+   "ref": "chat_router.py:501",
+   "auth": "user(JWT)",
+   "file": "chat_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/books/{book_id}/report",
+   "ref": "compliance_router.py:92",
+   "auth": "user(JWT)",
+   "file": "compliance_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/reviews/{review_id}/report",
+   "ref": "compliance_router.py:127",
+   "auth": "user(JWT)",
+   "file": "compliance_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/library/upload-url",
+   "ref": "compliance_router.py:162",
+   "auth": "user(JWT)",
+   "file": "compliance_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/reports",
+   "ref": "compliance_router.py:215",
+   "auth": "user(JWT)",
+   "file": "compliance_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/library/submit",
+   "ref": "compliance_router.py:252",
+   "auth": "user(JWT)",
+   "file": "compliance_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/library/submissions",
+   "ref": "compliance_router.py:291",
+   "auth": "user(JWT)",
+   "file": "compliance_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/content-reports",
+   "ref": "compliance_router.py:332",
+   "auth": "user(JWT)",
+   "file": "compliance_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/content-reports/{report_id}/resolve",
+   "ref": "compliance_router.py:361",
+   "auth": "user(JWT)",
+   "file": "compliance_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/submissions",
+   "ref": "compliance_router.py:401",
+   "auth": "user(JWT)",
+   "file": "compliance_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/submissions/{submission_id}/review",
+   "ref": "compliance_router.py:429",
+   "auth": "user(JWT)",
+   "file": "compliance_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/discover",
+   "ref": "discover_router.py:32",
+   "auth": "public(optional-user)",
+   "file": "discover_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/gamification",
+   "ref": "gamification_router.py:45",
+   "auth": "user(JWT)",
+   "file": "gamification_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/gamification/checkin",
+   "ref": "gamification_router.py:76",
+   "auth": "user(JWT)",
+   "file": "gamification_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/gamification/checkins",
+   "ref": "gamification_router.py:103",
+   "auth": "user(JWT)",
+   "file": "gamification_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/saved-books",
+   "ref": "library_router.py:148",
+   "auth": "user(JWT)",
+   "file": "library_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/saved-books/{book_id}",
+   "ref": "library_router.py:182",
+   "auth": "user(JWT)",
+   "file": "library_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/users/me/saved-books/{book_id}",
+   "ref": "library_router.py:194",
+   "auth": "user(JWT)",
+   "file": "library_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/collections",
+   "ref": "library_router.py:209",
+   "auth": "user(JWT)",
+   "file": "library_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/collections",
+   "ref": "library_router.py:237",
+   "auth": "user(JWT)",
+   "file": "library_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/users/me/collections/{collection_id}",
+   "ref": "library_router.py:265",
+   "auth": "user(JWT)",
+   "file": "library_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/users/me/collections/{collection_id}",
+   "ref": "library_router.py:285",
+   "auth": "user(JWT)",
+   "file": "library_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/collections/{collection_id}/books",
+   "ref": "library_router.py:296",
+   "auth": "user(JWT)",
+   "file": "library_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/users/me/collections/{collection_id}/books/{book_id}",
+   "ref": "library_router.py:309",
+   "auth": "user(JWT)",
+   "file": "library_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/recently-viewed",
+   "ref": "library_router.py:324",
+   "auth": "user(JWT)",
+   "file": "library_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/recently-viewed",
+   "ref": "library_router.py:352",
+   "auth": "user(JWT)",
+   "file": "library_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/internal/storage/upload/{object_key:path}",
+   "ref": "local_storage_router.py:56",
+   "auth": "internal(local-only)",
+   "file": "local_storage_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/notifications",
+   "ref": "notification_router.py:56",
+   "auth": "user(JWT)",
+   "file": "notification_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/notifications/{notification_id}/read",
+   "ref": "notification_router.py:91",
+   "auth": "user(JWT)",
+   "file": "notification_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/notifications/read-all",
+   "ref": "notification_router.py:108",
+   "auth": "user(JWT)",
+   "file": "notification_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/users/me/notifications/{notification_id}",
+   "ref": "notification_router.py:119",
+   "auth": "user(JWT)",
+   "file": "notification_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/notification-preferences",
+   "ref": "notification_router.py:139",
+   "auth": "user(JWT)",
+   "file": "notification_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/users/me/notification-preferences",
+   "ref": "notification_router.py:152",
+   "auth": "user(JWT)",
+   "file": "notification_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/offline/downloads",
+   "ref": "offline_router.py:83",
+   "auth": "user(JWT)",
+   "file": "offline_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/offline/downloads/{book_id}",
+   "ref": "offline_router.py:112",
+   "auth": "user(JWT)",
+   "file": "offline_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/offline/downloads/{book_id}",
+   "ref": "offline_router.py:159",
+   "auth": "user(JWT)",
+   "file": "offline_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/offline/downloads/{book_id}/open",
+   "ref": "offline_router.py:172",
+   "auth": "user(JWT)",
+   "file": "offline_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/notifications/push/subscribe",
+   "ref": "push_router.py:58",
+   "auth": "user(JWT)",
+   "file": "push_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/users/me/notifications/push/subscribe",
+   "ref": "push_router.py:84",
+   "auth": "user(JWT)",
+   "file": "push_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/roles",
+   "ref": "rbac_router.py:47",
+   "auth": "admin",
+   "file": "rbac_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/roles/assign",
+   "ref": "rbac_router.py:74",
+   "auth": "admin",
+   "file": "rbac_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/roles/revoke",
+   "ref": "rbac_router.py:93",
+   "auth": "admin",
+   "file": "rbac_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/roles/permissions",
+   "ref": "rbac_router.py:112",
+   "auth": "admin",
+   "file": "rbac_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/books/{book_id}/bookmarks",
+   "ref": "reader_router.py:137",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/books/{book_id}/bookmarks",
+   "ref": "reader_router.py:153",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/books/{book_id}/bookmarks/{bookmark_id}",
+   "ref": "reader_router.py:166",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/books/{book_id}/notes",
+   "ref": "reader_router.py:179",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/books/{book_id}/notes",
+   "ref": "reader_router.py:206",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/books/{book_id}/notes/{note_id}",
+   "ref": "reader_router.py:229",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/books/{book_id}/notes/{note_id}",
+   "ref": "reader_router.py:242",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/books/{book_id}/notes/{note_id}/anchor",
+   "ref": "reader_router.py:266",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/books/{book_id}/notes/{note_id}/anchor",
+   "ref": "reader_router.py:282",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/books/{book_id}/notes/{note_id}/anchor",
+   "ref": "reader_router.py:304",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/books/{book_id}/content",
+   "ref": "reader_router.py:317",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/books/{book_id}/reading-progress",
+   "ref": "reader_router.py:357",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/books/{book_id}/reading-progress",
+   "ref": "reader_router.py:372",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/reading-progress/{book_id}",
+   "ref": "reader_router.py:400",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/users/me/reading-progress/{book_id}",
+   "ref": "reader_router.py:415",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/reading-progress",
+   "ref": "reader_router.py:436",
+   "auth": "user(JWT)",
+   "file": "reader_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/recommendations",
+   "ref": "recommendations_router.py:33",
+   "auth": "public(optional-user)",
+   "file": "recommendations_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/requests",
+   "ref": "requests_router.py:74",
+   "auth": "user(JWT)",
+   "file": "requests_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/requests",
+   "ref": "requests_router.py:101",
+   "auth": "user(JWT)",
+   "file": "requests_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/requests/{request_id}",
+   "ref": "requests_router.py:123",
+   "auth": "user(JWT)",
+   "file": "requests_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/requests/{request_id}",
+   "ref": "requests_router.py:144",
+   "auth": "user(JWT)",
+   "file": "requests_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/books/{book_id}/reviews",
+   "ref": "reviews_router.py:60",
+   "auth": "user(JWT)",
+   "file": "reviews_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/reviews",
+   "ref": "reviews_router.py:84",
+   "auth": "user(JWT)",
+   "file": "reviews_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/reviews",
+   "ref": "reviews_router.py:104",
+   "auth": "user(JWT)",
+   "file": "reviews_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/reviews/{review_id}/helpful",
+   "ref": "reviews_router.py:123",
+   "auth": "user(JWT)",
+   "file": "reviews_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/reviews/{review_id}",
+   "ref": "reviews_router.py:135",
+   "auth": "user(JWT)",
+   "file": "reviews_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sessions",
+   "ref": "session_router.py:54",
+   "auth": "user(JWT)",
+   "file": "session_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/sessions/{session_id}",
+   "ref": "session_router.py:81",
+   "auth": "user(JWT)",
+   "file": "session_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/sessions",
+   "ref": "session_router.py:106",
+   "auth": "user(JWT)",
+   "file": "session_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/translate",
+   "ref": "translation_router.py:27",
+   "auth": "user(JWT)",
+   "file": "translation_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me",
+   "ref": "users_router.py:298",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/profile",
+   "ref": "users_router.py:320",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/users/me/profile",
+   "ref": "users_router.py:346",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/stats",
+   "ref": "users_router.py:370",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/activity",
+   "ref": "users_router.py:382",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/users/me",
+   "ref": "users_router.py:407",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/users/me/password",
+   "ref": "users_router.py:424",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/email/change",
+   "ref": "users_router.py:446",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/email/confirm",
+   "ref": "users_router.py:464",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/2fa/status",
+   "ref": "users_router.py:486",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/2fa/setup",
+   "ref": "users_router.py:514",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/2fa/verify",
+   "ref": "users_router.py:530",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/2fa/disable",
+   "ref": "users_router.py:548",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/me/avatar",
+   "ref": "users_router.py:570",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/login-history",
+   "ref": "users_router.py:607",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users/me/preferences",
+   "ref": "users_router.py:635",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/users/me/preferences",
+   "ref": "users_router.py:647",
+   "auth": "user(JWT)",
+   "file": "users_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/vocabulary/stats",
+   "ref": "vocabulary_router.py:101",
+   "auth": "user(JWT)",
+   "file": "vocabulary_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/vocabulary/review/due",
+   "ref": "vocabulary_router.py:112",
+   "auth": "user(JWT)",
+   "file": "vocabulary_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/vocabulary/review",
+   "ref": "vocabulary_router.py:124",
+   "auth": "user(JWT)",
+   "file": "vocabulary_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/vocabulary/import",
+   "ref": "vocabulary_router.py:149",
+   "auth": "user(JWT)",
+   "file": "vocabulary_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/vocabulary",
+   "ref": "vocabulary_router.py:176",
+   "auth": "user(JWT)",
+   "file": "vocabulary_router.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/vocabulary",
+   "ref": "vocabulary_router.py:210",
+   "auth": "user(JWT)",
+   "file": "vocabulary_router.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/vocabulary/{word_id}",
+   "ref": "vocabulary_router.py:240",
+   "auth": "user(JWT)",
+   "file": "vocabulary_router.py"
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/vocabulary/{word_id}",
+   "ref": "vocabulary_router.py:252",
+   "auth": "user(JWT)",
+   "file": "vocabulary_router.py"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/vocabulary/{word_id}",
+   "ref": "vocabulary_router.py:284",
+   "auth": "user(JWT)",
+   "file": "vocabulary_router.py"
+  }
+ ]
+}

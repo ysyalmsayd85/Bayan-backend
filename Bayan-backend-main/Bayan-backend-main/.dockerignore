@@ -1,0 +1,83 @@
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# CI/CD (not needed in runtime image)
+.github/
+
+# Environment
+.env
+.env.*
+.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Test & dev files
+tests/
+test_*.py
+conftest.py
+run_*.py
+create_all_tables.py
+export_code.py
+seed_test_data.py
+simulate_endpoints.py
+start_server.py
+step2.txt
+zamzam_refs_before.txt
+audit.py
+chat.py
+
+# Docs (not needed at runtime)
+docs/
+scan_results/
+*.md
+*.txt
+verify_contract_report.txt
+COMPONENT_STATUS_REPORT.md
+FINAL_SIMULATION_REPORT.md
+PROGRESS_REPORT.md
+PROJECT_MAP.md
+SIMULATION_REPORT*.md
+SYSTEM_REPORT.md
+SYSTEM_STATUS_REPORT.md
+mobile_web_development_report.md
+
+# Ops (monitoring configs not needed in image)
+ops/
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+reports/
+
+# Dependency files (Pipfile is dead)
+Pipfile
+Pipfile.lock
+requirements.txt
+
+# Docker (dev files, not for production builds)
+docker-compose.yml
+docker-entrypoint.sh
+
+# Scripts (dev only)
+scripts/
+run_perf_full.sh
+start_api.sh
+run_jobs.py
+run_security_audit.py
+
+# Database seeds (not needed in prod image)
+database/seeds/
+neon_database.sql
+
+# OS artifacts
+.DS_Store
+Thumbs.db

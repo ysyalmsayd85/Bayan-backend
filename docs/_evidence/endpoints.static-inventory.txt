@@ -1,0 +1,50 @@
+# Static endpoint inventory (source grep, no app import)
+date_utc: 2026-10-10T05:31:27Z
+git_rev: c2b299642f74a40ac1b7bb0a7c03f741d7dd2ed4
+method: grep -rhE '@[a-z_]*router\.(get|post|put|patch|delete)' presentation/api/routers/*.py
+
+     23 delete
+     78 get
+      4 patch
+     80 post
+     12 put
+
+total_decorator_routes: 197
+
+== per-file ==
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/__init__.py:0
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_backup_routes.py:5
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_books_router.py:8
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_metrics_routes.py:0
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_monitoring_reports.py:6
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_router.py:10
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_system_health.py:6
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_system_ops.py:11
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_system_router.py:0
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_user_mgmt_routes.py:6
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/api_key_router.py:3
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/auth_router.py:15
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/authors_router.py:2
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/billing_router.py:6
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/books_router.py:5
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/categories_router.py:1
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/chat_router.py:15
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/compliance_router.py:10
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/discover_router.py:1
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/gamification_router.py:3
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/health.py:0
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/library_router.py:11
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/local_storage_router.py:1
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/notification_router.py:6
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/offline_router.py:4
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/push_router.py:2
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/rbac_router.py:4
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/reader_router.py:16
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/recommendations_router.py:1
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/requests_router.py:4
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/reviews_router.py:5
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/session_router.py:3
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/translation_router.py:1
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/users_router.py:17
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/vocabulary_router.py:9
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/websocket_router.py:0

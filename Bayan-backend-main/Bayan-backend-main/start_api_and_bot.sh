@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ────────────────────────────────────────────────────────────────────────────
+# start_api_and_bot.sh — Railway startup for Bayan Backend
+#
+# Starts three processes in the same container:
+#   1. FastAPI API server on Railway's $PORT (public, externally routed),
+#      honouring API_WORKERS (default 2).  Uvicorn's master process shares the
+#      listening socket across workers, so all workers serve $PORT.
+#   2. Telegram bot health server on port 8081 (internal only)
+#   3. Background harvest worker (queue polling + daily discovery + auth jobs)
+#      with its own health server on port 9090 (WORKER_HEALTH_PORT).
+#
+# Horizontal-scaling (sticky sessions) notes:
+#   - The per-user download quota is Redis-backed (no sticky sessions needed).
+#   - WebSocket connections are managed per-process, so a client pinned to one
+#     worker only receives push notifications delivered to *that* worker's
+#     consumer.  If the push-feature must fan-out across replicas, use sticky
+#     sessions (or increase WebSocket consumer parallelism deliberately).
+#   - Redis-backed rate limiting / quotas remain correct with any worker count.
+#
+# To disable optional sidecars set BOT_ENABLED=false and/or WORKER_ENABLED=false.
+#
+# IMPORTANT: Set JWT_SECRET_KEY in Railway environment variables.
+#   If unset, the API generates an ephemeral key on each deploy, which
+#   invalidates ALL active user sessions (forces re-login for every user).
+# ────────────────────────────────────────────────────────────────────────────
+if [ -z "${JWT_SECRET_KEY:-}" ]; then
+  echo "[WARN] JWT_SECRET_KEY is not set — ALL sessions invalidated on every deploy!" >&2
+  echo "[WARN] Set JWT_SECRET_KEY in Railway dashboard to persist sessions across restarts." >&2
+fi
+
+# Run database migrations (idempotent — safe on every boot)
+echo "[start] Running database migrations..."
+uv run alembic upgrade head
+echo "[start] Migrations complete."
+
+# Start the FastAPI API server on Railway's $PORT (public, externally routed)
+API_PORT="${PORT:-8000}"
+API_WORKERS="${API_WORKERS:-2}"
+if [ "$API_WORKERS" -lt 1 ]; then
+  API_WORKERS=1
+fi
+if [ "$API_WORKERS" -gt 1 ]; then
+  echo "[start] API starting with $API_WORKERS uvicorn workers on port $API_PORT"
+  uv run uvicorn entrypoints.api_main:app --host 0.0.0.0 --port "$API_PORT" --workers "$API_WORKERS" &
+else
+  echo "[start] API starting (single worker) on port $API_PORT"
+  uv run python -m entrypoints.api_main &
+fi
+API_PID=$!
+echo "[start] API started (PID=$API_PID, port=$API_PORT, workers=$API_WORKERS)"
+
+# Start the Telegram bot health server on 8081 (internal, never exposed)
+# Set BOT_ENABLED=false or BOT_ENABLED=0 to disable the bot.
+_BOT_DISABLED=false
+if [ "${BOT_ENABLED:-true}" = "false" ] || [ "${BOT_ENABLED:-1}" = "0" ]; then
+    _BOT_DISABLED=true
+fi
+
+if [ "$_BOT_DISABLED" = "false" ]; then
+    HEALTH_PORT=8081 uv run python -m entrypoints.bot_main &
+    BOT_PID=$!
+    echo "[start] Bot health server started (PID=$BOT_PID, port=8081)"
+else
+    echo "[start] Bot health server disabled (BOT_ENABLED=${BOT_ENABLED:-})"
+fi
+
+# Start the background harvest worker (queue polling, daily discovery, auth
+# jobs, scheduled backups). Set WORKER_ENABLED=false or WORKER_ENABLED=0 to
+# disable it.
+_WORKER_DISABLED=false
+if [ "${WORKER_ENABLED:-true}" = "false" ] || [ "${WORKER_ENABLED:-1}" = "0" ]; then
+    _WORKER_DISABLED=true
+fi
+
+if [ "$_WORKER_DISABLED" = "false" ]; then
+    uv run python -m entrypoints.worker_main &
+    WORKER_PID=$!
+    echo "[start] Worker started (PID=$WORKER_PID, health port=${WORKER_HEALTH_PORT:-9090})"
+else
+    echo "[start] Worker disabled (WORKER_ENABLED=${WORKER_ENABLED:-})"
+fi
+
+# Trap SIGTERM/SIGINT and forward to children
+cleanup() {
+    echo "[start] Shutting down..."
+    kill -TERM "$API_PID" 2>/dev/null || true
+    if [ "$_BOT_DISABLED" = "false" ]; then
+        kill -TERM "$BOT_PID" 2>/dev/null || true
+    fi
+    if [ "$_WORKER_DISABLED" = "false" ]; then
+        kill -TERM "$WORKER_PID" 2>/dev/null || true
+    fi
+    wait "$API_PID" 2>/dev/null || true
+    if [ "$_BOT_DISABLED" = "false" ]; then
+        wait "$BOT_PID" 2>/dev/null || true
+    fi
+    if [ "$_WORKER_DISABLED" = "false" ]; then
+        wait "$WORKER_PID" 2>/dev/null || true
+    fi
+    echo "[start] Shutdown complete."
+    exit 0
+}
+trap cleanup INT TERM
+
+# Wait for either process to exit; if it's the API, exit non-zero
+if [ "$_BOT_DISABLED" = "false" ] && [ "$_WORKER_DISABLED" = "false" ]; then
+    wait -n "$API_PID" "$BOT_PID" "$WORKER_PID" 2>/dev/null || true
+elif [ "$_BOT_DISABLED" = "false" ]; then
+    wait -n "$API_PID" "$BOT_PID" 2>/dev/null || true
+elif [ "$_WORKER_DISABLED" = "false" ]; then
+    wait -n "$API_PID" "$WORKER_PID" 2>/dev/null || true
+else
+    wait "$API_PID" 2>/dev/null || true
+fi
+EXIT_CODE=$?
+
+if ! kill -0 "$API_PID" 2>/dev/null; then
+    echo "[start] FATAL: API process exited (code=$EXIT_CODE) — stopping container." >&2
+    if [ "$_BOT_DISABLED" = "false" ]; then
+        kill -TERM "$BOT_PID" 2>/dev/null || true
+    fi
+    if [ "$_WORKER_DISABLED" = "false" ]; then
+        kill -TERM "$WORKER_PID" 2>/dev/null || true
+    fi
+    exit "${EXIT_CODE:-1}"
+fi
+
+# If a sidecar exited, keep the API running (non-fatal)
+if [ "$_BOT_DISABLED" = "false" ] && ! kill -0 "$BOT_PID" 2>/dev/null; then
+    echo "[start] Bot health server exited (code=$EXIT_CODE) — API continues."
+fi
+if [ "$_WORKER_DISABLED" = "false" ] && ! kill -0 "$WORKER_PID" 2>/dev/null; then
+    echo "[start] Worker exited (code=$EXIT_CODE) — API continues."
+fi
+wait "$API_PID" 2>/dev/null || true

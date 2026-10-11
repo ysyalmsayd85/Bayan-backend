@@ -1,0 +1,375 @@
+# Bayan Phase 0 baseline counts
+date_utc: 2026-10-10T05:30:10Z
+git_rev: c2b299642f74a40ac1b7bb0a7c03f741d7dd2ed4
+git_tag: docs-baseline-2026-10-10
+
+== FRONTEND ==
+--- app/page.tsx files ---
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/admin/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/auth/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/author/[name]/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/bayan/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/billing/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/book/[id]/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/design-system/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/discover/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/explore/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/library/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/library/submissions/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/profile/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/publish/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/reader/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/recommendations/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/requests/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/reviews/page.tsx
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/app/vocabulary/page.tsx
+page_tsx_count: 19
+
+--- lib/api ---
+account.ts
+admin-system-extended.ts
+admin-system.ts
+admin.ts
+admins.ts
+api-keys.ts
+auth.ts
+billing.ts
+books.ts
+chat.ts
+client.ts
+constants.ts
+contracts.ts
+discover.ts
+gamification.ts
+index.ts
+library.ts
+notifications.ts
+offline.ts
+presigned-upload.ts
+profile.ts
+publish.ts
+push-notifications.ts
+rbac.ts
+reader.ts
+reading-progress.ts
+recommendations.ts
+refresh-instrumentation.ts
+report.ts
+requests.ts
+reviews.ts
+roles.ts
+vocabulary.ts
+websocket.ts
+lib_api_entries: 34
+
+--- lib stores ---
+admin-store.ts
+auth-store.ts
+book-store.ts
+chat-store.ts
+discover-store.ts
+gamification-store.ts
+language-store.ts
+library-store.ts
+profile-store.ts
+reader-store.ts
+request-store.ts
+review-store.ts
+search-store.ts
+subscription-store.ts
+ui-store.ts
+vocabulary-store.ts
+stores_count: 16
+
+--- lib hooks ---
+use-admin.ts
+use-ai-chat.ts
+use-api-error.ts
+use-audio-playback.ts
+use-audio-pronunciation.ts
+use-auth.ts
+use-book-detail.ts
+use-book-reviews.ts
+use-books.ts
+use-categories.ts
+use-dev-analytics.ts
+use-discover.ts
+use-focus-trap.ts
+use-gamification.ts
+use-google-signin.ts
+use-infinite-scroll.ts
+use-install-prompt.ts
+use-is-admin.ts
+use-language.ts
+use-library.ts
+use-notifications.ts
+use-online.ts
+use-profile.ts
+use-reader-selection.ts
+use-reader-translation.ts
+use-reader.ts
+use-reading-sync.ts
+use-reduced-data.ts
+use-requests.ts
+use-reviews.ts
+use-rtl.ts
+use-search.ts
+use-subscription.ts
+use-theme-color.ts
+use-translation-enhanced.ts
+use-translation-target.ts
+use-translation.ts
+use-vocabulary.ts
+use-web-vitals.ts
+hooks_count: 39
+
+--- i18n ---
+ar.json
+bn.json
+detect-language.ts
+en.json
+es.json
+fr.json
+hi.json
+index.ts
+pt.json
+route-metadata.ts
+rtl.ts
+ru.json
+ur.json
+zh.json
+json_locales: 10
+en_json_lines: 1763
+
+--- env ---
+25
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
+NEXT_PUBLIC_ENV=development
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=
+NEXT_PUBLIC_TELEGRAM_BOT_USERNAME=
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=
+NEXT_PUBLIC_FEATURE_LIBRARY=true
+NEXT_PUBLIC_FEATURE_READER=true
+NEXT_PUBLIC_FEATURE_REVIEWS=true
+NEXT_PUBLIC_FEATURE_NOTIFICATIONS=true
+NEXT_PUBLIC_FEATURE_DISCOVER=true
+NEXT_PUBLIC_FEATURE_PROFILE_EXTENDED=true
+NEXT_PUBLIC_FEATURE_ADMIN_EXTENDED=true
+NEXT_PUBLIC_FEATURE_CHAT=true
+NEXT_PUBLIC_FEATURE_BILLING=true
+NEXT_PUBLIC_FEATURE_GAMIFICATION=true
+NEXT_PUBLIC_FEATURE_CONTENT_LICENSING=true
+NEXT_PUBLIC_FEATURE_CONTENT_REPORTING=true
+NEXT_PUBLIC_FEATURE_HIGHLIGHTS=true
+NEXT_PUBLIC_FEATURE_READING_PROGRESS_SYNC=true
+NEXT_PUBLIC_FEATURE_AUTH_MAGIC_LINK=true
+NEXT_PUBLIC_FEATURE_FAV_CATEGORIES=true
+NEXT_PUBLIC_FEATURE_PRIVACY_SETTINGS=true
+NEXT_PUBLIC_FEATURE_READING_HISTORY=true
+NEXT_PUBLIC_AUTH_REFRESH_COOKIE=true
+NEXT_PUBLIC_FEATURE_SELF_PUBLISHING=true
+
+--- FE tests ---
+unit_test_files: 269
+e2e_specs: 38
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/a11y-discovery.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/a11y-reader.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/a11y.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/admin.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/auth.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/authz.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/billing-flow.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/books.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/chat-flow.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/chat.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/contract-verify.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/endpoint-coverage.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/flows.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/gamification-flow.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/i18n.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/library.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/notifications.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/offline.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/phase5-a11y.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/phase5-auth-gates.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/phase5-content-surfaces.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/phase5-destructive-confirms.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/phase6-a11y.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/phase7-a11y.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/profile.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/publish-flow.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/pwa.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/reader-render.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/reader.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/report-flow.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/reviews.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/rtl.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/search-flow.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/search.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/shell.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/two-fa.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/vocabulary.spec.ts
+/workspaces/my/Bayan-frontend-main/Bayan-frontend-main/tests/e2e/word-details.spec.ts
+
+== BACKEND ==
+--- routers ---
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/__init__.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_backup_routes.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_books_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_metrics_routes.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_monitoring_reports.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_system_health.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_system_ops.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_system_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_user_mgmt_routes.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/api_key_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/auth_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/authors_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/billing_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/books_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/categories_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/chat_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/compliance_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/discover_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/gamification_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/health.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/library_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/local_storage_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/notification_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/offline_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/push_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/rbac_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/reader_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/recommendations_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/requests_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/reviews_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/session_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/translation_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/users_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/vocabulary_router.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/websocket_router.py
+router_files: 36
+router_decorators: 182
+
+--- per-file decorators ---
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/__init__.py:0
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_backup_routes.py:5
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_books_router.py:8
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_metrics_routes.py:0
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_monitoring_reports.py:6
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_router.py:10
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_system_health.py:6
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_system_ops.py:11
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_system_router.py:0
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/admin_user_mgmt_routes.py:6
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/api_key_router.py:3
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/auth_router.py:15
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/authors_router.py:2
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/billing_router.py:6
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/books_router.py:5
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/categories_router.py:1
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/chat_router.py:15
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/compliance_router.py:0
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/discover_router.py:1
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/gamification_router.py:3
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/health.py:0
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/library_router.py:11
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/local_storage_router.py:1
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/notification_router.py:4
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/offline_router.py:4
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/push_router.py:2
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/rbac_router.py:4
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/reader_router.py:13
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/recommendations_router.py:1
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/requests_router.py:4
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/reviews_router.py:5
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/session_router.py:3
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/translation_router.py:1
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/users_router.py:17
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/vocabulary_router.py:9
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/presentation/api/routers/websocket_router.py:0
+
+--- tables ---
+achievements
+admin_audit_log
+admins
+api_keys
+authors
+banned_users
+billing_events
+book_contents
+book_ingestion_jobs
+book_requests
+books
+categories
+chat_message_reactions
+chat_messages
+collection_books
+collections
+content_reports
+conversations
+daily_checkins
+daily_download_queue
+discover_seasonal
+login_events
+notification_outbox
+notification_preferences
+notifications
+permissions
+push_subscriptions
+reader_bookmarks
+reader_note_anchors
+reader_notes
+reading_progress
+recently_viewed
+recovery_codes
+review_helpful
+reviews
+role_permissions
+roles
+saved_books
+self_pub_submissions
+tenants
+user_accounts
+user_achievements
+user_downloads
+user_gamification
+user_identities
+user_preferences
+user_profiles
+user_roles
+user_sessions
+user_totp
+users
+users_profiles
+vocabulary_reviews
+vocabulary_words
+tablename_occurrences: 54
+
+--- migrations ---
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/migrations/versions/0049_chat_message_soft_delete.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/migrations/versions/0050_missing_query_indexes.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/migrations/versions/0051_permissions_tenant_code_unique.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/migrations/versions/0052_push_subscriptions.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/migrations/versions/0053_books_rating_denormalization.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/migrations/versions/0054_reader_note_anchors.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/migrations/versions/0055_phase4_tenant_scoped_constraints.py
+/workspaces/my/Bayan-backend-main/Bayan-backend-main/migrations/versions/0056_align_legacy_timestamps.py
+migration_files: 56
+
+--- BE tests ---
+test_files: 188
+all_test_py: 199
+
+--- versions ---
+    "next": "16.3.3",
+    "react": "^19",
+    "zustand": "^5.0.14"
+name = "bayan-core"
+version = "0.1.0"
+requires-python = ">=3.11"
+decorator_total_all_patterns: 197
+ws_plus_health_extra: 1 WS + 4 health (root,liveness,readiness,deep) => ~202 total
+page_tsx_correction: 19 page.tsx files (18 routes + 1 nested library/submissions)

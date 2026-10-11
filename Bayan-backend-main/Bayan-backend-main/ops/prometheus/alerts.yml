@@ -1,0 +1,324 @@
+# Prometheus Alerting Rules for Bayan Library System
+# =================================================
+# These rules define alerts that fire when specific conditions are met.
+# Requires: Prometheus with alertmanager configured.
+
+groups:
+  # ──────────────────────────────────────────────────────────────
+  # Application Alerts
+  # ──────────────────────────────────────────────────────────────
+  - name: bayan_application_alerts
+    rules:
+      # High Error Rate
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{status=~"5.."}[5m])) by (instance)
+          /
+          sum(rate(http_requests_total[5m])) by (instance)
+          > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "High error rate detected on {{ $labels.instance }}"
+          description: |
+            Error rate is {{ $value | humanizePercentage }} for the last 5 minutes.
+            This may indicate a service degradation or outage.
+          runbook: "Check application logs and recent deployments."
+
+      # High Request Latency
+      - alert: HighRequestLatency
+        expr: |
+          histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, instance))
+          > 2
+        for: 5m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "High request latency on {{ $labels.instance }}"
+          description: |
+            95th percentile response time is {{ $value }}s.
+            Threshold is 2 seconds.
+          runbook: "Check database query performance and external service calls."
+
+      # API Server Down
+      - alert: ApiServerDown
+        expr: up{job="bayan-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "API server is down"
+          description: |
+            API server instance {{ $labels.instance }} has been unreachable
+            for more than 1 minute.
+          runbook: "Check server process and restart if needed."
+
+      # Worker Process Down
+      - alert: WorkerProcessDown
+        expr: up{job="bayan-worker"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "Worker process is down"
+          description: |
+            Background worker instance {{ $labels.instance }} has been unreachable
+            for more than 2 minutes. Queue processing may be affected.
+          runbook: "Check worker logs and restart if needed."
+
+  # ──────────────────────────────────────────────────────────────
+  # Database Alerts
+  # ──────────────────────────────────────────────────────────────
+  - name: bayan_database_alerts
+    rules:
+      # Database Connection Pool Exhausted
+      - alert: DatabasePoolExhausted
+        expr: |
+          sqlalchemy_pool_connections_active
+          /
+          sqlalchemy_pool_connections_total
+          > 0.8
+        for: 2m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Database connection pool nearly exhausted"
+          description: |
+            Connection pool utilization is {{ $value | humanizePercentage }}.
+            This may cause request timeouts.
+          runbook: "Check for connection leaks and increase pool size if needed."
+
+      # Database Connection Pool Full
+      - alert: DatabasePoolFull
+        expr: sqlalchemy_pool_connections_active == sqlalchemy_pool_connections_total
+        for: 1m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "Database connection pool is full"
+          description: |
+            All database connections are in use. New requests will fail.
+          runbook: "Immediately check for connection leaks and scale if needed."
+
+      # PostgreSQL Down
+      - alert: PostgreSQLDown
+        expr: pg_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "PostgreSQL is down"
+          description: |
+            PostgreSQL instance {{ $labels.instance }} is unreachable.
+          runbook: "Check PostgreSQL service and restart if needed."
+
+      # High Database Query Duration
+      - alert: HighQueryDuration
+        expr: |
+          histogram_quantile(0.95, rate(pg_stat_activity_query_duration_seconds_bucket[5m]))
+          > 1
+        for: 5m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Slow database queries detected"
+          description: |
+            95th percentile query duration is {{ $value }}s.
+          runbook: "Analyze slow queries and add indexes if needed."
+
+      # Too Many Database Connections
+      - alert: TooManyDatabaseConnections
+        expr: pg_stat_activity_count > 80
+        for: 5m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Too many database connections"
+          description: |
+            Current connection count is {{ $value }}.
+            May hit max_connections limit soon.
+          runbook: "Check connection pool settings and client connections."
+
+  # ──────────────────────────────────────────────────────────────
+  # Redis Alerts
+  # ──────────────────────────────────────────────────────────────
+  - name: bayan_redis_alerts
+    rules:
+      # Redis Down
+      - alert: RedisDown
+        expr: redis_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "Redis is down"
+          description: |
+            Redis instance {{ $labels.instance }} is unreachable.
+            Rate limiting and caching are degraded.
+          runbook: "Check Redis service and restart if needed."
+
+      # Redis High Memory Usage
+      - alert: RedisHighMemory
+        expr: |
+          redis_memory_used_bytes
+          /
+          redis_memory_max_bytes
+          > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Redis memory usage is high"
+          description: |
+            Redis memory utilization is {{ $value | humanizePercentage }}.
+          runbook: "Check key expiration policies and increase memory if needed."
+
+      # Redis High Eviction Rate
+      - alert: RedisHighEviction
+        expr: rate(redis_evicted_keys_total[5m]) > 100
+        for: 5m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "High Redis key eviction rate"
+          description: |
+            {{ $value }} keys evicted per second.
+            Cache hit rate may be degraded.
+          runbook: "Increase Redis memory or review key TTL policies."
+
+  # ──────────────────────────────────────────────────────────────
+  # Queue & Worker Alerts
+  # ──────────────────────────────────────────────────────────────
+  - name: bayan_queue_alerts
+    rules:
+      # Queue Backlog
+      - alert: QueueBacklog
+        expr: pg_queue_pending_count > 100
+        for: 10m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Queue backlog detected"
+          description: |
+            {{ $value }} items pending in queue for more than 10 minutes.
+          runbook: "Check worker processing and increase concurrency if needed."
+
+      # Queue Critical Backlog
+      - alert: QueueCriticalBacklog
+        expr: pg_queue_pending_count > 500
+        for: 5m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "Critical queue backlog"
+          description: |
+            {{ $value }} items pending in queue. Processing is significantly
+            behind.
+          runbook: "Immediately check worker status and scale if needed."
+
+      # Queue Processing Stalled
+      - alert: QueueProcessingStalled
+        expr: |
+          rate(pg_queue_processed_total[15m]) == 0
+          and
+          pg_queue_pending_count > 0
+        for: 15m
+        labels:
+          severity: critical
+          team: backend
+        annotations:
+          summary: "Queue processing has stalled"
+          description: |
+            No items have been processed for 15 minutes but items are pending.
+          runbook: "Check worker process and logs for errors."
+
+  # ──────────────────────────────────────────────────────────────
+  # Notification Alerts
+  # ──────────────────────────────────────────────────────────────
+  - name: bayan_notification_alerts
+    rules:
+      # Notification Delivery Failed
+      - alert: NotificationDeliveryFailed
+        expr: rate(notification_delivery_failed_total[5m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Notification delivery failures"
+          description: |
+            {{ $value }} notifications failing per second.
+          runbook: "Check Telegram API status and notification adapter logs."
+
+      # Dead Letter Queue Growing
+      - alert: DeadLetterQueueGrowing
+        expr: redis_llen{key="notif:deadletter"} > 50
+        for: 10m
+        labels:
+          severity: warning
+          team: backend
+        annotations:
+          summary: "Dead letter queue is growing"
+          description: |
+            {{ $value }} messages in dead letter queue.
+          runbook: "Investigate failed notifications and retry or discard."
+
+  # ──────────────────────────────────────────────────────────────
+  # Security Alerts
+  # ──────────────────────────────────────────────────────────────
+  - name: bayan_security_alerts
+    rules:
+      # High Authentication Failures
+      - alert: HighAuthFailures
+        expr: rate(http_requests_total{path=~"/auth/.*", status="401"}[5m]) > 10
+        for: 5m
+        labels:
+          severity: warning
+          team: security
+        annotations:
+          summary: "High authentication failure rate"
+          description: |
+            {{ $value }} authentication failures per second.
+            May indicate brute force attack.
+          runbook: "Check rate limiter and IP blocking."
+
+      # Rate Limit Exceeded Frequently
+      - alert: RateLimitFrequent
+        expr: rate(http_requests_total{status="429"}[5m]) > 5
+        for: 5m
+        labels:
+          severity: info
+          team: security
+        annotations:
+          summary: "Rate limiting triggered frequently"
+          description: |
+            {{ $value }} rate limit responses per second.
+          runbook: "Review rate limit thresholds."
+
+      # Admin Actions Spike
+      - alert: AdminActionsSpike
+        expr: rate(http_requests_total{path=~"/admin/.*"}[5m]) > 50
+        for: 5m
+        labels:
+          severity: info
+          team: security
+        annotations:
+          summary: "Unusual admin activity spike"
+          description: |
+            {{ $value }} admin requests per second.
+          runbook: "Verify admin actions are legitimate."

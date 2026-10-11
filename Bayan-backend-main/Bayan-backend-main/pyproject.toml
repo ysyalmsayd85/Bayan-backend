@@ -1,0 +1,247 @@
+[project]
+name = "bayan-core"
+version = "0.1.0"
+description = "Bayan Library — Centralized digital library core system"
+requires-python = ">=3.11"
+dependencies = [
+    "aiogram>=3.29.1",
+    "aiohttp>=3.10.0",
+    "aiofiles>=24.1.0",
+    "asyncpg>=0.30.0",
+    "redis>=5.0.0",
+    "python-dotenv>=1.0.0",
+    "groq>=1.0.0",
+    "beautifulsoup4>=4.12.0",
+    "httpx[http2]>=0.27.0",
+    "google-genai>=1.0.0",
+    "sqlalchemy>=2.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "requests>=2.33.0",
+    "pygments>=2.20.0",
+    "aiodns>=3.1.1",
+    "curl-cffi>=0.15.0",
+    "defusedxml>=0.7.1",
+    "boto3>=1.34.0",
+    "python-multipart>=0.0.9",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.29.0",
+    "prometheus-client>=0.20.0",
+    "punq>=0.5.0",
+    "argon2-cffi>=24.0.0",
+    "pyjwt>=2.0",
+    "email-validator>=2.0",
+    "alembic>=1.13.0",
+    "pymupdf>=1.24.0",
+    "pyotp>=2.9.0",
+    "opentelemetry-api>=1.28.0,<2",
+    "opentelemetry-sdk>=1.28.0,<2",
+    "opentelemetry-exporter-otlp-proto-http>=1.28.0,<2",
+    "sentry-sdk[fastapi]>=2.0.0",
+    "joserfc>=1.7.2",
+    "pywebpush>=1.14.0",
+]
+
+[dependency-groups]
+dev = [
+    "types-aiofiles",
+    "aiosqlite>=0.22.0",
+    "botocore>=1.34.0",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "pytest-timeout",
+    "ruff",
+    "mypy",
+    "bandit[sarif]>=1.7.4",
+    "pip-audit",
+    "import-linter",
+    "asgi-lifespan>=2.1.0",
+    "pre-commit>=4.0.0",
+    "psycopg2-binary>=2.9.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--strict-markers --timeout=60"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::UserWarning:fastapi.testclient",
+    "ignore:.*coroutine.*was never awaited:RuntimeWarning",
+]
+markers = [
+    "asyncio: mark test as async",
+    "e2e: end-to-end integration tests",
+    "load: load / performance tests",
+    "integration: requires live Postgres + Redis stack",
+    "legacy_smoke: legacy live-server smoke suites (run via --run-legacy-smoke)",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = [".agents", "Bayan-Diagnostic-Report-EN.md", "BAYAN_BACKEND_FIX_PLAN.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "B", "UP", "S", "ASYNC", "RUF", "PTH", "SIM"]
+ignore = [
+    "B008",   # FastAPI Depends() in function signatures — standard pattern
+    "B007",   # Unused loop control variable
+    "B021",   # Loop variable overwritten — sometimes intentional
+    "RUF001", # Ambiguous unicode character in string (Cyrillic text)
+    "RUF002", # Ambiguous unicode character in docstring/comment (Cyrillic text)
+    "RUF003", # Ambiguous unicode character in comment (Cyrillic text)
+    "RUF006", # Async task not stored — fire-and-forget is sometimes intentional
+    "RUF009", # Dataclass field without default — not always a problem
+    "E402",   # Module level import not at top — common in bootstrap/config
+    "E501",   # Line too long — enforced via formatter, not linter
+    "PTH123", # Use open() instead of Path.open() — style preference
+    "PTH120", # Use Path instead of os.path — style preference
+    "PTH119", # Use Path instead of os.path.join — style preference
+    "PTH118", # Use Path instead of os.path.basename — style preference
+    "PTH113", # Use Path instead of os.path.isdir — style preference
+    "PTH110", # Use Path instead of os.path.exists — style preference
+    "PTH103", # Use Path instead of os.makedirs — style preference
+    "PTH100", # Use Path instead of os.path.abspath — style preference
+    "PTH108", # Use Path instead of os.path.realpath — style preference
+    "PTH122", # Use Path instead of os.path.splitext — style preference
+    "PTH202", # Use Path.read_text — style preference
+    "ASYNC230", # Async for with no timeout — not always applicable
+    "ASYNC221", # Async with timeout — not always applicable
+    "ASYNC220", # Async with timeout — not always applicable
+    "ASYNC240", # Async with timeout — not always applicable
+    "ASYNC109", # Async timeout — not always applicable
+    "ASYNC110", # Async timeout — not always applicable
+    "S104",   # Possible binding to all interfaces — dev convenience
+    "S107",   # Possible hardcoded password in function default
+    "S311",   # Suspicious random usage — not always a security issue
+    "S607",   # Starting process with partial executable path
+    "S603",   # subprocess call without shell=False — not always a risk
+    "SIM105", # Use contextlib.suppress — style preference
+    "SIM115", # Use context manager for open() — not always applicable
+    "B904",   # Raise without from in except — not always needed
+    "N802",   # Function name should be lowercase — existing convention
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S110", "F841", "F401"]
+"scripts/**" = ["S105", "S608", "S110"]
+"run_security_audit.py" = ["S105"]
+"audit.py" = ["S110"]
+"simulate_endpoints.py" = ["S110", "S108", "S310", "E722"]
+"test_*.py" = ["S101", "S105", "S110"]
+"test_performance.py" = ["S110"]
+"test_resilience.py" = ["S110"]
+"presentation/api/auth_schema.py" = ["S105"]
+"migrations/env.py" = ["S101"]
+"migrations/versions/*" = ["S608", "S110"]
+"presentation/telegram/handlers/start_handler.py" = ["S101"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "migrations", "scripts", ".github", "simulate_endpoints.py"]
+skips = [
+    "B101",   # assert used — acceptable in production for invariant checks
+    "B104",   # binding to 0.0.0.0 — dev convenience, configured via env vars
+    "B105",   # hardcoded password string — false positives (numbers, empty strings)
+    "B106",   # hardcoded password funcarg — false positives (prometheus labels, empty strings)
+    "B107",   # hardcoded password default — false positives
+    "B110",   # try-except-pass — already handled by ruff S110
+    "B311",   # random — non-crypto use in rate limiter dedup tokens
+    "B404",   # blacklist import — subprocess used intentionally
+    "B405",   # xml.etree.ElementTree — type annotations only
+    "B603",   # subprocess without shell=True — intentional
+    "B607",   # partial path — intentional
+]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "migrations/*", "scripts/*", "run_*.py"]
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+disable_error_code = ["type-arg"]
+
+# F-07: This mass override is being reduced incrementally. Entries are
+# removed once the module passes strict mypy (``python -m mypy -m <mod>``).
+# Removed in Phase 4: application.admin.get_system_stats_use_case,
+# application.use_cases.discover.get_discover_feed_uc (both strict-clean).
+[[tool.mypy.overrides]]
+module = [
+    "presentation.api.dependencies",
+    "infrastructure.database.*",
+    "infrastructure.di_container",
+    "shared.telemetry",
+    "infrastructure.adapters.sqlalchemy_review_repo",
+    "infrastructure.adapters.sqlalchemy_book_request_repo",
+    "infrastructure.adapters.sqlalchemy_daily_queue_repo",
+    "infrastructure.adapters.sqlalchemy_notification_repo",
+    "infrastructure.adapters.sqlalchemy_author_repo",
+    "infrastructure.adapters.sqlalchemy_reader_repo",
+    "infrastructure.adapters.sqlalchemy_offline_repo",
+    "infrastructure.adapters.sqlalchemy_chat_repo",
+    "infrastructure.adapters.sqlalchemy_conversation_repo",
+    "infrastructure.adapters.sqlalchemy_book_repo",
+    "infrastructure.adapters.sqlalchemy_user_repo",
+    "infrastructure.adapters.sqlalchemy_audit_repo",
+    "infrastructure.adapters.sqlalchemy_admin_repo",
+    "infrastructure.adapters.groq_adapter",
+    "infrastructure.adapters.google_oauth_adapter",
+    "infrastructure.adapters.redis_rate_limiter",
+    "infrastructure.adapters.redis_stream_dispatcher",
+    "infrastructure.adapters._mappers",
+    "shared.tracing",
+    "presentation.api.routers.admin_monitoring_reports",
+    "presentation.api.routers.admin_system_health",
+    "presentation.api.routers.admin_backup_routes",
+    "presentation.api.routers.notification_router",
+    "presentation.api.routers.authors_router",
+    "presentation.api.routers.library_router",
+    "presentation.api.routers.discover_router",
+    "presentation.api.routers.books_router",
+    "presentation.api.routers.reader_router",
+    "presentation.api.routers.offline_router",
+    "presentation.api.routers.chat_router",
+    "presentation.api.routers.auth_router",
+    "presentation.api.middleware.tracing_middleware",
+    "presentation.api.auth_api_key",
+    "presentation.api.rate_limiter",
+    "presentation.api.rbac_deps",
+    "presentation.api.deps_core",
+    "presentation.telegram.*",
+    "infrastructure.consumers.*",
+    "infrastructure.bootstrap",
+    "infrastructure.web_admin_seeder",
+    "presentation.api.routers.admin_user_mgmt_routes",
+    "presentation.api.routers.admin_system_ops",
+]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = [
+    "tests.*",
+    "scripts.*",
+    "migrations.*",
+    "simulate_endpoints",
+    "seed_test_data",
+    "create_all_tables",
+    "run_security_audit",
+    "conftest",
+]
+ignore_errors = true

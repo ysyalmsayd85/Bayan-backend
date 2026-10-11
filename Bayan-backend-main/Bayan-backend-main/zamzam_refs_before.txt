@@ -1,0 +1,79 @@
+./application/use_cases/chat_use_case.py:1:"""Use Case: Chat with Zamzam.
+./application/use_cases/chat_use_case.py:28:_CACHE_KEY_PREFIX:  str = "zamzam:chat:"
+./application/use_cases/chat_use_case.py:76:# Zamzam Persona  — SYSTEM_BASE
+./application/use_cases/chat_use_case.py:219:    """Build a dynamic system prompt layered on the base Zamzam persona.
+./application/use_cases/chat_use_case.py:298:    """Remove robotic phrases and replace them with natural Zamzam-style Arabic."""
+./application/use_cases/chat_use_case.py:319:    """Orchestrates a single conversational turn with Zamzam the librarian.
+./application/use_cases/chat_use_case.py:352:        """Process one user message and return Zamzam's reply.
+./application/use_cases/request_book_use_case.py:10:``AppError`` value; composing any user-facing message (Arabic "Zamzam"
+./application/use_cases/auth/request_telegram_link_use_case.py:24:_BOT_USERNAME: str = "ZamzamBot"
+./application/use_cases/auth/request_telegram_link_use_case.py:44:        e.g. ``t.me/ZamzamBot?start=abc123...``.
+./application/use_cases/auth/request_telegram_link_use_case.py:62:    3. Return the deep link ``t.me/ZamzamBot?start=<token>``.
+./application/ports/external/scraper_port.py:109:            primary Zamzam corpus.  Commonly used values: ``"ar"``
+./PROJECT_MAP.md:1:# PROJECT_MAP.md — Bayan Library (formerly Zamzam Library Bot)
+./PROJECT_MAP.md:9:**Name:** Bayan Library / Bayan Core System (rebranding in progress from Zamzam Library Bot)
+./PROJECT_MAP.md:54:| Error Hierarchy | `shared/errors.py` | ZamzamError → DomainError/InfraError/AppError |
+./PROJECT_MAP.md:190:| **Legacy (Zamzam)** | `books`, `users_profiles`, `categories`, `book_requests`, `daily_queue`, `audit_log`, `admins` | asyncpg raw SQL | `database/migrations/` (SQL files) |
+./PROJECT_MAP.md:219:| Cache | `zamzam:cache:*` | `RedisCacheAdapter` | Volatile |
+./PROJECT_MAP.md:275:| Development | `docker compose` | zamzam-bot, zamzam-worker, redis | PARTIAL (API not in compose) |
+./PROJECT_MAP.md:417:| **Project name "Zamzam" still used** | Rebranding incomplete: loggers, settings references, docker-compose services, user-agent strings still say "zamzam" | Throughout codebase | OPEN |
+./PROJECT_MAP.md:458:- [ ] 1. `grep -rin zamzam .` returns ZERO results (rebranding complete)
+./config/conv_states.py:4:#  config/conv_states.py — Zamzam Library Bot
+./config/constants.py:4:#  config/constants.py — Zamzam Library Bot
+./config/settings.py:4:#  config/settings.py — Zamzam Library Bot
+./config/settings.py:76:        description="SQLAlchemy-compatible async database DSN, e.g. sqlite+aiosqlite:///./zamzam.db",
+./alembic.ini:16:sqlalchemy.url = postgresql+asyncpg://user:pass@localhost:5432/zamzam
+./docker-compose.yml:24:# إلى خدمتَي zamzam-bot و zamzam-worker.
+./docker-compose.yml:28:  zamzam-bot:
+./docker-compose.yml:46:  zamzam-worker:
+./infrastructure/adapters/google_books_metadata_adapter.py:76:        "Mozilla/5.0 (compatible; ZamzamLibraryBot/1.0; "
+./infrastructure/adapters/google_books_metadata_adapter.py:77:        "+https://t.me/zamzam_library)"
+./infrastructure/adapters/openlibrary_discovery_adapter.py:88:        "Mozilla/5.0 (compatible; ZamzamLibraryBot/1.0; "
+./infrastructure/adapters/openlibrary_discovery_adapter.py:89:        "+https://t.me/zamzam_library)"
+./infrastructure/adapters/postgres_pool.py:105:            "application_name":  "zamzam_bot",
+./infrastructure/database/models.py:1:"""SQLAlchemy ORM models for the Zamzam database.
+./infrastructure/consumers/outbox_delivery_consumer.py:62:logger = logging.getLogger("zamzam.outbox_consumer")
+./infrastructure/consumers/outbox_delivery_consumer.py:115:    """Localised delivery caption (Zamzam's voice)."""
+./infrastructure/bootstrap.py:297:            server_settings={"application_name": "zamzam_bot"},
+./infrastructure/bootstrap.py:365:        headers={"User-Agent": "ZamzamLibraryBot/1.0"},
+./infrastructure/bootstrap.py:404:        cache = RedisCacheAdapter(redis_url=redis_url, key_prefix="zamzam")
+./shared/filename_cleaner.py:8:  • ``"[ZamzamLibrary] كتاب أحكام الصلاة - ابن باز - نسخة كاملة (الطبعة 3).pdf"``
+./shared/filename_cleaner.py:200:    >>> clean_book_text("[ZamzamLibrary] كتاب أحكام الصلاة - ابن باز - نسخة كاملة (الطبعة 3).pdf")
+./shared/errors.py:5:    ZamzamError (root)
+./shared/errors.py:39:    "ZamzamError",
+./shared/errors.py:120:class ZamzamError(Exception):
+./shared/errors.py:162:class DomainError(ZamzamError):
+./shared/errors.py:234:class InfraError(ZamzamError):
+./shared/logging_config.py:39:_LOG_FILE: Path     = _LOG_DIR / "zamzam.log"
+./shared/logging_config.py:41:_BACKUP_COUNT: int  = 5                  # keeps zamzam.log.1 … zamzam.log.5
+./shared/logging_config.py:119:        - ``None`` (default)   → ``./zamzam.log`` (or ``$LOG_DIR/zamzam.log``).
+./domain/entities/book.py:43:    """Represents a single book in the Zamzam library catalogue.
+./domain/services/auto_categorize.py:121:#   domain knowledge of the Zamzam Library catalogue.
+./domain/services/language_detect.py:28:a clear majority, because the primary corpus (Zamzam Library) is Arabic.
+./ops/importlinter.ini:9:name = Zamzam Library Bot — Strict Layer Contract
+./entrypoints/worker_main.py:74:logger = logging.getLogger("zamzam.worker")
+./entrypoints/bot_main.py:54:logger = logging.getLogger("zamzam.main")
+./entrypoints/bot_main.py:118:            "service": "zamzam-bot",
+./presentation/telegram/router.py:61:main_router: Router = Router(name="zamzam_library")
+./presentation/telegram/router.py:79:#    intercepted before reaching Zamzam's free-chat handler.
+./presentation/handlers/help_handler.py:9:explains every feature of Zamzam library in her own warm Khaleeji voice.
+./presentation/handlers/chat_handler.py:65:# ── Zamzam persona strings ─────────────────────────────────────────────────────
+./presentation/handlers/chat_handler.py:258:        # Recommendation: let Zamzam suggest 3 books via LLM (no local search)
+./presentation/handlers/chat_handler.py:439:    """Pass the message to ``ChatUseCase`` and send Zamzam's reply.
+./presentation/handlers/chat_handler.py:489:                "[ChatHandler] failed to deliver Zamzam reply to user_id=%d: %s",
+./presentation/handlers/book_action_handler.py:47:# ── Zamzam persona strings ─────────────────────────────────────────────────────
+./presentation/handlers/callbacks.py:5:callback payloads in the Zamzam library bot.
+./presentation/handlers/callbacks.py:126:        ``"chat"``         — enter free-chat mode with Zamzam.
+./presentation/handlers/admin_upload_handler.py:38:logger = logging.getLogger("zamzam.admin_upload")
+./presentation/handlers/start_handler.py:1:"""presentation/handlers/start_handler.py — Zamzam Library Bot.
+./tests/conftest.py:22:    "postgresql://postgres:postgres@localhost:5432/zamzam_test",
+./tests/unit/test_chat_use_case.py:151:        assert "zamzam:chat:1" in key
+./tests/test_shared.py:17:    ZamzamError,
+./tests/test_shared.py:72:class TestZamzamError:
+./tests/test_shared.py:73:    """Tests for the base ZamzamError class."""
+./tests/test_shared.py:77:        err = ZamzamError("something broke")
+./tests/test_shared.py:84:        err = ZamzamError("not found", code="book.missing", context={"id": 42})
+./tests/test_shared.py:90:        err = ZamzamError("fail", code="err")
+./tests/test_shared.py:95:        err = ZamzamError("fail", context={"key": "val"})
+./tests/test_shared.py:873:            "[ZamzamLibrary] كتاب أحكام الصلاة - ابن باز - نسخة كاملة (الطبعة 3).pdf"
+./tests/auth/test_linking_and_magic.py:64:        assert "t.me/ZamzamBot?start=mock-token-123" in output.deep_link

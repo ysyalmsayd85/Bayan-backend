@@ -1,0 +1,23 @@
+# Phase 4 — Gate re-run (2026-10-10, same env as Phase 0: no node_modules, no uv/venv/PG/Redis)
+
+## Re-run results
+- FE i18n (`node …/scripts/validate-i18n-keys.mjs`): PASS exit 0 (unchanged from Phase 0).
+- `tsc/eslint/vitest/playwright`, `ruff/mypy/pytest`, live OpenAPI export: still BLOCKED
+  (toolchain/infra absent — see `tool-gates.txt`; NOT fixed here per read-only rule).
+- NEW doc-link gate (`scripts/check-doc-links.py`): GREEN — 1 relative link in 28 files
+  resolves (1 real typo caught + fixed pre-commit: `endpoints.catalog.md]` → `)`).
+  Note: most new docs use root-style `docs/…` mentions, not relative links; coverage
+  grows as cross-linking grows.
+- NEW workflow (`.github/workflows/docs.yml`, YAML-validated): jobs doc-links / i18n /
+  contract-freshness. Freshness logic dry-run here: trivially green (phase files
+  uncommitted, so `git diff` sees no router changes; in CI it diffs the PR branch).
+- `contract-verify.spec.ts`: still not runnable (needs live BE + FE toolchain) —
+  Phase 2 gap stands.
+
+## Review sign-off (per plan §F-Phase-4.2)
+- Self-review, code-cited: DONE inline at each phase (every doc lists its sources;
+  every correction names file:line; deviations logged, none silent).
+- Human review, one per 02-backend / 03-frontend / 04-contracts / 05-operations+06-security:
+  PENDING — no reviewers/PRs available in this session. Merge only with those sign-offs.
+- CI green: NOT CONFIRMED here (Actions can't run in this env); workflows are
+  syntax-validated, and the two runnable gates (i18n, links) pass locally.

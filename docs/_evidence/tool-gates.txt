@@ -1,0 +1,65 @@
+# Phase 0 — Tool-gate baseline (READ-ONLY, no fixes applied)
+date_utc: 2026-10-10T05:35Z (approx)
+git_rev: c2b299642f74a40ac1b7bb0a7c03f741d7dd2ed4
+git_tag: docs-baseline-2026-10-10
+rule: PASS/FAIL = actually executed. BLOCKED = could not execute; reason + exact
+repro command recorded. Nothing was installed, fixed, or modified to make a gate pass.
+
+## Environment
+- node v24.21.0, pnpm 12.3.4 (via nvm). FE node_modules: MISSING.
+- python3 3.14.2 (codespace default). No uv. No BE .venv. fastapi NOT importable.
+- Standalone tools present: pytest 9.1.1, mypy 2.3.1 (both under /usr/local/py-utils/bin).
+- ruff: ABSENT (no binary, no python module).
+- Infra: no postgres (no pg_isready), no redis (redis-cli fails), docker daemon up with zero containers.
+- BE canonical runner per AGENTS.md is `uv run ...` (uv NOT installed here), and the
+  full pytest suite needs local Postgres+Redis (bayan_test) + Alembic migrations.
+
+## Frontend (Bayan-frontend-main/Bayan-frontend-main)
+1. `node scripts/validate-i18n-keys.mjs` → PASS (exit 0). Full output: fe-i18n.txt.
+   Summary: 1181 unique t('…') keys in source; all 10 locales contain their required
+   keys (ar 1699, en 1699, others 1683–1687); ~500+ unreferenced keys per locale (info only).
+2. `pnpm tsc --noEmit` (AGENTS-equivalent type gate) → BLOCKED. Reason: node_modules missing;
+   running a downloaded tsc without project deps would produce false errors. Repro after setup:
+   `pnpm install --frozen-lockfile && pnpm tsc --noEmit` (or `pnpm exec tsc --noEmit`).
+3. `eslint .` (package.json `lint`) → BLOCKED. Same reason. Repro: `pnpm install && pnpm lint`.
+4. `vitest run` (package.json `test`; 269 *.test.* files present) → BLOCKED (not executed).
+   Repro: `pnpm install && pnpm test`. Case counts claimed in old docs (510–2504) UNVERIFIED.
+5. `playwright test --list` (38 *.spec.ts present) → BLOCKED. Reasons: node_modules missing
+   AND browsers not installed (`npx playwright install chromium` per .gitignore comment).
+   Repro: `pnpm install && npx playwright install chromium && pnpm test:e2e -- --list`.
+   Note: .gitignore `*.log` means evidence logs must use `.txt` (found during this phase).
+
+## Backend (Bayan-backend-main/Bayan-backend-main)
+Per AGENTS.md, canonical gates are `uv run ruff check .`, `uv run ruff format --check .`,
+`uv run mypy . --exclude migrations/`, and `uv run pytest tests/ -m "not integration" -q`.
+6. `ruff check . --fail-fast` → BLOCKED. Reason: ruff not installed, uv not installed.
+   Repro: install uv, `uv sync`, then `uv run ruff check . --fail-fast`.
+7. `ruff format --check .` → BLOCKED. Same reason.
+8. `mypy . --exclude migrations/` (strict, python_version 3.11 per pyproject) → BLOCKED.
+   Reason: standalone mypy 2.3.1 exists but BE deps (fastapi, sqlalchemy, pydantic…) are not
+   installed, so a run would report import errors, not type errors. Repro: uv sync, then
+   `uv run mypy . --exclude migrations/`. Old-doc claim "214 mypy errors" UNVERIFIED.
+9. `pytest tests/ -m "not integration" -q` (188 test files) → BLOCKED. Reasons: no venv/deps
+   AND no Postgres/Redis (fixture runs real Alembic migrations against bayan_test).
+   Standalone pytest 9.1.1 exists but collection would fail on `import fastapi`. Repro:
+   bring up `docker-compose.yml` (postgres, redis), uv sync, then the AGENTS.md command with
+   DATABASE_URL/REDIS_URL/ADMIN_API_KEY. Old-doc case counts (719–2322) UNVERIFIED.
+10. OpenAPI export (`/openapi.json` → openapi.baseline.json) → BLOCKED. Reason: importing
+    the FastAPI app requires installed deps + settings/env. Substitute for Phase 2:
+    endpoints.static-inventory.txt (decorator inventory straight from router source, no import
+    needed). Live export becomes a Phase 2 entry requirement (needs running BE stack).
+
+## Static substitutes captured (no runtime needed, committed alongside)
+- docs/_evidence/baseline-counts.txt (counts + per-file decorator table + 53-table list + versions)
+- docs/_evidence/fe-i18n.txt (PASS log)
+- docs/_evidence/endpoints.static-inventory.txt (197 decorator routes + WS + 4 health ≈ 202)
+- docs/_evidence/tool-gates.txt (this file)
+
+## Corrections to plan §0 found during capture
+- page.tsx count is 19, not 18: 18 route entries + 1 nested `app/library/submissions/page.tsx`.
+  ( baseline-counts.txt records all 19 paths; §0 text says 18 — update §0 in Phase 3.)
+- `@router.*` grep (182) undercounts: compliance_router.py uses `@report_router/@selfpub_router/`
+  etc. Full-pattern count `@*router.(get|post|put|patch|delete)` = 197. Plus 1 native WS route
+  (websocket_router.py) + 4 health handlers (health.py) ≈ 202 total surface. (Recorded in
+  baseline-counts.txt tail + endpoints.static-inventory.txt.)
+- Evidence logs MUST use `.txt`: repo .gitignore ignores `*.log` (verified with git check-ignore).

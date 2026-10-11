@@ -1,0 +1,56 @@
+# docker-compose.infra.yml — LOCAL DEVELOPMENT infrastructure only.
+#
+# Starts PostgreSQL + Redis bound to 127.0.0.1 so a backend running directly
+# on the host (uvicorn / start_server.py) can reach them on localhost.
+# The production compose file (docker-compose.yml) is NOT modified: app
+# services there keep the F-06 hardened config (no host port bindings).
+#
+# Usage:
+#   docker compose -f docker-compose.infra.yml up -d
+#   docker compose -f docker-compose.infra.yml down
+#
+# Credentials match the project's documented local defaults
+# (start_api.sh / alembic.ini / docs/SETUP.md):
+#   DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/bayan
+#   REDIS_URL=redis://localhost:6379/0
+
+name: bayan-local-infra
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: bayan-local-postgres
+    command: postgres -c max_connections=200
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: bayan
+    ports:
+      - "127.0.0.1:5432:5432"
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bayan"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - bayan_local_postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: bayan-local-redis
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - bayan_local_redis_data:/data
+
+volumes:
+  bayan_local_postgres_data:
+  bayan_local_redis_data:

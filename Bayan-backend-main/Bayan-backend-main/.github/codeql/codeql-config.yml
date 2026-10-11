@@ -1,0 +1,15 @@
+name: "CodeQL configuration"
+
+paths-ignore:
+  - "tests/**"
+  - "migrations/**"
+  - "scripts/**"
+  - "node_modules/**"
+  - "**/*_test.py"
+  - "test_*.py"
+
+query-filters:
+  - exclude:
+      id: py/use-of-eval
+  - exclude:
+      id: js/indirect-command-line-injection

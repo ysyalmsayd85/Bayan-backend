@@ -1,0 +1,167 @@
+{
+ "bookId": "10",
+ "results": [
+  {
+   "route": "/",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/auth",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_auth.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/explore",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_explore.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/discover",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_discover.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/bayan",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_bayan.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/library",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_library.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/library/submissions",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_library_submissions.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/profile",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_profile.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/requests",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_requests.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/reviews",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_reviews.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/vocabulary",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_vocabulary.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/billing",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_billing.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/publish",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_publish.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/recommendations",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_recommendations.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on ",
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/reader",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_reader.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/design-system",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_design_system.png",
+   "errors": [
+    "pageerror: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on "
+   ]
+  },
+  {
+   "route": "/book/10",
+   "status": 200,
+   "shot": "/tmp/walkthrough/_book_10.png",
+   "errors": [
+    "goto: Error: page.waitForTimeout: Test timeout of 30000ms exceeded."
+   ]
+  },
+  {
+   "route": "/admin",
+   "status": null,
+   "shot": "/tmp/walkthrough/_admin.png",
+   "errors": [
+    "goto: Error: page.goto: Target page, context or browser has been closed"
+   ]
+  }
+ ]
+}
