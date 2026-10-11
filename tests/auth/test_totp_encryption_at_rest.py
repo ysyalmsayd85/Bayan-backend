@@ -8,6 +8,7 @@ while ``Verify2faLoginUseCase`` must still be able to validate against it.
 from __future__ import annotations
 
 import base64
+import os
 from unittest.mock import AsyncMock, MagicMock
 
 import pyotp
@@ -171,3 +172,40 @@ class TestLegacyBase64Migration:
         keyed = TotpEncryptor(TEST_KEY)
         secret = pyotp.random_base32()
         assert keyed.decrypt(keyed.encrypt(secret)) == secret
+
+
+class TestBackwardCompatibilityWithExistingData:
+    """Existing production rows must keep working after the hardening change.
+
+    No key rotation is performed: the AES key material and on-disk layout
+    (``base64(nonce[12] || ciphertext)``) are unchanged, so ciphertext written
+    by the previous implementation decrypts with the new class.
+    """
+
+    @staticmethod
+    def _old_implementation_encrypt(key_hex: str, secret: str) -> str:
+        """Encode exactly as the *previous* TotpEncryptor did (same primitives)."""
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+        key = bytes.fromhex(key_hex)
+        nonce = os.urandom(12)
+        ct = AESGCM(key).encrypt(nonce, secret.encode(), None)
+        return base64.b64encode(nonce + ct).decode()
+
+    def test_reads_ciphertext_written_by_previous_implementation(self) -> None:
+        secret = pyotp.random_base32()
+        stored = self._old_implementation_encrypt(TEST_KEY, secret)
+        assert TotpEncryptor(TEST_KEY).decrypt(stored) == secret
+
+    def test_reads_legacy_base64_written_before_key_was_configured(self) -> None:
+        # Data written by a *pre-key* deployment (plain base64).
+        secret = pyotp.random_base32()
+        legacy = base64.b64encode(secret.encode()).decode()
+        assert TotpEncryptor(TEST_KEY).decrypt(legacy) == secret
+
+    def test_key_with_surrounding_whitespace_is_equivalent(self) -> None:
+        # An env value like " <hex>\n" must map to the same 32 key bytes, so
+        # rows written with the clean key still decrypt.
+        secret = pyotp.random_base32()
+        stored = TotpEncryptor(TEST_KEY).encrypt(secret)
+        assert TotpEncryptor(f"  {TEST_KEY}\n").decrypt(stored) == secret
