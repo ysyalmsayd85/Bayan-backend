@@ -33,7 +33,7 @@ COPY --from=builder /app/.venv /app/.venv
 
 COPY --chown=bayan:bayan . .
 RUN chown -R bayan:bayan /app && \
-    chmod +x /app/start_api_and_bot.sh /app/start_api.sh
+    chmod +x /app/start_api_and_bot.sh
 
 ENV PYTHONPATH=/app
 ENV HOME=/app
