@@ -138,6 +138,25 @@ def _fk_exists(conn: sa.Connection, table: str, constraint: str) -> bool:
     return any(fk["name"] == constraint for fk in sa.inspect(conn).get_foreign_keys(table))
 
 
+def _drop_legacy_unique(conn: sa.Connection, table: str, name: str) -> None:
+    """Drop a legacy unique artifact whether PostgreSQL stores it as a column
+    ``UNIQUE`` constraint (auto-name ``<table>_<col>_key``) or as a standalone
+    unique index (ORM ``unique=True, index=True`` → ``ix_<table>_<col>``).
+
+    ``DROP INDEX`` fails with ``DependentObjectsStillExistError`` when the
+    index backs a constraint, so the correct object kind is identified first.
+    """
+    if not _table_exists(conn, table):
+        return
+    insp = sa.inspect(conn)
+    unique_constraints = {uc["name"] for uc in insp.get_unique_constraints(table)}
+    indexes = {ix["name"] for ix in insp.get_indexes(table)}
+    if name in unique_constraints:
+        op.drop_constraint(name, table, type_="unique")
+    elif name in indexes:
+        op.drop_index(name, table_name=table, if_exists=True)
+
+
 def _add_fk_if_missing(conn: sa.Connection, table: str, constraint: str, sql: str) -> None:
     if not _table_exists(conn, table):
         return
@@ -309,8 +328,8 @@ def upgrade() -> None:
             # All pre-existing rows share the system tenant, so the
             # tenancy-scoped unique index is created from the same,
             # already-unique data.
-            conn.execute(sa.text("DROP INDEX IF EXISTS roles_slug_key"))
-            conn.execute(sa.text("DROP INDEX IF EXISTS ix_roles_slug"))
+            _drop_legacy_unique(conn, "roles", "roles_slug_key")
+            _drop_legacy_unique(conn, "roles", "ix_roles_slug")
             op.execute(sa.text("CREATE UNIQUE INDEX IF NOT EXISTS uq_roles_tenant_slug ON roles (tenant_id, slug)"))
             logger.info("[0046] roles.slug unique index replaced by (tenant_id, slug).")
 
@@ -474,7 +493,7 @@ def downgrade() -> None:
             except Exception as exc:
                 logger.warning("Migration 0046: could not drop fk_api_keys_tenant_id — %s", exc)
     if _table_exists(conn, "roles"):
-        op.execute(sa.text("DROP INDEX IF EXISTS uq_roles_tenant_slug"))
+        _drop_legacy_unique(conn, "roles", "uq_roles_tenant_slug")
         op.create_index("ix_roles_slug", "roles", ["slug"], unique=True, if_not_exists=True)
 
     # Drop the tenant_id FK + index from every table that received it here,
