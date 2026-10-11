@@ -32,6 +32,25 @@ def _table_exists(bind, name: str) -> bool:
     return name in insp.get_table_names()
 
 
+def _drop_legacy_unique(conn: sa.Connection, table: str, name: str) -> None:
+    """Drop a legacy unique artifact whether PostgreSQL stores it as a column
+    ``UNIQUE`` constraint (auto-name ``<table>_<col>_key``) or as a standalone
+    unique index (ORM ``unique=True, index=True`` → ``ix_<table>_<col>``).
+
+    ``DROP INDEX`` fails with ``DependentObjectsStillExistError`` when the
+    index backs a constraint, so the correct object kind is identified first.
+    """
+    if not _table_exists(conn, table):
+        return
+    insp = sa.inspect(conn)
+    unique_constraints = {uc["name"] for uc in insp.get_unique_constraints(table)}
+    indexes = {ix["name"] for ix in insp.get_indexes(table)}
+    if name in unique_constraints:
+        op.drop_constraint(name, table, type_="unique")
+    elif name in indexes:
+        op.drop_index(name, table_name=table, if_exists=True)
+
+
 def upgrade() -> None:
     bind = op.get_bind()
     if not _table_exists(bind, "permissions"):
@@ -46,7 +65,7 @@ def upgrade() -> None:
         # All pre-existing rows share the system tenant, so the tenancy-scoped
         # unique index is created from the same, already-unique data.
         for legacy in ("permissions_code_key", "ix_permissions_code"):
-            op.execute(sa.text(f"DROP INDEX IF EXISTS {legacy}"))
+            _drop_legacy_unique(bind, "permissions", legacy)
         op.execute(
             sa.text("CREATE UNIQUE INDEX IF NOT EXISTS uq_permissions_tenant_code ON permissions (tenant_id, code)")
         )
@@ -57,5 +76,5 @@ def downgrade() -> None:
     bind = op.get_bind()
     if not _table_exists(bind, "permissions"):
         return
-    op.execute(sa.text("DROP INDEX IF EXISTS uq_permissions_tenant_code"))
+    _drop_legacy_unique(bind, "permissions", "uq_permissions_tenant_code")
     op.execute(sa.text("CREATE UNIQUE INDEX IF NOT EXISTS permissions_code_key ON permissions (code)"))
