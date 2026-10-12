@@ -30,8 +30,8 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - run: uv sync --frozen
-      - name: Ruff lint (fail-fast)
-        run: uv run ruff check . --fail-fast
+      - name: Ruff lint
+        run: uv run ruff check .
       - name: Ruff format check
         run: uv run ruff format --check .
 
