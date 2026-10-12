@@ -100,6 +100,7 @@ def init_db_engine(database_url: str, *, echo: bool = False, read_url: str | Non
         pool_recycle=3600,
     )
     _instrument_db_engine(_engine)
+    _attach_default_search_path(_engine)
 
     _async_session_factory = async_sessionmaker(
         bind=_engine,
@@ -123,6 +124,7 @@ def init_db_engine(database_url: str, *, echo: bool = False, read_url: str | Non
             pool_recycle=3600,
         )
         _instrument_db_engine(_read_engine)
+        _attach_default_search_path(_read_engine)
         _read_session_factory = async_sessionmaker(
             bind=_read_engine,
             class_=AsyncSession,
@@ -482,6 +484,37 @@ async def get_read_session() -> AsyncSession:
         _validate_schema_name(schema_name)
         await session.execute(text(f'SET search_path TO "{schema_name}", public'))
     return session
+
+
+def _attach_default_search_path(engine: object) -> None:
+    """Pin the default schema at the start of every transaction.
+
+    Managed Postgres behind a transaction-mode pooler (e.g. Neon's pooled
+    endpoint via PgBouncer) does not guarantee that the session ``search_path``
+    from the startup packet persists, so unqualified DDL/DML can fail with
+    ``no schema has been selected to create in`` (or ``relation does not
+    exist``).  Re-asserting the default schema on each transaction keeps the
+    statement on the same backend as the queries that follow under transaction
+    pooling.  Tenant sessions still override this afterwards via
+    ``SET search_path TO "<tenant>", public``.
+    """
+    from infrastructure.database.schema_pinning import set_search_path_sql
+
+    dialect = getattr(engine, "dialect", None)
+    if dialect is not None and getattr(dialect, "name", "") != "postgresql":
+        return
+
+    try:
+        statement = set_search_path_sql(default_tenant_schema())
+    except ValueError as exc:
+        logger.warning("[DB Engine] Refusing to pin default schema: %s", exc)
+        return
+
+    sync_engine = getattr(engine, "sync_engine", engine)
+
+    @event.listens_for(sync_engine, "begin")
+    def _pin_default_search_path(conn) -> None:
+        conn.exec_driver_sql(statement)
 
 
 def _instrument_db_engine(engine: object) -> None:

@@ -15,6 +15,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+from functools import partial
 from logging.config import fileConfig
 
 from alembic import context
@@ -37,6 +38,7 @@ import infrastructure.database.reader_models
 import infrastructure.database.review_models
 import infrastructure.database.tenant_models  # noqa: F401
 from infrastructure.database.models import Base
+from infrastructure.database.schema_pinning import resolve_migration_schema, set_search_path_sql
 from infrastructure.env_helpers import to_async_dsn
 
 config = context.config
@@ -56,6 +58,37 @@ target_metadata = Base.metadata
 logger = logging.getLogger("alembic.env")
 
 
+def _pin_search_path(connection: Connection, schema: str) -> None:
+    """Force ``search_path`` to *schema* on the migration connection.
+
+    Migrations previously relied on the *ambient* connection ``search_path``.
+    On managed Postgres behind a transaction-mode pooler (e.g. Neon's pooled
+    endpoint, PgBouncer) the session ``search_path`` is not guaranteed, so an
+    unqualified ``CREATE TABLE alembic_version`` could fail with
+    ``no schema has been selected to create in``.  The statement is executed
+    inside the migration transaction so it and the DDL that follows run on the
+    same backend even under transaction pooling.  Raises a clear error if the
+    schema does not exist, instead of surfacing the opaque
+    ``InvalidSchemaName``.
+    """
+    connection.exec_driver_sql(set_search_path_sql(schema))
+    current_schema = connection.exec_driver_sql("SELECT current_schema()").scalar()
+    active_path = connection.exec_driver_sql("SHOW search_path").scalar()
+    logger.info(
+        "Alembic migration schema=%r current_schema=%r search_path=%r",
+        schema,
+        current_schema,
+        active_path,
+    )
+    if current_schema is None:
+        raise RuntimeError(
+            f"Postgres has no usable schema for search_path={schema!r} "
+            f"(resolved to {active_path!r}). Create the schema first "
+            "(e.g. CREATE SCHEMA IF NOT EXISTS) or point "
+            "BAYAN_MIGRATION_SCHEMA/TENANT_DEFAULT_SCHEMA at an existing schema."
+        )
+
+
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode."""
     url = config.get_main_option("sqlalchemy.url")
@@ -64,17 +97,23 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
+        version_table_schema=resolve_migration_schema(),
     )
 
     with context.begin_transaction():
         context.run_migrations()
 
 
-def do_run_migrations(connection: Connection) -> None:
+def do_run_migrations(connection: Connection, *, schema: str) -> None:
     """Run migrations on the given connection."""
-    context.configure(connection=connection, target_metadata=target_metadata)
+    context.configure(
+        connection=connection,
+        target_metadata=target_metadata,
+        version_table_schema=schema,
+    )
 
     with context.begin_transaction():
+        _pin_search_path(connection, schema)
         context.run_migrations()
 
 
@@ -83,6 +122,7 @@ async def run_async_migrations() -> None:
     configuration = config.get_section(config.config_ini_section, {})
     assert configuration is not None
 
+    schema = resolve_migration_schema()
     connectable = async_engine_from_config(
         configuration,
         prefix="sqlalchemy.",
@@ -90,7 +130,7 @@ async def run_async_migrations() -> None:
     )
 
     async with connectable.connect() as connection:
-        await connection.run_sync(do_run_migrations)
+        await connection.run_sync(partial(do_run_migrations, schema=schema))
 
     await connectable.dispose()
 

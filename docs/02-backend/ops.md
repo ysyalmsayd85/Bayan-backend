@@ -13,6 +13,16 @@ Required env: `BOT_TOKEN, DATABASE_URL, REDIS_URL, GROQ_API_KEY, JWT_SECRET_KEY`
 (Prometheus; Grafana template `ops/grafana/dashboard.json` — verified present).
 Python: image is `3.11-slim` (guide's "3.12+" is dev-only drift).
 
+**Pooler / `search_path` (Neon pooled endpoint, PgBouncer):** transaction-mode
+poolers do not preserve the session `search_path`, so unqualified DDL/DML used
+to fail at startup with
+`asyncpg.exceptions.InvalidSchemaNameError: no schema has been selected to
+create in` (first at `CREATE TABLE alembic_version`). Both the Alembic env
+(`migrations/env.py`) and the runtime engine
+(`infrastructure/database/engine.py`) now pin the schema explicitly per
+transaction/connection; migrate target schema = `BAYAN_MIGRATION_SCHEMA` →
+`TENANT_DEFAULT_SCHEMA` → `public`.
+
 ## 2. Backup & restore (runbook, corrected)
 
 Worker loop (`BACKUP_ENABLED`, default true) → `pg_dump -Fc` → `verify_backup`
