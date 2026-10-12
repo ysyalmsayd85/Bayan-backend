@@ -248,7 +248,7 @@ jobs:
       - name: Bandit security scan
         run: uv run bandit -r application domain infrastructure presentation shared entrypoints database config --configfile pyproject.toml --format sarif --output bandit-results.sarif
       - name: Upload Bandit results as SARIF
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         continue-on-error: true
         with:
@@ -313,7 +313,7 @@ jobs:
           ignore-unfixed: true
           exit-code: "0"
       - name: Upload Trivy results as SARIF
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         continue-on-error: true
         with:
