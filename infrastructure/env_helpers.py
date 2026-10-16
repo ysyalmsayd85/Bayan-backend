@@ -35,6 +35,41 @@ def optional_env(name: str, default: str | None = None) -> str | None:
     return value
 
 
+def _clean_postgres_query_params(parsed) -> tuple:
+    """Remove query parameters unsupported by the installed asyncpg version.
+
+    Neon and some providers add parameters like ``channel_binding`` which are
+    not accepted by asyncpg's ``connect()`` in some versions. Also normalize
+    SSL-related query params to forms supported by asyncpg.
+    """
+
+    # Get query dict
+    query = dict(parsed.query) if parsed.query else {}
+
+    # Remove unsupported params
+    unsupported = [
+        "channel_binding",
+        "channelBinding",
+        "channel-binding",
+    ]
+    for key in unsupported:
+        query.pop(key, None)
+        query.pop(key.lower(), None)
+        query.pop(key.upper(), None)
+
+    # Normalize sslmode if present
+    if "sslmode" in query:
+        sslmode = query.pop("sslmode")
+        query.setdefault("ssl", sslmode)
+    elif "ssl_mode" in query:
+        sslmode = query.pop("ssl_mode")
+        query.setdefault("ssl", sslmode)
+
+    # Keep common asyncpg ssl params if present
+    # ssl, sslcert, sslkey, sslrootcert, sslcrl, sslpassword are passed through
+    return query
+
+
 def to_async_dsn(url: str, *, async_driver: str = "asyncpg") -> str:
     """Return a SQLAlchemy DSN that uses an asyncio-compatible driver.
 
@@ -48,14 +83,17 @@ def to_async_dsn(url: str, *, async_driver: str = "asyncpg") -> str:
         to be used. The loaded 'psycopg2' is not async.
 
     This helper rewrites the dialect driver to ``asyncpg`` (leaving every
-    other part of the URL untouched) so the DSN always matches the async
-    engine API used throughout the codebase.  Non-PostgreSQL DSNs (e.g.
-    ``sqlite+aiosqlite``) pass through unchanged.
+    other part of the URL untouched) and sanitizes query parameters that are
+    unsupported by asyncpg (e.g., ``channel_binding``).
     """
     from sqlalchemy.engine.url import make_url
 
     parsed = make_url(url)
     backend, _, driver = parsed.drivername.partition("+")
-    if backend in ("postgres", "postgresql") and driver != async_driver:
-        parsed = parsed.set(drivername=f"postgresql+{async_driver}")
+    if backend in ("postgres", "postgresql"):
+        if driver != async_driver:
+            parsed = parsed.set(drivername=f"postgresql+{async_driver}")
+        # Clean query params for PostgreSQL
+        cleaned_query = _clean_postgres_query_params(parsed)
+        parsed = parsed.set(query=cleaned_query)
     return parsed.render_as_string(hide_password=False)

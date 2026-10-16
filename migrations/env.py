@@ -123,6 +123,11 @@ async def run_async_migrations() -> None:
     assert configuration is not None
 
     schema = resolve_migration_schema()
+    # Sanitize DSN to remove unsupported asyncpg params
+    db_url_conf = configuration.get("sqlalchemy.url") if configuration else None
+    if db_url_conf:
+        configuration = dict(configuration)
+        configuration["sqlalchemy.url"] = to_async_dsn(db_url_conf)
     connectable = async_engine_from_config(
         configuration,
         prefix="sqlalchemy.",

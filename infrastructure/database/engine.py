@@ -90,8 +90,11 @@ def init_db_engine(database_url: str, *, echo: bool = False, read_url: str | Non
         database_url.split("@")[-1] if "@" in database_url else database_url,
     )
 
+    from infrastructure.env_helpers import to_async_dsn
+
+    sanitized_url = to_async_dsn(database_url)
     _engine = create_async_engine(
-        database_url,
+        sanitized_url,
         echo=echo,
         pool_size=_POOL_SIZE,
         max_overflow=_MAX_OVERFLOW,
@@ -114,8 +117,11 @@ def init_db_engine(database_url: str, *, echo: bool = False, read_url: str | Non
             "[DB Engine] Creating read-replica engine for %s ...",
             read_url.split("@")[-1] if "@" in read_url else read_url,
         )
+        from infrastructure.env_helpers import to_async_dsn
+
+        sanitized_read_url = to_async_dsn(read_url)
         _read_engine = create_async_engine(
-            read_url,
+            sanitized_read_url,
             echo=echo,
             pool_size=_POOL_SIZE * 2,
             max_overflow=_MAX_OVERFLOW * 2,
