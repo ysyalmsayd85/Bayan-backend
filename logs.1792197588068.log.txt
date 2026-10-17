@@ -1,0 +1,1119 @@
+2026-10-17T00:32:50.623738800Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:32:50.623742420Z [inf]      return fut.result()
+2026-10-17T00:32:50.623748690Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:32:50.623990905Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:32:50.623995475Z [inf]      await fut
+2026-10-17T00:32:50.623998255Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:32:50.624000755Z [inf]  
+2026-10-17T00:32:50.624003595Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:32:50.624005915Z [inf]  
+2026-10-17T00:32:50.624008635Z [inf]  Traceback (most recent call last):
+2026-10-17T00:32:50.624011185Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:32:50.624013465Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:32:50.624015745Z [inf]  TimeoutError
+2026-10-17T00:33:10.697115743Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:10.697123513Z [inf]  
+2026-10-17T00:33:10.697127253Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:10.697130293Z [inf]  
+2026-10-17T00:33:10.697133513Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:10.697137543Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:10.697141093Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:10.697143953Z [inf]  TimeoutError
+2026-10-17T00:33:10.697180302Z [inf]  2026-10-17T00:33:01 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:10.697183222Z [inf]  future: <Task finished name='Task-986' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:10.697186542Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:10.697189992Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:10.697193292Z [inf]      return fut.result()
+2026-10-17T00:33:10.697196492Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:10.697199952Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:10.697203632Z [inf]      await fut
+2026-10-17T00:33:10.697207142Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:10.697210602Z [inf]  
+2026-10-17T00:33:10.697214552Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:10.697218822Z [inf]  
+2026-10-17T00:33:10.697222191Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:10.697227111Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:10.697231091Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:10.697234711Z [inf]  TimeoutError
+2026-10-17T00:33:10.697237831Z [inf]  2026-10-17T00:33:01 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:10.697241121Z [inf]  future: <Task finished name='Task-985' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:10.697244411Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:10.697247101Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:10.697250781Z [inf]      return fut.result()
+2026-10-17T00:33:10.697254901Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:10.697262871Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:10.697266001Z [inf]      await fut
+2026-10-17T00:33:11.821176960Z [inf]  2026-10-17T00:33:11 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:11.821197060Z [inf]  future: <Task finished name='Task-993' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:11.821203269Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:11.821208339Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:11.821212989Z [inf]      return fut.result()
+2026-10-17T00:33:11.821217809Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:11.821222759Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:11.821227429Z [inf]      await fut
+2026-10-17T00:33:11.821231949Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:11.821237459Z [inf]  
+2026-10-17T00:33:11.821245989Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:11.821250709Z [inf]  
+2026-10-17T00:33:11.821256208Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:11.821260508Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:11.821264828Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:11.821269498Z [inf]  TimeoutError
+2026-10-17T00:33:11.821274008Z [inf]  2026-10-17T00:33:11 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:11.821278948Z [inf]  future: <Task finished name='Task-992' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:11.821283688Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:11.821288428Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:11.821294078Z [inf]      return fut.result()
+2026-10-17T00:33:11.821298868Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:11.821369666Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:11.821376006Z [inf]      await fut
+2026-10-17T00:33:11.821380566Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:11.821385526Z [inf]  
+2026-10-17T00:33:11.821390166Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:11.821394176Z [inf]  
+2026-10-17T00:33:11.821398346Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:11.821402156Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:11.821405796Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:11.821410096Z [inf]  TimeoutError
+2026-10-17T00:33:31.795660199Z [inf]  2026-10-17T00:33:31 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T00:33:31.795679359Z [inf]  2026-10-17T00:33:22 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:31.795682809Z [inf]  future: <Task finished name='Task-998' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:31.795687759Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:31.795691848Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:31.795696218Z [inf]      return fut.result()
+2026-10-17T00:33:31.795699418Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:31.795702798Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:31.795705738Z [inf]      await fut
+2026-10-17T00:33:31.795709828Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:31.795714348Z [inf]  
+2026-10-17T00:33:31.795718618Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:31.795722898Z [inf]  
+2026-10-17T00:33:31.795727498Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:31.795732088Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:31.795736098Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:31.795739468Z [inf]  TimeoutError
+2026-10-17T00:33:31.795743648Z [inf]  2026-10-17T00:33:22 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:31.795746647Z [inf]  future: <Task finished name='Task-997' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:31.795750297Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:31.795753437Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:31.795757147Z [inf]      return fut.result()
+2026-10-17T00:33:31.795760257Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:31.795763737Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:31.795768077Z [inf]      await fut
+2026-10-17T00:33:31.795770687Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:31.795773197Z [inf]  
+2026-10-17T00:33:31.795775957Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:31.795778967Z [inf]  
+2026-10-17T00:33:31.795781967Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:31.795784677Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:31.795788507Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:31.795791677Z [inf]  TimeoutError
+2026-10-17T00:33:33.091181370Z [inf]  
+2026-10-17T00:33:33.091185890Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:33.091188140Z [inf]      return fut.result()
+2026-10-17T00:33:33.091190060Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:33.091190750Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:33.091192150Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:33.091195380Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:33.091195550Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:33.091195570Z [inf]  2026-10-17T00:33:33 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:33.091198180Z [inf]      await fut
+2026-10-17T00:33:33.091199730Z [inf]  future: <Task finished name='Task-1003' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:33.091200420Z [inf]  TimeoutError
+2026-10-17T00:33:33.091202370Z [inf]  
+2026-10-17T00:33:33.091203680Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:33.091205580Z [inf]  2026-10-17T00:33:33 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:33.091207560Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:33.091208810Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:33.091208880Z [inf]  future: <Task finished name='Task-1002' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:33.091211660Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:33.091211910Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:33.091214310Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:33.091214470Z [inf]      return fut.result()
+2026-10-17T00:33:33.091216160Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:33.091219459Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:33.091219919Z [inf]  TimeoutError
+2026-10-17T00:33:33.091223259Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:33.091226279Z [inf]      await fut
+2026-10-17T00:33:33.091230589Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:33.091260989Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:33.091274158Z [inf]  
+2026-10-17T00:33:33.091280318Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:33.091284988Z [inf]  
+2026-10-17T00:33:53.113054807Z [inf]  2026-10-17T00:33:43 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:53.113058807Z [inf]  future: <Task finished name='Task-1012' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:53.113064017Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:53.113068327Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:53.113072277Z [inf]      return fut.result()
+2026-10-17T00:33:53.113076117Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:53.113080547Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:53.113085047Z [inf]      await fut
+2026-10-17T00:33:53.113089507Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:53.113093287Z [inf]  
+2026-10-17T00:33:53.113097837Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:53.113102127Z [inf]  
+2026-10-17T00:33:53.113106336Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:53.113111446Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:53.113115436Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:53.113120126Z [inf]  TimeoutError
+2026-10-17T00:33:53.113123806Z [inf]  2026-10-17T00:33:43 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:53.113127316Z [inf]  future: <Task finished name='Task-1011' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:53.113131366Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:53.113135546Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:53.113141296Z [inf]      return fut.result()
+2026-10-17T00:33:53.113145616Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:53.113401031Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:53.113405241Z [inf]      await fut
+2026-10-17T00:33:53.113409631Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:53.113413961Z [inf]  
+2026-10-17T00:33:53.113418001Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:53.113422211Z [inf]  
+2026-10-17T00:33:53.113426451Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:53.113431040Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:53.113435900Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:53.113439990Z [inf]  TimeoutError
+2026-10-17T00:33:54.225327814Z [inf]  2026-10-17T00:33:54 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:54.225332744Z [inf]  future: <Task finished name='Task-1017' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:54.225335904Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:54.225338294Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:54.225341024Z [inf]      return fut.result()
+2026-10-17T00:33:54.225344364Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:54.225347374Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:54.225349884Z [inf]      await fut
+2026-10-17T00:33:54.225352614Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:54.225355284Z [inf]  
+2026-10-17T00:33:54.225357594Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:54.225360004Z [inf]  
+2026-10-17T00:33:54.225362934Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:54.225365944Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:54.225368294Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:54.225370834Z [inf]  TimeoutError
+2026-10-17T00:33:54.225373164Z [inf]  2026-10-17T00:33:54 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:33:54.225376424Z [inf]  future: <Task finished name='Task-1016' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:33:54.225379154Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:54.225381673Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:33:54.225384453Z [inf]      return fut.result()
+2026-10-17T00:33:54.225387213Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:33:54.225485502Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:33:54.225488481Z [inf]      await fut
+2026-10-17T00:33:54.225490871Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:33:54.225493411Z [inf]  
+2026-10-17T00:33:54.225495901Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:33:54.225498401Z [inf]  
+2026-10-17T00:33:54.225500921Z [inf]  Traceback (most recent call last):
+2026-10-17T00:33:54.225503791Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:33:54.225506311Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:33:54.225508941Z [inf]  TimeoutError
+2026-10-17T00:33:56.567632723Z [inf]  2026-10-17T00:33:56 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 0.96s.
+2026-10-17T00:33:57.524771835Z [inf]  2026-10-17T00:33:57 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 2.30s.
+2026-10-17T00:33:59.857367800Z [inf]  2026-10-17T00:33:59 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 4.36s.
+2026-10-17T00:34:04.168939592Z [inf]  2026-10-17T00:34:04 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-17T00:34:04.816068278Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:04.816069528Z [inf]  
+2026-10-17T00:34:04.816077288Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:04.816077328Z [inf]  2026-10-17T00:34:04 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:04.816079198Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:04.816084448Z [inf]      return fut.result()
+2026-10-17T00:34:04.816086068Z [inf]  
+2026-10-17T00:34:04.816091698Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:04.816093258Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:04.816096208Z [inf]  future: <Task finished name='Task-1022' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:04.816101058Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:04.816118167Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:04.816121957Z [inf]  TimeoutError
+2026-10-17T00:34:04.816123527Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:04.816129207Z [inf]  2026-10-17T00:34:04 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:04.816133877Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:04.816136507Z [inf]  future: <Task finished name='Task-1021' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:04.816141377Z [inf]      return fut.result()
+2026-10-17T00:34:04.816147427Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:04.816151757Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:04.816157287Z [inf]      await fut
+2026-10-17T00:34:04.816162286Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:04.816207556Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:04.816211146Z [inf]      await fut
+2026-10-17T00:34:04.816214545Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:04.816238515Z [inf]  
+2026-10-17T00:34:04.816246825Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:04.816251815Z [inf]  
+2026-10-17T00:34:04.816256475Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:04.816261565Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:04.816266445Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:04.816271614Z [inf]  TimeoutError
+2026-10-17T00:34:09.214499215Z [inf]  2026-10-17T00:34:09 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 0.97s.
+2026-10-17T00:34:10.144839603Z [inf]  2026-10-17T00:34:10 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 2.14s.
+2026-10-17T00:34:12.284282883Z [inf]  2026-10-17T00:34:12 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 4.46s.
+2026-10-17T00:34:15.428147375Z [inf]  2026-10-17T00:34:15 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:15.428150555Z [inf]  
+2026-10-17T00:34:15.428152415Z [inf]  future: <Task finished name='Task-1029' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:15.428155704Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:15.428156824Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:15.428158494Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:15.428161194Z [inf]      return fut.result()
+2026-10-17T00:34:15.428161234Z [inf]  
+2026-10-17T00:34:15.428164874Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:15.428165244Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:15.428168104Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:15.428168504Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:15.428171434Z [inf]      await fut
+2026-10-17T00:34:15.428172044Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:15.428174394Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:15.428174944Z [inf]  TimeoutError
+2026-10-17T00:34:15.428177534Z [inf]  2026-10-17T00:34:15 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:15.428180654Z [inf]  future: <Task finished name='Task-1028' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:15.428184644Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:15.428187254Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:15.428189474Z [inf]      return fut.result()
+2026-10-17T00:34:15.428192074Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:15.428349091Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:15.428355521Z [inf]      await fut
+2026-10-17T00:34:15.428359421Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:15.428362741Z [inf]  
+2026-10-17T00:34:15.428366051Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:15.428369271Z [inf]  
+2026-10-17T00:34:15.428371581Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:15.428374110Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:15.428376520Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:15.428379150Z [inf]  TimeoutError
+2026-10-17T00:34:16.758233411Z [inf]  2026-10-17T00:34:16 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-17T00:34:26.015079842Z [inf]  2026-10-17T00:34:26 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:26.015082952Z [inf]  future: <Task finished name='Task-1034' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:26.015085842Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:26.015089002Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:26.015091912Z [inf]      return fut.result()
+2026-10-17T00:34:26.015094652Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:26.015097402Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:26.015100292Z [inf]      await fut
+2026-10-17T00:34:26.015103082Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:26.015106052Z [inf]  
+2026-10-17T00:34:26.015108592Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:26.015110972Z [inf]  
+2026-10-17T00:34:26.015114042Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:26.015117052Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:26.015119512Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:26.015121962Z [inf]  TimeoutError
+2026-10-17T00:34:26.015124522Z [inf]  2026-10-17T00:34:26 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:26.015127392Z [inf]  future: <Task finished name='Task-1033' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:26.015130051Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:26.015132661Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:26.015135321Z [inf]      return fut.result()
+2026-10-17T00:34:26.015137701Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:26.015140512Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:26.015143502Z [inf]      await fut
+2026-10-17T00:34:26.015145982Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:26.015148492Z [inf]  
+2026-10-17T00:34:26.015151012Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:26.015153312Z [inf]  
+2026-10-17T00:34:26.015156002Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:26.015158802Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:26.015161432Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:26.015163732Z [inf]  TimeoutError
+2026-10-17T00:34:31.794762569Z [inf]  2026-10-17T00:34:31 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T00:34:36.611518378Z [inf]  2026-10-17T00:34:36 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:36.611522438Z [inf]  future: <Task finished name='Task-1039' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:36.611525558Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:36.611529127Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:36.611531967Z [inf]      return fut.result()
+2026-10-17T00:34:36.611534567Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:36.611537257Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:36.611540947Z [inf]      await fut
+2026-10-17T00:34:36.611544097Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:36.611547007Z [inf]  
+2026-10-17T00:34:36.611549777Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:36.611552887Z [inf]  
+2026-10-17T00:34:36.611556227Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:36.611558977Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:36.611566367Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:36.611569267Z [inf]  TimeoutError
+2026-10-17T00:34:36.611571897Z [inf]  2026-10-17T00:34:36 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:36.611575207Z [inf]  future: <Task finished name='Task-1038' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:36.611577837Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:36.611580306Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:36.611582906Z [inf]      return fut.result()
+2026-10-17T00:34:36.611586096Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:36.611759873Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:36.611764683Z [inf]      await fut
+2026-10-17T00:34:36.611768303Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:36.611771133Z [inf]  
+2026-10-17T00:34:36.611774003Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:36.611776583Z [inf]  
+2026-10-17T00:34:36.611779023Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:36.611781633Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:36.611784453Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:36.611786953Z [inf]  TimeoutError
+2026-10-17T00:34:56.659593268Z [inf]  2026-10-17T00:34:47 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:56.659597978Z [inf]  future: <Task finished name='Task-1048' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:56.659600718Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:56.659603228Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:56.659606218Z [inf]      return fut.result()
+2026-10-17T00:34:56.659608698Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:56.659611478Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:56.659613808Z [inf]      await fut
+2026-10-17T00:34:56.659616028Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:56.659618318Z [inf]  
+2026-10-17T00:34:56.659620358Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:56.659623188Z [inf]  
+2026-10-17T00:34:56.659625858Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:56.659629218Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:56.659631447Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:56.659633617Z [inf]  TimeoutError
+2026-10-17T00:34:56.659636077Z [inf]  2026-10-17T00:34:47 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:56.659638497Z [inf]  future: <Task finished name='Task-1047' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:56.659640827Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:56.659642907Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:56.659644987Z [inf]      return fut.result()
+2026-10-17T00:34:56.659647007Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:56.659700436Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:56.659702886Z [inf]      await fut
+2026-10-17T00:34:56.659704916Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:56.659707456Z [inf]  
+2026-10-17T00:34:56.659709826Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:56.659712026Z [inf]  
+2026-10-17T00:34:56.659714536Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:56.659716786Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:56.659718966Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:56.659721296Z [inf]  TimeoutError
+2026-10-17T00:34:57.834347609Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:57.834350979Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:57.834357639Z [inf]      return fut.result()
+2026-10-17T00:34:57.834363819Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:34:57.834367219Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:57.834372019Z [inf]      await fut
+2026-10-17T00:34:57.834379208Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:57.834392408Z [inf]  TimeoutError
+2026-10-17T00:34:57.834398468Z [inf]  2026-10-17T00:34:57 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:57.834402528Z [inf]  future: <Task finished name='Task-1052' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:57.834405018Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:57.834409998Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:57.834413128Z [inf]  
+2026-10-17T00:34:57.834416798Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:57.834424038Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:34:57.834424158Z [inf]  
+2026-10-17T00:34:57.834431618Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:57.834434997Z [inf]      return fut.result()
+2026-10-17T00:34:57.834436947Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:57.834450087Z [inf]  2026-10-17T00:34:57 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:34:57.834454037Z [inf]  future: <Task finished name='Task-1053' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:34:57.834457227Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:57.834481667Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:34:57.834486907Z [inf]      await fut
+2026-10-17T00:34:57.834490526Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:34:57.834493886Z [inf]  
+2026-10-17T00:34:57.834496896Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:34:57.834500036Z [inf]  
+2026-10-17T00:34:57.834503136Z [inf]  Traceback (most recent call last):
+2026-10-17T00:34:57.834507376Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:34:57.834510576Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:34:57.834513376Z [inf]  TimeoutError
+2026-10-17T00:35:17.849997688Z [inf]  TimeoutError
+2026-10-17T00:35:17.850013488Z [inf]  2026-10-17T00:35:08 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:35:17.850017698Z [inf]  future: <Task finished name='Task-1058' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:35:17.850021028Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:17.850025298Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:35:17.850029187Z [inf]      return fut.result()
+2026-10-17T00:35:17.850032807Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:35:17.850036497Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:35:17.850041747Z [inf]      await fut
+2026-10-17T00:35:17.850043657Z [inf]  future: <Task finished name='Task-1057' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:35:17.850044797Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:35:17.850049787Z [inf]  
+2026-10-17T00:35:17.850052607Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:35:17.850058047Z [inf]  
+2026-10-17T00:35:17.850060957Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:17.850064197Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:35:17.850065367Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:17.850068207Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:35:17.850071457Z [inf]  TimeoutError
+2026-10-17T00:35:17.850076167Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:35:17.850081126Z [inf]      return fut.result()
+2026-10-17T00:35:17.850084496Z [inf]  2026-10-17T00:35:08 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:35:17.850087076Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:35:17.850091626Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:35:17.850095546Z [inf]      await fut
+2026-10-17T00:35:17.850099306Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:35:17.850103386Z [inf]  
+2026-10-17T00:35:17.850107866Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:35:17.850111716Z [inf]  
+2026-10-17T00:35:17.850115746Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:17.850119236Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:35:17.850122636Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:35:19.015627557Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:19.015635516Z [inf]  2026-10-17T00:35:19 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:35:19.015641496Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:35:19.015643296Z [inf]  future: <Task finished name='Task-1065' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:35:19.015650876Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:35:19.015651416Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:19.015657656Z [inf]  TimeoutError
+2026-10-17T00:35:19.015660196Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:35:19.015663646Z [inf]  2026-10-17T00:35:19 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:35:19.015669746Z [inf]      return fut.result()
+2026-10-17T00:35:19.015670286Z [inf]  future: <Task finished name='Task-1064' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:35:19.015676246Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:19.015678006Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:35:19.015682656Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:35:19.015684986Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:35:19.015688736Z [inf]      return fut.result()
+2026-10-17T00:35:19.015695685Z [inf]      await fut
+2026-10-17T00:35:19.015695795Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:35:19.015701795Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:35:19.015706375Z [inf]  
+2026-10-17T00:35:19.015710865Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:35:19.015714905Z [inf]  
+2026-10-17T00:35:19.015769274Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:35:19.015772734Z [inf]      await fut
+2026-10-17T00:35:19.015776184Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:35:19.015780784Z [inf]  
+2026-10-17T00:35:19.015784534Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:35:19.015787734Z [inf]  
+2026-10-17T00:35:19.015791174Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:19.015794824Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:35:19.015798333Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:35:19.015802013Z [inf]  TimeoutError
+2026-10-17T00:35:39.017001324Z [inf]  2026-10-17T00:35:29 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:35:39.017004834Z [inf]  future: <Task finished name='Task-1070' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:35:39.017007494Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:39.017009784Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:35:39.017012013Z [inf]      return fut.result()
+2026-10-17T00:35:39.017014173Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:35:39.017016423Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:35:39.017018583Z [inf]      await fut
+2026-10-17T00:35:39.017022733Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:35:39.017037533Z [inf]  
+2026-10-17T00:35:39.017039683Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:35:39.017042933Z [inf]  
+2026-10-17T00:35:39.017045453Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:39.017047623Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:35:39.017051233Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:35:39.017053993Z [inf]  TimeoutError
+2026-10-17T00:35:39.017056443Z [inf]  2026-10-17T00:35:29 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:35:39.017058713Z [inf]  future: <Task finished name='Task-1069' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:35:39.017060913Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:39.017063993Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:35:39.017066082Z [inf]      return fut.result()
+2026-10-17T00:35:39.017068132Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:35:39.018059484Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:35:39.018062334Z [inf]      await fut
+2026-10-17T00:35:39.018064864Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:35:39.018067444Z [inf]  
+2026-10-17T00:35:39.018073204Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:35:39.018075624Z [inf]  
+2026-10-17T00:35:39.018078204Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:39.018225841Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:35:39.018238331Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:35:39.018243161Z [inf]  TimeoutError
+2026-10-17T00:35:39.018246771Z [inf]  2026-10-17T00:35:31 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T00:35:40.236055082Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:40.236065151Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:35:40.236070411Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:35:40.236074891Z [inf]  TimeoutError
+2026-10-17T00:35:40.236082541Z [inf]  2026-10-17T00:35:40 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:35:40.236085001Z [inf]  2026-10-17T00:35:40 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:35:40.236092481Z [inf]  future: <Task finished name='Task-1075' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:35:40.236092961Z [inf]  future: <Task finished name='Task-1074' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:35:40.236098101Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:40.236102341Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:40.236104081Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:35:40.236126350Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:35:40.236131670Z [inf]      return fut.result()
+2026-10-17T00:35:40.236137010Z [inf]      return fut.result()
+2026-10-17T00:35:40.236139850Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:35:40.236143120Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:35:40.236146960Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:35:40.236158940Z [inf]      await fut
+2026-10-17T00:35:40.236162490Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:35:40.236176899Z [inf]  
+2026-10-17T00:35:40.236184319Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:35:40.236189559Z [inf]  
+2026-10-17T00:35:40.236681070Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:35:40.236685030Z [inf]      await fut
+2026-10-17T00:35:40.236688680Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:35:40.236692530Z [inf]  
+2026-10-17T00:35:40.236696710Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:35:40.236700580Z [inf]  
+2026-10-17T00:35:40.236703680Z [inf]  Traceback (most recent call last):
+2026-10-17T00:35:40.236707060Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:35:40.236710210Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:35:40.236714239Z [inf]  TimeoutError
+2026-10-17T00:36:00.217701272Z [inf]  2026-10-17T00:35:50 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:00.217707552Z [inf]  future: <Task finished name='Task-1084' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:00.217714432Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:00.217715122Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:00.217720462Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:00.217728272Z [inf]      return fut.result()
+2026-10-17T00:36:00.217728462Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:00.217736762Z [inf]      return fut.result()
+2026-10-17T00:36:00.217739252Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:00.217747362Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:00.217747782Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:00.217762141Z [inf]      await fut
+2026-10-17T00:36:00.217768901Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:00.217784391Z [inf]  
+2026-10-17T00:36:00.217790321Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:00.217795701Z [inf]  
+2026-10-17T00:36:00.217800801Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:00.217806470Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:00.217811930Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:00.217817440Z [inf]  TimeoutError
+2026-10-17T00:36:00.217822600Z [inf]  2026-10-17T00:35:50 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:00.217828220Z [inf]  future: <Task finished name='Task-1083' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:00.218160494Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:00.218165934Z [inf]      await fut
+2026-10-17T00:36:00.218170474Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:00.218174214Z [inf]  
+2026-10-17T00:36:00.218177564Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:00.218181044Z [inf]  
+2026-10-17T00:36:00.218184973Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:00.218244862Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:00.218250182Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:00.218253322Z [inf]  TimeoutError
+2026-10-17T00:36:01.420376479Z [inf]  2026-10-17T00:36:01 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:01.420381789Z [inf]  future: <Task finished name='Task-1089' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:01.420384899Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:01.420388369Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:01.420391259Z [inf]      return fut.result()
+2026-10-17T00:36:01.420394329Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:01.420397908Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:01.420401738Z [inf]      await fut
+2026-10-17T00:36:01.420404608Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:01.420407658Z [inf]  
+2026-10-17T00:36:01.420416368Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:01.420419328Z [inf]  
+2026-10-17T00:36:01.420422968Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:01.420426169Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:01.420429139Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:01.420431889Z [inf]  TimeoutError
+2026-10-17T00:36:01.420434629Z [inf]  2026-10-17T00:36:01 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:01.420437789Z [inf]  future: <Task finished name='Task-1088' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:01.420440509Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:01.420443099Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:01.420446039Z [inf]      return fut.result()
+2026-10-17T00:36:01.420449009Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:01.421849743Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:01.421855123Z [inf]      await fut
+2026-10-17T00:36:01.421858992Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:01.421862012Z [inf]  
+2026-10-17T00:36:01.421865682Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:01.421868632Z [inf]  
+2026-10-17T00:36:01.421873052Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:01.421876562Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:01.421879532Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:01.421882522Z [inf]  TimeoutError
+2026-10-17T00:36:21.430847516Z [inf]  2026-10-17T00:36:12 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:21.430849996Z [inf]  future: <Task finished name='Task-1094' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:21.430852446Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:21.430854746Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:21.430856976Z [inf]      return fut.result()
+2026-10-17T00:36:21.430859966Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:21.430862316Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:21.430864575Z [inf]      await fut
+2026-10-17T00:36:21.430867385Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:21.430869535Z [inf]  
+2026-10-17T00:36:21.430872775Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:21.430875285Z [inf]  
+2026-10-17T00:36:21.430877655Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:21.430879895Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:21.430882145Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:21.430884285Z [inf]  TimeoutError
+2026-10-17T00:36:21.430886615Z [inf]  2026-10-17T00:36:12 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:21.430888775Z [inf]  future: <Task finished name='Task-1093' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:21.430890895Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:21.430893035Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:21.430895135Z [inf]      return fut.result()
+2026-10-17T00:36:21.430897865Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:21.431705521Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:21.431709571Z [inf]      await fut
+2026-10-17T00:36:21.431712821Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:21.431715301Z [inf]  
+2026-10-17T00:36:21.431718711Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:21.431721951Z [inf]  
+2026-10-17T00:36:21.431724821Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:21.431727431Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:21.431729900Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:21.431732610Z [inf]  TimeoutError
+2026-10-17T00:36:21.431735400Z [inf]  2026-10-17T00:36:16 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.07s.
+2026-10-17T00:36:21.431738650Z [inf]  2026-10-17T00:36:17 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.61s.
+2026-10-17T00:36:21.431741280Z [inf]  2026-10-17T00:36:19 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 3.53s.
+2026-10-17T00:36:22.799548008Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:22.799554748Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:22.799560088Z [inf]      await fut
+2026-10-17T00:36:22.799563308Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:22.799566708Z [inf]  
+2026-10-17T00:36:22.799567528Z [inf]  TimeoutError
+2026-10-17T00:36:22.799570458Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:22.799574688Z [inf]  
+2026-10-17T00:36:22.799578198Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:22.799579128Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:22.799585168Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:22.799585538Z [inf]  
+2026-10-17T00:36:22.799590978Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:22.799591148Z [inf]      return fut.result()
+2026-10-17T00:36:22.799591168Z [inf]  TimeoutError
+2026-10-17T00:36:22.799593968Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:22.799602587Z [inf]  
+2026-10-17T00:36:22.799604537Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:22.799604857Z [inf]  2026-10-17T00:36:22 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:22.799608167Z [inf]  2026-10-17T00:36:22 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:22.799615737Z [inf]  future: <Task finished name='Task-1101' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:22.799615847Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:22.799618337Z [inf]  future: <Task finished name='Task-1100' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:22.799626707Z [inf]      await fut
+2026-10-17T00:36:22.799627147Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:22.799627287Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:22.799637767Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:22.799637967Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:22.799648137Z [inf]      return fut.result()
+2026-10-17T00:36:22.799651227Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:22.799672246Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:22.799681316Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:22.980602001Z [inf]  2026-10-17T00:36:22 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-17T00:36:27.991892682Z [inf]  2026-10-17T00:36:27 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.11s.
+2026-10-17T00:36:29.081890257Z [inf]  2026-10-17T00:36:29 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.61s.
+2026-10-17T00:36:30.695971142Z [inf]  2026-10-17T00:36:30 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 4.70s.
+2026-10-17T00:36:31.806716783Z [inf]  2026-10-17T00:36:31 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T00:36:33.374649632Z [inf]  2026-10-17T00:36:33 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:33.374653632Z [inf]  future: <Task finished name='Task-1106' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:33.374656172Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:33.374659272Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:33.374661572Z [inf]      return fut.result()
+2026-10-17T00:36:33.374664282Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:33.374666462Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:33.374668722Z [inf]      await fut
+2026-10-17T00:36:33.374670902Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:33.374673302Z [inf]  
+2026-10-17T00:36:33.374675942Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:33.374678312Z [inf]  
+2026-10-17T00:36:33.374680622Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:33.374682911Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:33.374685591Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:33.374687891Z [inf]  TimeoutError
+2026-10-17T00:36:33.374690221Z [inf]  2026-10-17T00:36:33 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:33.374692991Z [inf]  future: <Task finished name='Task-1105' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:33.374695131Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:33.374697541Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:33.374699831Z [inf]      return fut.result()
+2026-10-17T00:36:33.374702921Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:33.374875468Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:33.374878698Z [inf]      await fut
+2026-10-17T00:36:33.374881738Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:33.374884878Z [inf]  
+2026-10-17T00:36:33.374887628Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:33.374890558Z [inf]  
+2026-10-17T00:36:33.374894148Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:33.374897608Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:33.374900927Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:33.374904037Z [inf]  TimeoutError
+2026-10-17T00:36:35.418952823Z [inf]  2026-10-17T00:36:35 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-17T00:36:41.668808907Z [inf]  [start] Running database migrations...
+2026-10-17T00:36:41.743355315Z [err]     Building bayan-core @ file:///app
+2026-10-17T00:36:41.782544982Z [err]  Downloading pip (1.7MiB)
+2026-10-17T00:36:41.782556172Z [err]  Downloading virtualenv (5.3MiB)
+2026-10-17T00:36:41.782562342Z [err]  Downloading ruff (11.0MiB)
+2026-10-17T00:36:41.783311071Z [err]  Downloading psycopg2-binary (4.1MiB)
+2026-10-17T00:36:41.783316591Z [err]  Downloading mypy (14.2MiB)
+2026-10-17T00:36:41.784074889Z [err]  Downloading grimp (2.2MiB)
+2026-10-17T00:36:41.784712928Z [err]  Downloading ast-serialize (1.2MiB)
+2026-10-17T00:36:41.859974106Z [err]   Downloaded ast-serialize
+2026-10-17T00:36:41.871322104Z [err]   Downloaded pip
+2026-10-17T00:36:41.876882184Z [err]   Downloaded grimp
+2026-10-17T00:36:41.888977668Z [inf]  Starting Container
+2026-10-17T00:36:41.896972606Z [err]   Downloaded psycopg2-binary
+2026-10-17T00:36:41.896986926Z [err]   Downloaded virtualenv
+2026-10-17T00:36:41.977038915Z [err]   Downloaded ruff
+2026-10-17T00:36:42.053064440Z [err]   Downloaded mypy
+2026-10-17T00:36:43.008635475Z [err]        Built bayan-core @ file:///app
+2026-10-17T00:36:43.008639045Z [err]  Uninstalled 1 package in 2ms
+2026-10-17T00:36:43.008642955Z [err]  Installed 52 packages in 35ms
+2026-10-17T00:36:43.968904804Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:43.968911543Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:43.968916763Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:43.968921083Z [inf]  TimeoutError
+2026-10-17T00:36:43.968927193Z [inf]  2026-10-17T00:36:43 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:43.968939573Z [inf]  future: <Task finished name='Task-1113' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:43.968947513Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:43.968953353Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:43.968957263Z [inf]      return fut.result()
+2026-10-17T00:36:43.968962003Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:43.968968082Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:43.968971682Z [inf]      await fut
+2026-10-17T00:36:43.968975392Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:43.968980022Z [inf]  
+2026-10-17T00:36:43.968984352Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:43.968988492Z [inf]  
+2026-10-17T00:36:43.968992452Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:43.968996562Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:36:43.968999622Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:36:43.969003302Z [inf]  TimeoutError
+2026-10-17T00:36:43.969006502Z [inf]  2026-10-17T00:36:43 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:36:43.969010952Z [inf]  future: <Task finished name='Task-1112' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:36:43.969014042Z [inf]  Traceback (most recent call last):
+2026-10-17T00:36:43.969017372Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:36:43.969021211Z [inf]      return fut.result()
+2026-10-17T00:36:43.969025041Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:36:43.969028711Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:36:43.969032091Z [inf]      await fut
+2026-10-17T00:36:43.969035261Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:36:43.969038451Z [inf]  
+2026-10-17T00:36:43.969041751Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:36:43.969045531Z [inf]  
+2026-10-17T00:36:47.323011487Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.worker | - - | [Worker] Loop exited cleanly  (processed=0  failed=0).
+2026-10-17T00:36:47.323018037Z [err]  INFO:     Shutting down
+2026-10-17T00:36:47.323018677Z [inf]  [start] Shutting down...
+2026-10-17T00:36:47.323024167Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T00:36:47.323027527Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T00:36:47.323031026Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.bot | - - | [Health] Stopped.
+2026-10-17T00:36:47.323036756Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.bot | - - | [Polling] Stopping aiogram dispatcher …
+2026-10-17T00:36:47.323039416Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.worker | - - | [Backup] Loop exited cleanly.
+2026-10-17T00:36:47.323042236Z [inf]  2026-10-17T00:36:47 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop exited cleanly.
+2026-10-17T00:36:47.323044856Z [inf]  2026-10-17T00:36:47 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop exited cleanly.
+2026-10-17T00:36:47.323047746Z [inf]  2026-10-17T00:36:47 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop exited cleanly.
+2026-10-17T00:36:47.323050166Z [inf]  2026-10-17T00:36:47 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] Loop exited cleanly.
+2026-10-17T00:36:47.323052966Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop exited cleanly.
+2026-10-17T00:36:47.380487539Z [err]  INFO:     Waiting for application shutdown.
+2026-10-17T00:36:47.380494259Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.api | - - | [API] ── Tearing down ──
+2026-10-17T00:36:47.380497339Z [inf]  2026-10-17T00:36:47 | INFO     | shared.telemetry | - - | [Telemetry] OTel shut down.
+2026-10-17T00:36:47.380500369Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.api.websocket_consumer | - - | [WSPushConsumer] shutdown complete.
+2026-10-17T00:36:47.380503239Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.api.websocket | - - | [WS] Shutdown: closed 0 connection(s).
+2026-10-17T00:36:47.515683109Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.bot | - - | [Main] Entering teardown …
+2026-10-17T00:36:47.515687579Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.bot | - - | [Main] FSM Redis client closed.
+2026-10-17T00:36:47.515691629Z [inf]  2026-10-17T00:36:47 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Tearing down dependencies ─────────────────
+2026-10-17T00:36:47.543841855Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T00:36:47.543853125Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T00:36:47.556428524Z [inf]  2026-10-17T00:36:47 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T00:36:47.556435294Z [inf]  2026-10-17T00:36:47 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T00:36:47.556441994Z [inf]  2026-10-17T00:36:47 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Worker resources closed.
+2026-10-17T00:36:47.556444684Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.api | - - | [API] ── Shutdown complete ──
+2026-10-17T00:36:47.556447394Z [err]  INFO:     Application shutdown complete.
+2026-10-17T00:36:47.556450384Z [err]  INFO:     Finished server process [80]
+2026-10-17T00:36:47.686062305Z [inf]  2026-10-17T00:36:47 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T00:36:47.686067965Z [inf]  2026-10-17T00:36:47 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T00:36:47.686071875Z [inf]  2026-10-17T00:36:47 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Teardown complete ──────────────────────────
+2026-10-17T00:36:47.686075024Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.bot | - - | [Main] Bot session closed.
+2026-10-17T00:36:47.686077494Z [inf]  2026-10-17T00:36:47 | INFO     | bayan.bot | - - | ══ Shutdown complete. Bye! ══
+2026-10-17T00:36:48.097353942Z [inf]  2026-10-17T00:36:48 | INFO     | bayan.worker | - - | [Worker Health] Stopped.
+2026-10-17T00:36:48.097373231Z [inf]  2026-10-17T00:36:48 | INFO     | bayan.worker | - - | [Worker] Entering teardown …
+2026-10-17T00:36:48.233885781Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T00:36:48.266734524Z [inf]  2026-10-17T00:36:48 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T00:36:48.266739974Z [inf]  2026-10-17T00:36:48 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T00:36:48.266742894Z [inf]  2026-10-17T00:36:48 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Worker resources closed.
+2026-10-17T00:36:48.270203502Z [inf]  2026-10-17T00:36:48 | INFO     | shared.telemetry | - - | [Telemetry] OTel shut down.
+2026-10-17T00:36:48.270208281Z [inf]  2026-10-17T00:36:48 | INFO     | bayan.worker | - - | ══ Worker shutdown complete. Bye! ══
+2026-10-17T00:36:49.004847474Z [inf]  [start] Migrations complete.
+2026-10-17T00:36:49.004854294Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T00:36:49.004862884Z [inf]  [start] API started (PID=68, port=8080, workers=1)
+2026-10-17T00:36:49.004867544Z [inf]  [start] Bot health server started (PID=69, port=8081)
+2026-10-17T00:36:49.004872144Z [inf]  [start] Worker started (PID=70, health port=9090)
+2026-10-17T00:36:49.616874307Z [inf]  [start] Shutdown complete.
+2026-10-17T00:36:50.516292655Z [inf]  Stopping Container
+2026-10-17T00:36:53.863132461Z [inf]  2026-10-17T00:36:53 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T00:36:53.863137141Z [inf]  2026-10-17T00:36:53 | INFO     | bayan.bot | - - |   Bayan Library v1.0.0 — Bot starting up
+2026-10-17T00:36:53.863140141Z [inf]  2026-10-17T00:36:53 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T00:36:53.863142841Z [inf]  2026-10-17T00:36:53 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T00:36:53.863145571Z [inf]  2026-10-17T00:36:53 | INFO     | bayan.bot | - - | [Dispatcher] Using RedisStorage for FSM.
+2026-10-17T00:36:54.682898981Z [inf]  2026-10-17T00:36:54 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T00:36:54.682965281Z [inf]  2026-10-17T00:36:54 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T00:36:54.682969191Z [inf]  2026-10-17T00:36:54 | INFO     | bayan.worker | - - |   Worker — starting up  id=default
+2026-10-17T00:36:54.682973321Z [inf]  2026-10-17T00:36:54 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T00:36:54.682977071Z [inf]  2026-10-17T00:36:54 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T00:36:55.017087850Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T00:36:55.017095310Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T00:36:55.064881579Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T00:36:55.064886969Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T00:36:55.064890179Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T00:36:55.064893399Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T00:36:55.168845383Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T00:36:55.168851413Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T00:36:55.168854483Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T00:36:55.168857543Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T00:36:55.185155102Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T00:36:55.459217784Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T00:36:55.459223004Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T00:36:55.459229264Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T00:36:55.459234484Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T00:36:55.459239764Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T00:36:55.459244724Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T00:36:55.499508508Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T00:36:55.499520018Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T00:36:55.499527408Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T00:36:55.499531638Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T00:36:55.509848408Z [inf]  2026-10-17T00:36:55 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T00:36:55.676740612Z [inf]  2026-10-17T00:36:55 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T00:36:55.676744232Z [inf]  2026-10-17T00:36:55 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T00:36:55.676748702Z [inf]  2026-10-17T00:36:55 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T00:36:55.676751572Z [inf]  2026-10-17T00:36:55 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T00:36:55.749746584Z [inf]  2026-10-17T00:36:55 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T00:36:55.749753004Z [inf]  2026-10-17T00:36:55 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T00:36:55.749757114Z [inf]  2026-10-17T00:36:55 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T00:36:55.749763084Z [inf]  2026-10-17T00:36:55 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T00:36:55.749766634Z [inf]  2026-10-17T00:36:55 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T00:36:55.887643334Z [err]  INFO:     Started server process [77]
+2026-10-17T00:36:55.887662984Z [err]  INFO:     Waiting for application startup.
+2026-10-17T00:36:55.887666404Z [inf]  2026-10-17T00:36:55 | INFO     | bayan.api | - - | [API] ── Starting Bayan Library v1.0.0 ──
+2026-10-17T00:36:55.887669894Z [inf]  2026-10-17T00:36:55 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T00:36:56.186941178Z [inf]  2026-10-17T00:36:56 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T00:36:56.186945218Z [inf]  2026-10-17T00:36:56 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T00:36:56.186948548Z [inf]  2026-10-17T00:36:56 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T00:36:56.186952678Z [inf]  2026-10-17T00:36:56 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T00:36:56.186956008Z [inf]  2026-10-17T00:36:56 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T00:36:56.186958948Z [inf]  2026-10-17T00:36:56 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T00:36:56.258938032Z [inf]  2026-10-17T00:36:56 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T00:36:56.258943962Z [inf]  2026-10-17T00:36:56 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T00:36:56.258949902Z [inf]  2026-10-17T00:36:56 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T00:36:56.258954332Z [inf]  2026-10-17T00:36:56 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T00:36:56.258958272Z [inf]  2026-10-17T00:36:56 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T00:36:57.104349364Z [inf]  2026-10-17T00:36:57 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T00:36:57.422407882Z [inf]  2026-10-17T00:36:57 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T00:36:58.003437114Z [inf]  2026-10-17T00:36:57 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T00:36:58.174069672Z [inf]  2026-10-17T00:36:58 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T00:36:59.248883750Z [inf]  2026-10-17T00:36:59 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T00:36:59.248889740Z [inf]  2026-10-17T00:36:59 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T00:37:03.968777785Z [inf]  2026-10-17T00:37:03 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T00:37:03.968783705Z [inf]  2026-10-17T00:37:03 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T00:37:03.968787275Z [inf]  2026-10-17T00:37:03 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T00:37:04.812166941Z [inf]  2026-10-17T00:37:04 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T00:37:04.812170911Z [inf]  2026-10-17T00:37:04 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T00:37:05.411416868Z [inf]  2026-10-17T00:37:05 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T00:37:05.411424688Z [inf]  2026-10-17T00:37:05 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T00:37:10.225443875Z [inf]  2026-10-17T00:37:10 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T00:37:10.225450855Z [inf]  2026-10-17T00:37:10 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T00:37:10.225454055Z [inf]  2026-10-17T00:37:10 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T00:37:11.444170229Z [inf]  2026-10-17T00:37:11 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T00:37:11.444174539Z [inf]  2026-10-17T00:37:11 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T00:37:11.595172304Z [inf]  2026-10-17T00:37:11 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T00:37:11.595179704Z [inf]  2026-10-17T00:37:11 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T00:37:16.320766975Z [inf]  2026-10-17T00:37:16 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T00:37:16.320771275Z [inf]  2026-10-17T00:37:16 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T00:37:17.521748454Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T00:37:17.521754484Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T00:37:17.522780802Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T00:37:17.522784292Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T00:37:17.524415369Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T00:37:17.530669557Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T00:37:17.530674437Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T00:37:17.530678267Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T00:37:17.530682677Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T00:37:17.530686617Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T00:37:17.938430205Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T00:37:17.938440645Z [inf]  2026-10-17T00:37:17 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T00:37:19.212779195Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T00:37:19.212835345Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T00:37:19.212839055Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T00:37:19.212843335Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T00:37:19.212847145Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T00:37:19.212851055Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T00:37:19.224237153Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T00:37:19.224244513Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T00:37:19.245744373Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T00:37:19.317621266Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T00:37:19.318370106Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T00:37:19.318971104Z [inf]  2026-10-17T00:37:19 | WARNING  | bayan.bot | - - | [Main] Redis client not available — stream consumer disabled.
+2026-10-17T00:37:19.318974394Z [inf]  2026-10-17T00:37:19 | INFO     | bayan.bot | - - | [Main] Delivery mode: stream
+2026-10-17T00:37:19.318977314Z [inf]  2026-10-17T00:37:19 | INFO     | bayan.bot | - - | [Main] Starting polling, health server, and consumers …
+2026-10-17T00:37:19.318979924Z [inf]  2026-10-17T00:37:19 | INFO     | bayan.bot | - - | [Main] Outbox consumer disabled (mode=stream — stream-only).
+2026-10-17T00:37:19.323385976Z [inf]  2026-10-17T00:37:19 | INFO     | bayan.bot | - - | [Health] Listening on http://0.0.0.0:8081/health
+2026-10-17T00:37:19.993799028Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T00:37:19.993802918Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T00:37:19.993808898Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T00:37:19.999380468Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T00:37:19.999384828Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T00:37:19.999388628Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T00:37:19.999392218Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T00:37:19.999396138Z [inf]  2026-10-17T00:37:19 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T00:37:20.063998235Z [inf]  2026-10-17T00:37:20 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T00:37:20.064006965Z [inf]  2026-10-17T00:37:20 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T00:37:20.662799672Z [inf]  2026-10-17T00:37:20 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T00:37:20.673583322Z [inf]  2026-10-17T00:37:20 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T00:37:20.680165059Z [inf]  2026-10-17T00:37:20 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T00:37:20.680170849Z [inf]  2026-10-17T00:37:20 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T00:37:20.681008637Z [inf]  2026-10-17T00:37:20 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T00:37:20.681014157Z [inf]  2026-10-17T00:37:20 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T00:37:20.685293560Z [inf]  2026-10-17T00:37:20 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T00:37:20.685297850Z [inf]  2026-10-17T00:37:20 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T00:37:20.696443608Z [inf]  2026-10-17T00:37:20 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T00:37:21.076048880Z [inf]  2026-10-17T00:37:21 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T00:37:21.076055180Z [inf]  2026-10-17T00:37:21 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T00:37:21.076059790Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker] Dependencies ready: HarvestBookUseCase=<application.use_cases.harvest_book_use_case.HarvestBookUseCase object at 0x7f9d8053b8d0>  DailyQueueRepo=<infrastructure.adapters.sqlalchemy_daily_queue_repo.SqlalchemyDailyQueueRepo object at 0x7f9d8223e710>
+2026-10-17T00:37:21.076064670Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — reader_repo and file_storage resolved.
+2026-10-17T00:37:21.076068800Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker] Account purge ENABLED — scheduling purge loop.
+2026-10-17T00:37:21.076072820Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker] Provider refresh ENABLED — scheduling refresh loop.
+2026-10-17T00:37:21.076076490Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker] Session cleanup ENABLED — scheduling cleanup loop.
+2026-10-17T00:37:21.076080870Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker] Monitoring evaluator ENABLED — scheduling monitoring loop.
+2026-10-17T00:37:21.076084700Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — scheduling extraction loop.
+2026-10-17T00:37:21.076101560Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker] Automated backups ENABLED — scheduling backup loop.
+2026-10-17T00:37:21.076105410Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker] Running 9 supervised background loop(s).
+2026-10-17T00:37:21.076109130Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker] Loop started  (idle_sleep=10s  error_sleep=30s  batch=1).
+2026-10-17T00:37:21.076811519Z [inf]  2026-10-17T00:37:21 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop starting (interval=24.0h, initial_delay=120s).
+2026-10-17T00:37:21.076843299Z [inf]  2026-10-17T00:37:21 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop starting (interval=6.0h, initial_delay=60s).
+2026-10-17T00:37:21.076848879Z [inf]  2026-10-17T00:37:21 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop starting (interval=1.0h, initial_delay=30s).
+2026-10-17T00:37:21.076854329Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop started (idle_sleep=30s batch=5).
+2026-10-17T00:37:21.076859739Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Backup] Loop started (interval=6h, retention=30d, max=10).
+2026-10-17T00:37:21.076859959Z [inf]      raise RuntimeError(f"Backup failed: {error_msg}")
+2026-10-17T00:37:21.076865449Z [inf]  2026-10-17T00:37:21 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Creating backup: bayan_backup_20261017_003721.dump
+2026-10-17T00:37:21.076872749Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker Health] Listening on http://0.0.0.0:9090/health
+2026-10-17T00:37:21.076873539Z [inf]  RuntimeError: Backup failed: pg_dump: error: invalid connection option "neondb?sslmode"
+2026-10-17T00:37:21.076878019Z [inf]  2026-10-17T00:37:21 | ERROR    | infrastructure.adapters.backup_adapter | - - | [Backup] pg_dump failed: pg_dump: error: invalid connection option "neondb?sslmode"
+2026-10-17T00:37:21.076881599Z [inf]  2026-10-17T00:37:21 | ERROR    | bayan.worker | - - | [Backup] Scheduled backup failed: Backup failed: pg_dump: error: invalid connection option "neondb?sslmode"
+2026-10-17T00:37:21.076925439Z [inf]  Traceback (most recent call last):
+2026-10-17T00:37:21.076929739Z [inf]    File "/app/entrypoints/worker_main.py", line 483, in _run_backup_loop
+2026-10-17T00:37:21.076933879Z [inf]      backup_path = await adapter.create_backup()
+2026-10-17T00:37:21.076950499Z [inf]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:37:21.076961189Z [inf]    File "/app/infrastructure/adapters/backup_adapter.py", line 175, in create_backup
+2026-10-17T00:37:21.469342757Z [inf]  2026-10-17T00:37:21 | INFO     | bayan.worker | - - | [Worker] Listening for queue notifications on channel 'new_queue_item'.
+2026-10-17T00:37:22.601622824Z [inf]  2026-10-17T00:37:22 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T00:37:22.601628294Z [inf]  2026-10-17T00:37:22 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T00:37:22.601631714Z [inf]  2026-10-17T00:37:22 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T00:37:22.607290983Z [inf]  2026-10-17T00:37:22 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T00:37:22.607296173Z [inf]  2026-10-17T00:37:22 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T00:37:22.607300403Z [inf]  2026-10-17T00:37:22 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T00:37:22.607303083Z [inf]  2026-10-17T00:37:22 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T00:37:22.607305483Z [inf]  2026-10-17T00:37:22 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T00:37:22.680371635Z [inf]  2026-10-17T00:37:22 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T00:37:22.680375265Z [inf]  2026-10-17T00:37:22 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T00:37:23.228290018Z [inf]  2026-10-17T00:37:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T00:37:23.238821428Z [inf]  2026-10-17T00:37:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T00:37:23.249189389Z [inf]  2026-10-17T00:37:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T00:37:23.249194149Z [inf]  2026-10-17T00:37:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T00:37:23.249198649Z [inf]  2026-10-17T00:37:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T00:37:23.249202589Z [inf]  2026-10-17T00:37:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T00:37:23.252749653Z [inf]  2026-10-17T00:37:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T00:37:23.252755173Z [inf]  2026-10-17T00:37:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T00:37:23.272845784Z [inf]  2026-10-17T00:37:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T00:37:23.430343266Z [inf]  2026-10-17T00:37:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T00:37:23.430352276Z [inf]  2026-10-17T00:37:23 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T00:37:23.430359906Z [inf]  2026-10-17T00:37:23 | INFO     | bayan.api | - - | [API] ── Composition root ready ──
+2026-10-17T00:37:23.430365026Z [inf]  2026-10-17T00:37:23 | INFO     | bayan.api | - - | [API] WebSocket push consumer started.
+2026-10-17T00:37:23.430370396Z [inf]  2026-10-17T00:37:23 | INFO     | bayan.api.websocket_consumer | - - | [WSPushConsumer] started (group=bayand-ws)
+2026-10-17T00:37:23.430375606Z [err]  INFO:     Application startup complete.
+2026-10-17T00:37:23.430380456Z [err]  INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-10-17T00:37:26.037051614Z [inf]  2026-10-17T00:37:26 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T00:37:56.048941175Z [inf]  INFO:     100.64.0.1:27686 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T00:37:56.048947745Z [inf]  2026-10-17T00:37:51 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] ▶ starting cleanup cycle …
+2026-10-17T00:37:58.590826032Z [inf]  INFO:     100.64.0.2:59342 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T00:37:58.667538537Z [inf]  INFO:     100.64.0.3:43498 - "OPTIONS /api/v1/auth/google HTTP/1.1" 400 Bad Request
+2026-10-17T00:38:06.763189284Z [inf]  INFO:     100.64.0.4:45882 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T00:38:06.866757287Z [inf]  INFO:     100.64.0.4:45882 - "OPTIONS /api/v1/auth/google HTTP/1.1" 400 Bad Request
+2026-10-17T00:38:26.879483519Z [inf]  2026-10-17T00:38:21 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ▶ starting refresh cycle …
+2026-10-17T00:38:26.879488379Z [inf]  2026-10-17T00:38:21 | INFO     | application.use_cases.auth.refresh_provider_data_use_case | - - | [RefreshProvider] 0 telegram identities to refresh.
+2026-10-17T00:38:26.879492209Z [inf]  2026-10-17T00:38:21 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ✓ checked=0 updated=0.
+2026-10-17T00:38:26.879497129Z [inf]  2026-10-17T00:38:26 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T00:39:06.901399362Z [inf]  INFO:     100.64.0.5:57692 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T00:39:09.664253931Z [inf]  INFO:     100.64.0.6:23332 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T00:39:09.802420348Z [inf]  INFO:     100.64.0.7:15302 - "OPTIONS /api/v1/auth/google HTTP/1.1" 400 Bad Request
+2026-10-17T00:39:29.801206698Z [inf]  2026-10-17T00:39:21 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] ▶ starting purge cycle …
+2026-10-17T00:39:29.801213588Z [inf]  2026-10-17T00:39:21 | ERROR    | infrastructure.adapters.sqlalchemy_user_account_repo | - - | [UserAccountRepo.get_pending_deletion] (sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.DataError'>: invalid input for query argument $2: datetime.datetime(2026, 9, 17, 0, 39, 21... (can't subtract offset-naive and offset-aware datetimes)
+2026-10-17T00:39:29.801218648Z [inf]  [SQL: SELECT user_accounts.id, user_accounts.tenant_id, user_accounts.display_name, user_accounts.avatar_url, user_accounts.email, user_accounts.email_verified, user_accounts.password_hash, user_accounts.status, user_accounts.language, user_accounts.created_at, user_accounts.updated_at, user_accounts.deleted_at, user_accounts.pending_email, user_accounts.pending_email_code, user_accounts.pending_email_code_expires_at 
+2026-10-17T00:39:29.801222418Z [inf]  FROM user_accounts 
+2026-10-17T00:39:29.801226118Z [inf]  WHERE user_accounts.status = $1::VARCHAR AND user_accounts.deleted_at IS NOT NULL AND user_accounts.deleted_at < $2::TIMESTAMP WITHOUT TIME ZONE]
+2026-10-17T00:39:29.801229698Z [inf]  [parameters: ('pending_deletion', datetime.datetime(2026, 9, 17, 0, 39, 21, 29956, tzinfo=datetime.timezone.utc))]
+2026-10-17T00:39:29.801233118Z [inf]  (Background on this error at: https://sqlalche.me/e/20/dbapi)
+2026-10-17T00:39:29.801237338Z [inf]  Traceback (most recent call last):
+2026-10-17T00:39:29.801241078Z [inf]    File "asyncpg/protocol/prepared_stmt.pyx", line 175, in asyncpg.protocol.protocol.PreparedStatementState._encode_bind_msg
+2026-10-17T00:39:29.801244728Z [inf]    File "asyncpg/protocol/codecs/base.pyx", line 251, in asyncpg.protocol.protocol.Codec.encode
+2026-10-17T00:39:29.801249958Z [inf]    File "asyncpg/protocol/codecs/base.pyx", line 153, in asyncpg.protocol.protocol.Codec.encode_scalar
+2026-10-17T00:39:29.801636727Z [inf]    File "asyncpg/protocol/prepared_stmt.pyx", line 204, in asyncpg.protocol.protocol.PreparedStatementState._encode_bind_msg
+2026-10-17T00:39:29.801642547Z [inf]    File "/app/.venv/lib/python3.11/site-packages/asyncpg/prepared_stmt.py", line 257, in __do_execute
+2026-10-17T00:39:29.801646997Z [inf]      return await executor(protocol)
+2026-10-17T00:39:29.801651227Z [inf]             ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.801656997Z [inf]    File "asyncpg/protocol/protocol.pyx", line 184, in bind_execute
+2026-10-17T00:39:29.801659747Z [inf]    File "asyncpg/pgproto/codecs/datetime.pyx", line 152, in asyncpg.pgproto.pgproto.timestamp_encode
+2026-10-17T00:39:29.801668487Z [inf]  TypeError: can't subtract offset-naive and offset-aware datetimes
+2026-10-17T00:39:29.801672777Z [inf]  
+2026-10-17T00:39:29.801677367Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:39:29.801681877Z [inf]  
+2026-10-17T00:39:29.801686257Z [inf]  Traceback (most recent call last):
+2026-10-17T00:39:29.801690647Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 550, in _prepare_and_execute
+2026-10-17T00:39:29.801694467Z [inf]      self._rows = deque(await prepared_stmt.fetch(*parameters))
+2026-10-17T00:39:29.801698797Z [inf]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.801702627Z [inf]    File "/app/.venv/lib/python3.11/site-packages/asyncpg/prepared_stmt.py", line 177, in fetch
+2026-10-17T00:39:29.801707707Z [inf]      data = await self.__bind_execute(args, 0, timeout)
+2026-10-17T00:39:29.801711587Z [inf]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.801715787Z [inf]    File "/app/.venv/lib/python3.11/site-packages/asyncpg/prepared_stmt.py", line 268, in __bind_execute
+2026-10-17T00:39:29.801719727Z [inf]      data, status, _ = await self.__do_execute(
+2026-10-17T00:39:29.801723797Z [inf]                        ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.801972337Z [inf]  asyncpg.exceptions.DataError: invalid input for query argument $2: datetime.datetime(2026, 9, 17, 0, 39, 21... (can't subtract offset-naive and offset-aware datetimes)
+2026-10-17T00:39:29.801976487Z [inf]  
+2026-10-17T00:39:29.801979997Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:39:29.801982537Z [inf]  
+2026-10-17T00:39:29.801985167Z [inf]  Traceback (most recent call last):
+2026-10-17T00:39:29.801987807Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+2026-10-17T00:39:29.801990367Z [inf]      self.dialect.do_execute(
+2026-10-17T00:39:29.801993317Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+2026-10-17T00:39:29.801996367Z [inf]      cursor.execute(statement, parameters)
+2026-10-17T00:39:29.801998817Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 585, in execute
+2026-10-17T00:39:29.802001227Z [inf]      self._adapt_connection.await_(
+2026-10-17T00:39:29.802003907Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+2026-10-17T00:39:29.802006207Z [inf]      return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+2026-10-17T00:39:29.802009027Z [inf]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.802011537Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+2026-10-17T00:39:29.802013937Z [inf]      value = await result
+2026-10-17T00:39:29.802016557Z [inf]              ^^^^^^^^^^^^
+2026-10-17T00:39:29.802019437Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 563, in _prepare_and_execute
+2026-10-17T00:39:29.802022337Z [inf]      self._handle_exception(error)
+2026-10-17T00:39:29.802892415Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 513, in _handle_exception
+2026-10-17T00:39:29.802895685Z [inf]      self._adapt_connection._handle_exception(error)
+2026-10-17T00:39:29.802899095Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 797, in _handle_exception
+2026-10-17T00:39:29.802902075Z [inf]      raise translated_error from error
+2026-10-17T00:39:29.802904965Z [inf]  sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.Error: <class 'asyncpg.exceptions.DataError'>: invalid input for query argument $2: datetime.datetime(2026, 9, 17, 0, 39, 21... (can't subtract offset-naive and offset-aware datetimes)
+2026-10-17T00:39:29.802907805Z [inf]  
+2026-10-17T00:39:29.802910265Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:39:29.802912775Z [inf]  
+2026-10-17T00:39:29.802915245Z [inf]  Traceback (most recent call last):
+2026-10-17T00:39:29.802917875Z [inf]    File "/app/infrastructure/adapters/sqlalchemy_user_account_repo.py", line 324, in get_pending_deletion_users
+2026-10-17T00:39:29.802920345Z [inf]      result = await session.execute(stmt)
+2026-10-17T00:39:29.802922875Z [inf]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.802925385Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/ext/asyncio/session.py", line 448, in execute
+2026-10-17T00:39:29.802927985Z [inf]      result = await greenlet_spawn(
+2026-10-17T00:39:29.802930515Z [inf]               ^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.802932885Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 201, in greenlet_spawn
+2026-10-17T00:39:29.802935175Z [inf]      result = context.throw(*sys.exc_info())
+2026-10-17T00:39:29.802937545Z [inf]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.803635334Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2373, in execute
+2026-10-17T00:39:29.803638114Z [inf]      return self._execute_internal(
+2026-10-17T00:39:29.803640584Z [inf]             ^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.803643284Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2271, in _execute_internal
+2026-10-17T00:39:29.803645644Z [inf]      result: Result[Any] = compile_state_cls.orm_execute_statement(
+2026-10-17T00:39:29.803659894Z [inf]                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.803663194Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+2026-10-17T00:39:29.803666464Z [inf]      result = conn.execute(
+2026-10-17T00:39:29.803669524Z [inf]               ^^^^^^^^^^^^^
+2026-10-17T00:39:29.803672984Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1421, in execute
+2026-10-17T00:39:29.803676164Z [inf]      return meth(
+2026-10-17T00:39:29.803679424Z [inf]             ^^^^^
+2026-10-17T00:39:29.803682544Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+2026-10-17T00:39:29.803685044Z [inf]      return connection._execute_clauseelement(
+2026-10-17T00:39:29.803687784Z [inf]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.803690553Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1643, in _execute_clauseelement
+2026-10-17T00:39:29.803693353Z [inf]      ret = self._execute_context(
+2026-10-17T00:39:29.803695693Z [inf]            ^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.803698913Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1848, in _execute_context
+2026-10-17T00:39:29.803702153Z [inf]      return self._exec_single_context(
+2026-10-17T00:39:29.804430202Z [inf]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.804433002Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1988, in _exec_single_context
+2026-10-17T00:39:29.804435402Z [inf]      self._handle_dbapi_exception(
+2026-10-17T00:39:29.804437882Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2365, in _handle_dbapi_exception
+2026-10-17T00:39:29.804440632Z [inf]      raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+2026-10-17T00:39:29.804443372Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1969, in _exec_single_context
+2026-10-17T00:39:29.804446892Z [inf]      self.dialect.do_execute(
+2026-10-17T00:39:29.804449452Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+2026-10-17T00:39:29.804451872Z [inf]      cursor.execute(statement, parameters)
+2026-10-17T00:39:29.804454262Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 585, in execute
+2026-10-17T00:39:29.804456682Z [inf]      self._adapt_connection.await_(
+2026-10-17T00:39:29.804459102Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 132, in await_only
+2026-10-17T00:39:29.804461812Z [inf]      return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+2026-10-17T00:39:29.804464272Z [inf]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T00:39:29.804466832Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 196, in greenlet_spawn
+2026-10-17T00:39:29.804470292Z [inf]      value = await result
+2026-10-17T00:39:29.804472852Z [inf]              ^^^^^^^^^^^^
+2026-10-17T00:39:29.804476102Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 563, in _prepare_and_execute
+2026-10-17T00:39:29.805099110Z [inf]      self._handle_exception(error)
+2026-10-17T00:39:29.805101720Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 513, in _handle_exception
+2026-10-17T00:39:29.805104400Z [inf]      self._adapt_connection._handle_exception(error)
+2026-10-17T00:39:29.805106810Z [inf]    File "/app/.venv/lib/python3.11/site-packages/sqlalchemy/dialects/postgresql/asyncpg.py", line 797, in _handle_exception
+2026-10-17T00:39:29.805109440Z [inf]      raise translated_error from error
+2026-10-17T00:39:29.805111910Z [inf]  sqlalchemy.exc.DBAPIError: (sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.DataError'>: invalid input for query argument $2: datetime.datetime(2026, 9, 17, 0, 39, 21... (can't subtract offset-naive and offset-aware datetimes)
+2026-10-17T00:39:29.805114360Z [inf]  [SQL: SELECT user_accounts.id, user_accounts.tenant_id, user_accounts.display_name, user_accounts.avatar_url, user_accounts.email, user_accounts.email_verified, user_accounts.password_hash, user_accounts.status, user_accounts.language, user_accounts.created_at, user_accounts.updated_at, user_accounts.deleted_at, user_accounts.pending_email, user_accounts.pending_email_code, user_accounts.pending_email_code_expires_at 
+2026-10-17T00:39:29.805117630Z [inf]  FROM user_accounts 
+2026-10-17T00:39:29.805120440Z [inf]  WHERE user_accounts.status = $1::VARCHAR AND user_accounts.deleted_at IS NOT NULL AND user_accounts.deleted_at < $2::TIMESTAMP WITHOUT TIME ZONE]
+2026-10-17T00:39:29.805123310Z [inf]  [parameters: ('pending_deletion', datetime.datetime(2026, 9, 17, 0, 39, 21, 29956, tzinfo=datetime.timezone.utc))]
+2026-10-17T00:39:29.805125890Z [inf]  (Background on this error at: https://sqlalche.me/e/20/dbapi)
+2026-10-17T00:39:29.805128820Z [inf]  2026-10-17T00:39:21 | ERROR    | infrastructure.jobs.account_purge_job | - - | [AccountPurge] purge failed: AppError.UNAVAILABLE
+2026-10-17T00:39:29.805596680Z [inf]  2026-10-17T00:39:26 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
