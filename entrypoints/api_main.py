@@ -46,10 +46,18 @@ if __name__ == "__main__":
     if workers > 1 and reload:
         logger.warning("[API] API_RELOAD is ignored when API_WORKERS>1 — reload is single-process only.")
         reload = False
-    uvicorn.run(
-        "entrypoints.api_main:app",
-        host=host,
-        port=port,
-        workers=workers,
-        reload=reload,
-    )
+    if workers > 1 or reload:
+        # Uvicorn needs an import string to spawn worker/reloader subprocesses.
+        uvicorn.run(
+            "entrypoints.api_main:app",
+            host=host,
+            port=port,
+            workers=workers,
+            reload=reload,
+        )
+    else:
+        # Reuse the app built above.  Passing the import string here made
+        # uvicorn re-import this module and build a *second*, unused app — with
+        # duplicate DB engines, connection pre-warm and seeding — which wastes
+        # memory on every boot.
+        uvicorn.run(app, host=host, port=port)

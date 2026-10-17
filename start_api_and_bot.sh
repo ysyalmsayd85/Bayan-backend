@@ -33,7 +33,7 @@ fi
 
 # Run database migrations (idempotent — safe on every boot)
 echo "[start] Running database migrations..."
-uv run alembic upgrade head
+uv run --no-sync alembic upgrade head
 echo "[start] Migrations complete."
 
 # Start the FastAPI API server on Railway's $PORT (public, externally routed)
@@ -44,10 +44,10 @@ if [ "$API_WORKERS" -lt 1 ]; then
 fi
 if [ "$API_WORKERS" -gt 1 ]; then
   echo "[start] API starting with $API_WORKERS uvicorn workers on port $API_PORT"
-  uv run uvicorn entrypoints.api_main:app --host 0.0.0.0 --port "$API_PORT" --workers "$API_WORKERS" &
+  uv run --no-sync uvicorn entrypoints.api_main:app --host 0.0.0.0 --port "$API_PORT" --workers "$API_WORKERS" &
 else
   echo "[start] API starting (single worker) on port $API_PORT"
-  uv run python -m entrypoints.api_main &
+  uv run --no-sync python -m entrypoints.api_main &
 fi
 API_PID=$!
 echo "[start] API started (PID=$API_PID, port=$API_PORT, workers=$API_WORKERS)"
@@ -60,7 +60,7 @@ if [ "${BOT_ENABLED:-true}" = "false" ] || [ "${BOT_ENABLED:-1}" = "0" ]; then
 fi
 
 if [ "$_BOT_DISABLED" = "false" ]; then
-    HEALTH_PORT=8081 uv run python -m entrypoints.bot_main &
+    HEALTH_PORT=8081 uv run --no-sync python -m entrypoints.bot_main &
     BOT_PID=$!
     echo "[start] Bot health server started (PID=$BOT_PID, port=8081)"
 else
@@ -76,7 +76,7 @@ if [ "${WORKER_ENABLED:-true}" = "false" ] || [ "${WORKER_ENABLED:-1}" = "0" ]; 
 fi
 
 if [ "$_WORKER_DISABLED" = "false" ]; then
-    uv run python -m entrypoints.worker_main &
+    uv run --no-sync python -m entrypoints.worker_main &
     WORKER_PID=$!
     echo "[start] Worker started (PID=$WORKER_PID, health port=${WORKER_HEALTH_PORT:-9090})"
 else
@@ -113,12 +113,12 @@ trap cleanup INT TERM
 restart_sidecar() {
     case "$1" in
         bot)
-            HEALTH_PORT=8081 uv run python -m entrypoints.bot_main &
+            HEALTH_PORT=8081 uv run --no-sync python -m entrypoints.bot_main &
             BOT_PID=$!
             echo "[start] Bot health server restarted (PID=$BOT_PID)."
             ;;
         worker)
-            uv run python -m entrypoints.worker_main &
+            uv run --no-sync python -m entrypoints.worker_main &
             WORKER_PID=$!
             echo "[start] Worker restarted (PID=$WORKER_PID)."
             ;;
