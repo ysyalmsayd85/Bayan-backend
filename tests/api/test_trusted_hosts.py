@@ -6,10 +6,19 @@ production accepts the RAILWAY_FRONTEND_URL hostname + ``*.railway.app`` and
 operators may override everything via ``TRUSTED_HOSTS``.
 """
 
+import pytest
 from fastapi.testclient import TestClient
 
-from config.settings import Settings
+from config.settings import Settings, get_settings
 from presentation.api.app import create_app
+
+
+@pytest.fixture(autouse=True)
+def _reset_settings_cache() -> None:
+    """Keep the process-wide settings singleton from leaking across tests."""
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
 
 
 def _client() -> TestClient:
@@ -60,7 +69,10 @@ class TestTrustedHostsAllowlist:
         assert "bayan-frontend-two.vercel.app" in hosts
         assert "*.railway.app" in hosts
 
-    def test_explicit_trusted_hosts_overrides_defaults(self) -> None:
+    def test_explicit_trusted_hosts_merge_with_platform_host(self) -> None:
+        # An explicit TRUSTED_HOSTS replaces the derived hosts but must still
+        # keep the API's own *.railway.app host, otherwise the service locks
+        # itself out (400 on every request, incl. CORS preflight).
         settings = Settings(
             ENVIRONMENT="production",
             TRUSTED_HOSTS=["api.bayan.example.com", "*.bayan.example.com"],
@@ -68,4 +80,32 @@ class TestTrustedHostsAllowlist:
         assert settings.trusted_hosts == [
             "api.bayan.example.com",
             "*.bayan.example.com",
+            "*.railway.app",
         ]
+
+    def test_explicit_trusted_hosts_url_is_normalised(self) -> None:
+        settings = Settings(
+            ENVIRONMENT="production",
+            TRUSTED_HOSTS=["https://api.bayan.example.com/"],
+        )
+        assert "api.bayan.example.com" in settings.trusted_hosts
+
+    def test_full_url_trusted_host_does_not_reject_api_host(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        # Regression: an operator who sets TRUSTED_HOSTS to the full API URL
+        # previously produced a scheme-prefixed entry that never matched the
+        # bare Host header → 400 "Invalid host header" on the CORS preflight.
+        monkeypatch.setenv("TRUSTED_HOSTS", "https://bayan-backend-production-d70c.up.railway.app/")
+        monkeypatch.setenv("CORS_ORIGINS", "https://bayan-frontend-two.vercel.app")
+        get_settings.cache_clear()
+        client = TestClient(create_app(), raise_server_exceptions=False)
+        resp = client.options(
+            "/api/v1/auth/refresh",
+            headers={
+                "Host": "bayan-backend-production-d70c.up.railway.app",
+                "Origin": "https://bayan-frontend-two.vercel.app",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type,authorization",
+            },
+        )
+        assert resp.status_code == 200
+        assert resp.headers["access-control-allow-origin"] == "https://bayan-frontend-two.vercel.app"

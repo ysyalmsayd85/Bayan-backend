@@ -137,6 +137,8 @@ def create_app() -> FastAPI:
         openapi_url="/openapi.json" if docs_enabled else None,
     )
 
+    logger.info("[API] Trusted hosts: %s", _settings.trusted_hosts)
+
     _cors_origins = _settings.cors_origins
     if _cors_origins:
         logger.info("[API] CORS allowed origins: %s", _cors_origins)

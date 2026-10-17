@@ -41,6 +41,21 @@ from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
+def _normalize_trusted_host(value: str) -> str:
+    """Reduce a configured host entry to a bare hostname.
+
+    Operators frequently paste the full API URL (``https://api.example.com/``)
+    or include a port.  TrustedHostMiddleware compares against the bare ``Host``
+    header, so a scheme/port/path never matches and *every* request is rejected
+    with 400.  Stripping down to the hostname makes both forms work.
+    """
+    raw = value.strip()
+    if not raw or raw == "*":
+        return raw
+    parsed = urlparse(raw if "//" in raw else f"//{raw}")
+    return parsed.hostname or raw
+
+
 class Settings(BaseSettings):
     """Application settings resolved from environment variables.
 
@@ -383,38 +398,44 @@ class Settings(BaseSettings):
         """Return the effective TrustedHostMiddleware allowlist (R9).
 
         Priority:
-          1. Explicit TRUSTED_HOSTS env var (hostnames; ``*.`` wildcards OK)
+          1. Explicit TRUSTED_HOSTS env var (hostnames or full URLs; ``*.``
+             wildcards OK) — normalised to bare hostnames.
           2. Development/test: localhost, 127.0.0.1, testserver, test,
              www.example.com (IPv6 literals are not supported)
           3. Production: the RAILWAY_FRONTEND_URL hostname + ``*.railway.app``
              so Railway-deployed frontends and the API's own *.railway.app
              origin are accepted. Custom API domains must be listed in
              TRUSTED_HOSTS.
+
+        In production ``*.railway.app`` is appended unconditionally (even when
+        TRUSTED_HOSTS is set) so the API's own host can never lock itself out.
         """
-        if self.TRUSTED_HOSTS:
-            return [h for h in (_h.strip() for _h in self.TRUSTED_HOSTS) if h]
         hosts: list[str] = []
-        if self.RAILWAY_FRONTEND_URL:
-            try:
-                hostname = urlparse(self.RAILWAY_FRONTEND_URL).hostname
-                if hostname:
-                    hosts.append(hostname)
-            except ValueError:
-                pass
+        if self.TRUSTED_HOSTS:
+            hosts.extend(_normalize_trusted_host(_h) for _h in self.TRUSTED_HOSTS)
+        else:
+            if self.RAILWAY_FRONTEND_URL:
+                try:
+                    hostname = urlparse(self.RAILWAY_FRONTEND_URL).hostname
+                    if hostname:
+                        hosts.append(hostname)
+                except ValueError:
+                    pass
+            if self.ENVIRONMENT != "production":
+                # [::1] intentionally omitted: Starlette's TrustedHostMiddleware
+                # splits the Host header on ':' so IPv6 literals cannot match.
+                hosts.extend(["localhost", "127.0.0.1", "testserver", "test", "www.example.com"])
         if self.ENVIRONMENT == "production":
             # The API itself is deployed on Railway, so its own *.railway.app
             # Host must always be trusted — regardless of where the frontend is
-            # hosted (Vercel, a custom domain, ...).  Previously this was gated
-            # on the *frontend* being on Railway, so a Vercel frontend left the
-            # allowlist without the API's own host and TrustedHostMiddleware
-            # (outermost) rejected every request with 400 — including browser
-            # CORS preflights, surfacing as "No response from server".
+            # hosted (Vercel, a custom domain, ...) and even when an explicit
+            # TRUSTED_HOSTS is configured.  Previously this was gated on the
+            # *frontend* being on Railway and skipped entirely when
+            # TRUSTED_HOSTS was set, so either case dropped the API's own host
+            # from the allowlist and TrustedHostMiddleware (outermost) rejected
+            # every request with 400 — including browser CORS preflights,
+            # surfacing as "No response from server".
             hosts.append("*.railway.app")
-        else:
-            # [::1] intentionally omitted: Starlette's TrustedHostMiddleware
-            # splits the Host header on ':' so IPv6 literals cannot match.
-            hosts.extend(["localhost", "127.0.0.1", "testserver", "test", "www.example.com"])
-        # Remove empty strings and duplicates while preserving order.
         seen: set[str] = set()
         unique_hosts: list[str] = []
         for host in hosts:
