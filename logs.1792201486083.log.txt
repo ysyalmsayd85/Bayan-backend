@@ -1,0 +1,994 @@
+2026-10-17T01:22:15.940743651Z [inf]  2026-10-17T01:22:13 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:23:17.417152654Z [inf]  2026-10-17T01:23:13 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:24:19.106452338Z [inf]  2026-10-17T01:24:13 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:25:21.342188420Z [inf]  2026-10-17T01:25:13 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:25:21.973384696Z [inf]  Starting Container
+2026-10-17T01:25:22.122100283Z [inf]  [start] Running database migrations...
+2026-10-17T01:25:22.122103833Z [err]     Building bayan-core @ file:///app
+2026-10-17T01:25:22.122107703Z [err]  Downloading ast-serialize (1.2MiB)
+2026-10-17T01:25:22.122111513Z [err]  Downloading pip (1.7MiB)
+2026-10-17T01:25:22.122115103Z [err]  Downloading psycopg2-binary (4.1MiB)
+2026-10-17T01:25:22.122118733Z [err]  Downloading mypy (14.2MiB)
+2026-10-17T01:25:22.122121992Z [err]  Downloading grimp (2.2MiB)
+2026-10-17T01:25:22.122125882Z [err]  Downloading virtualenv (5.3MiB)
+2026-10-17T01:25:22.122131822Z [err]  Downloading ruff (11.0MiB)
+2026-10-17T01:25:22.122135312Z [err]   Downloaded ast-serialize
+2026-10-17T01:25:22.122138692Z [err]   Downloaded pip
+2026-10-17T01:25:22.122142912Z [err]   Downloaded grimp
+2026-10-17T01:25:22.122146302Z [err]   Downloaded psycopg2-binary
+2026-10-17T01:25:22.122149792Z [err]   Downloaded virtualenv
+2026-10-17T01:25:22.122153412Z [err]   Downloaded ruff
+2026-10-17T01:25:22.122157162Z [err]   Downloaded mypy
+2026-10-17T01:25:22.646332350Z [err]        Built bayan-core @ file:///app
+2026-10-17T01:25:22.646335230Z [err]  Uninstalled 1 package in 1ms
+2026-10-17T01:25:22.722231357Z [err]  Installed 52 packages in 93ms
+2026-10-17T01:25:25.430313332Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:25:25.430318642Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:25:26.041665939Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:25:26.733661391Z [inf]  [start] Migrations complete.
+2026-10-17T01:25:26.733668761Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:25:26.733672501Z [inf]  [start] API started (PID=68, port=8080, workers=1)
+2026-10-17T01:25:26.733686571Z [inf]  [start] Bot health server started (PID=69, port=8081)
+2026-10-17T01:25:26.733690511Z [inf]  [start] Worker started (PID=70, health port=9090)
+2026-10-17T01:25:28.378719145Z [inf]  [start] Shutting down...
+2026-10-17T01:25:28.378727228Z [inf]  2026-10-17T01:25:27 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T01:25:28.378734875Z [inf]  2026-10-17T01:25:27 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T01:25:28.378743115Z [inf]  2026-10-17T01:25:27 | INFO     | bayan.worker | - - | [Backup] Loop exited cleanly.
+2026-10-17T01:25:28.378750687Z [inf]  2026-10-17T01:25:27 | INFO     | bayan.bot | - - | [Health] Stopped.
+2026-10-17T01:25:28.378758279Z [inf]  2026-10-17T01:25:27 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop exited cleanly.
+2026-10-17T01:25:28.378765794Z [inf]  2026-10-17T01:25:27 | INFO     | bayan.bot | - - | [Polling] Stopping aiogram dispatcher …
+2026-10-17T01:25:28.378773008Z [inf]  2026-10-17T01:25:27 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop exited cleanly.
+2026-10-17T01:25:28.378780540Z [inf]  2026-10-17T01:25:27 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop exited cleanly.
+2026-10-17T01:25:28.378788282Z [inf]  2026-10-17T01:25:27 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] Loop exited cleanly.
+2026-10-17T01:25:28.378795428Z [inf]  2026-10-17T01:25:27 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop exited cleanly.
+2026-10-17T01:25:28.378802566Z [inf]  2026-10-17T01:25:27 | INFO     | bayan.worker | - - | [Worker] Loop exited cleanly  (processed=0  failed=0).
+2026-10-17T01:25:28.378810069Z [err]  INFO:     Shutting down
+2026-10-17T01:25:28.378817127Z [err]  INFO:     Waiting for application shutdown.
+2026-10-17T01:25:28.378828063Z [inf]  2026-10-17T01:25:27 | INFO     | bayan.api | - - | [API] ── Tearing down ──
+2026-10-17T01:25:28.378835575Z [inf]  2026-10-17T01:25:27 | INFO     | bayan.api.websocket_consumer | - - | [WSPushConsumer] shutdown complete.
+2026-10-17T01:25:28.379237990Z [inf]  2026-10-17T01:25:28 | INFO     | bayan.api | - - | [API] ── Shutdown complete ──
+2026-10-17T01:25:28.379248248Z [err]  INFO:     Application shutdown complete.
+2026-10-17T01:25:28.379258660Z [err]  INFO:     Finished server process [80]
+2026-10-17T01:25:28.379263748Z [inf]  2026-10-17T01:25:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:25:28.379271090Z [inf]  2026-10-17T01:25:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:25:28.379285353Z [inf]  2026-10-17T01:25:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Teardown complete ──────────────────────────
+2026-10-17T01:25:28.379288699Z [inf]  2026-10-17T01:25:27 | INFO     | bayan.api.websocket | - - | [WS] Shutdown: closed 0 connection(s).
+2026-10-17T01:25:28.379294738Z [inf]  2026-10-17T01:25:28 | INFO     | bayan.bot | - - | [Main] Bot session closed.
+2026-10-17T01:25:28.379296975Z [inf]  2026-10-17T01:25:28 | INFO     | bayan.bot | - - | [Main] Entering teardown …
+2026-10-17T01:25:28.379305911Z [inf]  2026-10-17T01:25:28 | INFO     | bayan.bot | - - | ══ Shutdown complete. Bye! ══
+2026-10-17T01:25:28.379307014Z [inf]  2026-10-17T01:25:28 | INFO     | bayan.bot | - - | [Main] FSM Redis client closed.
+2026-10-17T01:25:28.379314188Z [inf]  2026-10-17T01:25:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Tearing down dependencies ─────────────────
+2026-10-17T01:25:28.379320736Z [inf]  2026-10-17T01:25:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:25:28.379326396Z [inf]  2026-10-17T01:25:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:25:28.379332305Z [inf]  2026-10-17T01:25:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Worker resources closed.
+2026-10-17T01:25:28.380840753Z [inf]  2026-10-17T01:25:28 | INFO     | bayan.worker | - - | [Worker Health] Stopped.
+2026-10-17T01:25:29.623667546Z [inf]  2026-10-17T01:25:28 | INFO     | bayan.worker | - - | [Worker] Entering teardown …
+2026-10-17T01:25:29.623691108Z [inf]  2026-10-17T01:25:29 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:25:29.623700907Z [inf]  2026-10-17T01:25:29 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:25:29.623710393Z [inf]  2026-10-17T01:25:29 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Worker resources closed.
+2026-10-17T01:25:29.623720331Z [inf]  2026-10-17T01:25:29 | INFO     | bayan.worker | - - | ══ Worker shutdown complete. Bye! ══
+2026-10-17T01:25:30.733734250Z [inf]  [start] Shutdown complete.
+2026-10-17T01:25:30.835363634Z [inf]  2026-10-17T01:25:30 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:25:30.835369124Z [inf]  2026-10-17T01:25:30 | INFO     | bayan.bot | - - |   Bayan Library v1.0.0 — Bot starting up
+2026-10-17T01:25:30.835375824Z [inf]  2026-10-17T01:25:30 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:25:30.835378964Z [inf]  2026-10-17T01:25:30 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:25:30.844637103Z [inf]  2026-10-17T01:25:30 | INFO     | bayan.bot | - - | [Dispatcher] Using RedisStorage for FSM.
+2026-10-17T01:25:31.831681256Z [inf]  2026-10-17T01:25:31 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:25:31.831686186Z [inf]  2026-10-17T01:25:31 | INFO     | bayan.worker | - - |   Worker — starting up  id=default
+2026-10-17T01:25:31.831689566Z [inf]  2026-10-17T01:25:31 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:25:31.831692196Z [inf]  2026-10-17T01:25:31 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:25:31.831694726Z [inf]  2026-10-17T01:25:31 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:25:31.988348707Z [inf]  2026-10-17T01:25:31 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:25:31.988361607Z [inf]  2026-10-17T01:25:31 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:25:32.008102664Z [inf]  2026-10-17T01:25:31 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:25:32.008106264Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:25:32.008110074Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:25:32.008114854Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:25:32.143095185Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:25:32.143101985Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:25:32.143105905Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:25:32.143110495Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:25:32.143115295Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:25:32.431606863Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:25:32.431610873Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:25:32.431614003Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:25:32.431617283Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:25:32.431620373Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:25:32.431623573Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:25:32.475775846Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:25:32.475780626Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:25:32.475783456Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:25:32.475785926Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:25:32.487475194Z [inf]  2026-10-17T01:25:32 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:25:32.576077430Z [inf]  2026-10-17T01:25:32 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:25:32.576081610Z [inf]  2026-10-17T01:25:32 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:25:32.576140550Z [inf]  2026-10-17T01:25:32 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:25:32.576147980Z [inf]  2026-10-17T01:25:32 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:25:32.618631388Z [inf]  2026-10-17T01:25:32 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:25:32.618636138Z [inf]  2026-10-17T01:25:32 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:25:32.618639328Z [inf]  2026-10-17T01:25:32 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:25:32.622287717Z [inf]  2026-10-17T01:25:32 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:25:32.622290197Z [inf]  2026-10-17T01:25:32 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:25:32.669947920Z [err]  INFO:     Started server process [78]
+2026-10-17T01:25:32.669950940Z [err]  INFO:     Waiting for application startup.
+2026-10-17T01:25:32.669954160Z [inf]  2026-10-17T01:25:32 | INFO     | bayan.api | - - | [API] ── Starting Bayan Library v1.0.0 ──
+2026-10-17T01:25:32.669957510Z [inf]  2026-10-17T01:25:32 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:25:33.042496264Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:25:33.042502673Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:25:33.042506603Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:25:33.042509733Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:25:33.042513613Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:25:33.042516953Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:25:33.125433559Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:25:33.125437979Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:25:33.125441219Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:25:33.125444399Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:25:33.125447359Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:25:33.281186992Z [inf]  Stopping Container
+2026-10-17T01:25:34.015373780Z [inf]  2026-10-17T01:25:33 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:25:34.423538793Z [inf]  2026-10-17T01:25:34 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:25:34.691954828Z [inf]  2026-10-17T01:25:34 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:25:34.991383071Z [inf]  2026-10-17T01:25:34 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:25:36.155167768Z [inf]  2026-10-17T01:25:36 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:25:36.155171508Z [inf]  2026-10-17T01:25:36 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:25:40.831692503Z [inf]  2026-10-17T01:25:40 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:25:40.831697043Z [inf]  2026-10-17T01:25:40 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:25:40.831699753Z [inf]  2026-10-17T01:25:40 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:25:41.625748272Z [inf]  2026-10-17T01:25:41 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:25:41.629770737Z [inf]  2026-10-17T01:25:41 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:25:42.292313916Z [inf]  2026-10-17T01:25:42 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:25:42.292317076Z [inf]  2026-10-17T01:25:42 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:25:47.018999369Z [inf]  2026-10-17T01:25:47 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:25:47.019004689Z [inf]  2026-10-17T01:25:47 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:25:47.019007819Z [inf]  2026-10-17T01:25:47 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:25:47.843319983Z [inf]  2026-10-17T01:25:47 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:25:47.843323993Z [inf]  2026-10-17T01:25:47 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:25:48.472710061Z [inf]  2026-10-17T01:25:48 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:25:48.472713111Z [inf]  2026-10-17T01:25:48 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:25:53.168506422Z [inf]  2026-10-17T01:25:53 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:25:53.168509602Z [inf]  2026-10-17T01:25:53 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:25:54.219035528Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:25:54.219038347Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:25:54.379580823Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:25:54.379583573Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:25:54.379586623Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:25:54.379589023Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:25:54.379592223Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:25:54.379594753Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:25:54.379597673Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:25:54.379911211Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:25:54.766250434Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:25:54.766253834Z [inf]  2026-10-17T01:25:54 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:25:55.873621612Z [inf]  2026-10-17T01:25:55 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:25:55.882534685Z [inf]  2026-10-17T01:25:55 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:25:55.893263631Z [inf]  2026-10-17T01:25:55 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:25:55.893457399Z [inf]  2026-10-17T01:25:55 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:25:55.897398925Z [inf]  2026-10-17T01:25:55 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:25:55.897403535Z [inf]  2026-10-17T01:25:55 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:25:55.911197164Z [inf]  2026-10-17T01:25:55 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:25:55.911204084Z [inf]  2026-10-17T01:25:55 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:25:55.929476114Z [inf]  2026-10-17T01:25:55 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:25:55.989707948Z [inf]  2026-10-17T01:25:55 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:25:55.999685711Z [inf]  2026-10-17T01:25:55 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:25:55.999685721Z [inf]  2026-10-17T01:25:55 | INFO     | bayan.bot | - - | [Main] Delivery mode: stream
+2026-10-17T01:25:55.999694290Z [inf]  2026-10-17T01:25:55 | INFO     | bayan.bot | - - | [Main] Starting polling, health server, and consumers …
+2026-10-17T01:25:55.999695030Z [inf]  2026-10-17T01:25:55 | WARNING  | bayan.bot | - - | [Main] Redis client not available — stream consumer disabled.
+2026-10-17T01:25:55.999699350Z [inf]  2026-10-17T01:25:55 | INFO     | bayan.bot | - - | [Main] Outbox consumer disabled (mode=stream — stream-only).
+2026-10-17T01:25:56.003817025Z [inf]  2026-10-17T01:25:56 | INFO     | bayan.bot | - - | [Health] Listening on http://0.0.0.0:8081/health
+2026-10-17T01:25:56.947180887Z [inf]  2026-10-17T01:25:56 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:25:56.947185407Z [inf]  2026-10-17T01:25:56 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:25:56.947188147Z [inf]  2026-10-17T01:25:56 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:25:56.951476639Z [inf]  2026-10-17T01:25:56 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:25:56.951481389Z [inf]  2026-10-17T01:25:56 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:25:56.951484679Z [inf]  2026-10-17T01:25:56 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:25:56.951488049Z [inf]  2026-10-17T01:25:56 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:25:56.951491219Z [inf]  2026-10-17T01:25:56 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:25:57.237478878Z [inf]  2026-10-17T01:25:57 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:25:57.237494848Z [inf]  2026-10-17T01:25:57 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:25:57.752095470Z [inf]  2026-10-17T01:25:57 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:25:57.757153286Z [inf]  2026-10-17T01:25:57 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:25:57.765724921Z [inf]  2026-10-17T01:25:57 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:25:57.765730690Z [inf]  2026-10-17T01:25:57 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:25:57.765734660Z [inf]  2026-10-17T01:25:57 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:25:57.765737470Z [inf]  2026-10-17T01:25:57 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:25:57.769760216Z [inf]  2026-10-17T01:25:57 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:25:57.769763096Z [inf]  2026-10-17T01:25:57 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:25:57.779039494Z [inf]  2026-10-17T01:25:57 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:25:58.090656810Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker] Account purge ENABLED — scheduling purge loop.
+2026-10-17T01:25:58.090658000Z [inf]  2026-10-17T01:25:58 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:25:58.090664650Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker] Provider refresh ENABLED — scheduling refresh loop.
+2026-10-17T01:25:58.090669840Z [inf]  2026-10-17T01:25:58 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:25:58.090671880Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker] Session cleanup ENABLED — scheduling cleanup loop.
+2026-10-17T01:25:58.090678649Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker] Dependencies ready: HarvestBookUseCase=<application.use_cases.harvest_book_use_case.HarvestBookUseCase object at 0x7f5d146f3290>  DailyQueueRepo=<infrastructure.adapters.sqlalchemy_daily_queue_repo.SqlalchemyDailyQueueRepo object at 0x7f5d16bb55d0>
+2026-10-17T01:25:58.090678809Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker] Monitoring evaluator ENABLED — scheduling monitoring loop.
+2026-10-17T01:25:58.090685249Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — scheduling extraction loop.
+2026-10-17T01:25:58.090687349Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — reader_repo and file_storage resolved.
+2026-10-17T01:25:58.090691479Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker] Automated backups ENABLED — scheduling backup loop.
+2026-10-17T01:25:58.090694769Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker] Running 9 supervised background loop(s).
+2026-10-17T01:25:58.090698229Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker] Loop started  (idle_sleep=10s  error_sleep=30s  batch=1).
+2026-10-17T01:25:58.091109166Z [inf]  2026-10-17T01:25:58 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop starting (interval=24.0h, initial_delay=120s).
+2026-10-17T01:25:58.091113766Z [inf]  2026-10-17T01:25:58 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop starting (interval=6.0h, initial_delay=60s).
+2026-10-17T01:25:58.091117706Z [inf]  2026-10-17T01:25:58 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop starting (interval=1.0h, initial_delay=30s).
+2026-10-17T01:25:58.091120066Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop started (idle_sleep=30s batch=5).
+2026-10-17T01:25:58.091124216Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Backup] Loop started (interval=6h, retention=30d, max=10).
+2026-10-17T01:25:58.091127476Z [inf]  2026-10-17T01:25:58 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Creating backup: bayan_backup_20261017_012558.dump
+2026-10-17T01:25:58.095490827Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker Health] Listening on http://0.0.0.0:9090/health
+2026-10-17T01:25:58.516094971Z [inf]  2026-10-17T01:25:58 | INFO     | bayan.worker | - - | [Worker] Listening for queue notifications on channel 'new_queue_item'.
+2026-10-17T01:25:59.184408098Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:25:59.184410878Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:25:59.184413427Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:25:59.188485902Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:25:59.188489622Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:25:59.188492132Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:25:59.188498282Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:25:59.188500932Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:25:59.246596714Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:25:59.246600364Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:25:59.765559527Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:25:59.765562587Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:25:59.765565467Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:25:59.765568297Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:25:59.765572207Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:25:59.765575017Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:25:59.765578476Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:25:59.765581186Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:25:59.781101641Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:25:59.870594569Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:25:59.874691303Z [inf]  2026-10-17T01:25:59 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:25:59.874700003Z [inf]  2026-10-17T01:25:59 | INFO     | bayan.api | - - | [API] ── Composition root ready ──
+2026-10-17T01:25:59.878597518Z [inf]  2026-10-17T01:25:59 | INFO     | bayan.api | - - | [API] WebSocket push consumer started.
+2026-10-17T01:25:59.878601758Z [inf]  2026-10-17T01:25:59 | INFO     | bayan.api.websocket_consumer | - - | [WSPushConsumer] started (group=bayand-ws)
+2026-10-17T01:25:59.878604438Z [err]  INFO:     Application startup complete.
+2026-10-17T01:25:59.878606908Z [err]  INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-10-17T01:26:03.093384662Z [inf]  2026-10-17T01:26:03 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:26:10.383575030Z [inf]  2026-10-17T01:26:10 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Verifying backup integrity: bayan_backup_20261017_012558.dump
+2026-10-17T01:26:10.462160154Z [inf]  2026-10-17T01:26:10 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Integrity check passed for bayan_backup_20261017_012558.dump
+2026-10-17T01:26:10.462162464Z [inf]  2026-10-17T01:26:10 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Backup created successfully: bayan_backup_20261017_012558.dump (0.20 MB)
+2026-10-17T01:26:10.462165724Z [inf]  2026-10-17T01:26:10 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Verifying backup integrity: bayan_backup_20261017_012558.dump
+2026-10-17T01:26:10.462168274Z [inf]  2026-10-17T01:26:10 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Integrity check passed for bayan_backup_20261017_012558.dump
+2026-10-17T01:26:30.458342571Z [inf]  2026-10-17T01:26:28 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] ▶ starting cleanup cycle …
+2026-10-17T01:27:00.459281301Z [inf]  2026-10-17T01:26:58 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ▶ starting refresh cycle …
+2026-10-17T01:27:00.459285451Z [inf]  2026-10-17T01:26:58 | INFO     | application.use_cases.auth.refresh_provider_data_use_case | - - | [RefreshProvider] 0 telegram identities to refresh.
+2026-10-17T01:27:00.459288611Z [inf]  2026-10-17T01:26:58 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ✓ checked=0 updated=0.
+2026-10-17T01:27:03.105732638Z [inf]  2026-10-17T01:27:03 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:28:03.137290110Z [inf]  2026-10-17T01:27:58 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] ▶ starting purge cycle …
+2026-10-17T01:28:03.137293780Z [inf]  2026-10-17T01:27:58 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] ✓ purged 0 accounts.
+2026-10-17T01:28:03.137296429Z [inf]  2026-10-17T01:28:03 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:29:03.155732324Z [inf]  2026-10-17T01:29:03 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:30:03.152547107Z [inf]  2026-10-17T01:30:03 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:31:03.202995648Z [inf]  2026-10-17T01:31:03 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:32:03.216646973Z [inf]  2026-10-17T01:32:03 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:33:03.267365797Z [inf]  2026-10-17T01:33:03 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:34:03.290336357Z [inf]  2026-10-17T01:34:03 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:34:21.441811901Z [inf]  Starting Container
+2026-10-17T01:34:22.146907709Z [err]   Downloaded pip
+2026-10-17T01:34:22.146921814Z [err]   Downloaded grimp
+2026-10-17T01:34:22.146929478Z [err]   Downloaded psycopg2-binary
+2026-10-17T01:34:22.146937190Z [err]   Downloaded virtualenv
+2026-10-17T01:34:22.146952797Z [err]   Downloaded ruff
+2026-10-17T01:34:22.146960432Z [err]   Downloaded mypy
+2026-10-17T01:34:22.146994222Z [inf]  [start] Running database migrations...
+2026-10-17T01:34:22.147000964Z [err]     Building bayan-core @ file:///app
+2026-10-17T01:34:22.147005349Z [err]  Downloading pip (1.7MiB)
+2026-10-17T01:34:22.147010364Z [err]  Downloading virtualenv (5.3MiB)
+2026-10-17T01:34:22.147016221Z [err]  Downloading psycopg2-binary (4.1MiB)
+2026-10-17T01:34:22.147020173Z [err]  Downloading mypy (14.2MiB)
+2026-10-17T01:34:22.147032404Z [err]  Downloading ast-serialize (1.2MiB)
+2026-10-17T01:34:22.147037475Z [err]  Downloading ruff (11.0MiB)
+2026-10-17T01:34:22.147041929Z [err]  Downloading grimp (2.2MiB)
+2026-10-17T01:34:22.147047115Z [err]   Downloaded ast-serialize
+2026-10-17T01:34:23.354851452Z [err]        Built bayan-core @ file:///app
+2026-10-17T01:34:23.354857573Z [err]  Uninstalled 1 package in 7ms
+2026-10-17T01:34:23.432606395Z [err]  Installed 52 packages in 59ms
+2026-10-17T01:34:28.318735058Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:34:28.318740356Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:34:29.363111727Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:34:29.769459666Z [inf]  [start] Migrations complete.
+2026-10-17T01:34:29.769464059Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:34:29.769468557Z [inf]  [start] API started (PID=76, port=8080, workers=1)
+2026-10-17T01:34:29.769473037Z [inf]  [start] Bot health server started (PID=77, port=8081)
+2026-10-17T01:34:29.769477398Z [inf]  [start] Worker started (PID=78, health port=9090)
+2026-10-17T01:34:31.650907160Z [inf]  Stopping Container
+2026-10-17T01:34:33.315633783Z [inf]  [start] Shutting down...
+2026-10-17T01:34:33.315637163Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T01:34:33.315640343Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T01:34:33.315644723Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.worker | - - | [Backup] Loop exited cleanly.
+2026-10-17T01:34:33.315648123Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.bot | - - | [Health] Stopped.
+2026-10-17T01:34:33.315652043Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.bot | - - | [Polling] Stopping aiogram dispatcher …
+2026-10-17T01:34:33.315655073Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop exited cleanly.
+2026-10-17T01:34:33.315658443Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop exited cleanly.
+2026-10-17T01:34:33.315662202Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop exited cleanly.
+2026-10-17T01:34:33.315665812Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] Loop exited cleanly.
+2026-10-17T01:34:33.315670252Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop exited cleanly.
+2026-10-17T01:34:33.315673212Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.worker | - - | [Worker] Loop exited cleanly  (processed=0  failed=0).
+2026-10-17T01:34:33.315677302Z [err]  INFO:     Shutting down
+2026-10-17T01:34:33.315681112Z [err]  INFO:     Waiting for application shutdown.
+2026-10-17T01:34:33.315684422Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.api | - - | [API] ── Tearing down ──
+2026-10-17T01:34:33.315688392Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.api.websocket_consumer | - - | [WSPushConsumer] shutdown complete.
+2026-10-17T01:34:33.316971421Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.api.websocket | - - | [WS] Shutdown: closed 0 connection(s).
+2026-10-17T01:34:33.316977821Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.bot | - - | [Main] Entering teardown …
+2026-10-17T01:34:33.316983501Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.bot | - - | [Main] FSM Redis client closed.
+2026-10-17T01:34:33.316985061Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:34:33.316988261Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.bot | - - | [Main] Bot session closed.
+2026-10-17T01:34:33.316990351Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Tearing down dependencies ─────────────────
+2026-10-17T01:34:33.316994441Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Worker resources closed.
+2026-10-17T01:34:33.316998471Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:34:33.317002301Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.bot | - - | ══ Shutdown complete. Bye! ══
+2026-10-17T01:34:33.317003741Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.worker | - - | ══ Worker shutdown complete. Bye! ══
+2026-10-17T01:34:33.317005901Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:34:33.317009921Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.worker | - - | [Worker Health] Stopped.
+2026-10-17T01:34:33.317012821Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Worker resources closed.
+2026-10-17T01:34:33.317012971Z [inf]  [start] Shutdown complete.
+2026-10-17T01:34:33.317016880Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.worker | - - | [Worker] Entering teardown …
+2026-10-17T01:34:33.317018700Z [inf]  2026-10-17T01:34:28 | INFO     | bayan.api | - - | [API] ── Shutdown complete ──
+2026-10-17T01:34:33.317021370Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:34:33.317023060Z [err]  INFO:     Application shutdown complete.
+2026-10-17T01:34:33.317027000Z [err]  INFO:     Finished server process [78]
+2026-10-17T01:34:33.317030710Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:34:33.317034210Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:34:33.317038600Z [inf]  2026-10-17T01:34:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Teardown complete ──────────────────────────
+2026-10-17T01:34:37.116620875Z [inf]  2026-10-17T01:34:36 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:34:37.116629525Z [inf]  2026-10-17T01:34:36 | INFO     | bayan.bot | - - |   Bayan Library v1.0.0 — Bot starting up
+2026-10-17T01:34:37.116635936Z [inf]  2026-10-17T01:34:36 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:34:37.116642453Z [inf]  2026-10-17T01:34:36 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:34:37.116647772Z [inf]  2026-10-17T01:34:36 | INFO     | bayan.bot | - - | [Dispatcher] Using RedisStorage for FSM.
+2026-10-17T01:34:37.966631807Z [inf]  2026-10-17T01:34:37 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:34:37.966639340Z [inf]  2026-10-17T01:34:37 | INFO     | bayan.worker | - - |   Worker — starting up  id=default
+2026-10-17T01:34:37.966644847Z [inf]  2026-10-17T01:34:37 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:34:37.966653426Z [inf]  2026-10-17T01:34:37 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:34:37.966658465Z [inf]  2026-10-17T01:34:37 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:34:38.733188329Z [inf]  2026-10-17T01:34:38 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:34:38.733196139Z [inf]  2026-10-17T01:34:38 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:34:38.774392734Z [inf]  2026-10-17T01:34:38 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:34:38.774400777Z [inf]  2026-10-17T01:34:38 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:34:38.774405908Z [inf]  2026-10-17T01:34:38 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:34:38.774410851Z [inf]  2026-10-17T01:34:38 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:34:38.933912449Z [inf]  2026-10-17T01:34:38 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:34:38.933917964Z [inf]  2026-10-17T01:34:38 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:34:38.933923002Z [inf]  2026-10-17T01:34:38 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:34:38.933930256Z [inf]  2026-10-17T01:34:38 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:34:38.951270149Z [inf]  2026-10-17T01:34:38 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:34:39.148407239Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:34:39.148417233Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:34:39.154806847Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:34:39.154812550Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:34:39.154816871Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:34:39.154821467Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:34:39.234863690Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:34:39.234869100Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:34:39.234874212Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:34:39.234878026Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:34:39.253315682Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:34:39.397778823Z [inf]  2026-10-17T01:34:39 | INFO     | bayan.api | - - | [API] Trusted hosts: ['bayan-frontend-two.vercel.app', '*.railway.app']
+2026-10-17T01:34:39.397785478Z [inf]  2026-10-17T01:34:39 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:34:39.397789881Z [inf]  2026-10-17T01:34:39 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:34:39.397793197Z [inf]  2026-10-17T01:34:39 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:34:39.397796935Z [inf]  2026-10-17T01:34:39 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:34:39.405413346Z [inf]  2026-10-17T01:34:39 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:34:39.405427034Z [inf]  2026-10-17T01:34:39 | INFO     | bayan.api | - - | [API] Trusted hosts: ['bayan-frontend-two.vercel.app', '*.railway.app']
+2026-10-17T01:34:39.405432085Z [inf]  2026-10-17T01:34:39 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:34:39.405437956Z [inf]  2026-10-17T01:34:39 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:34:39.406522966Z [inf]  2026-10-17T01:34:39 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:34:39.406529467Z [inf]  2026-10-17T01:34:39 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:34:39.740023181Z [err]  INFO:     Started server process [85]
+2026-10-17T01:34:39.740029726Z [err]  INFO:     Waiting for application startup.
+2026-10-17T01:34:39.740036569Z [inf]  2026-10-17T01:34:39 | INFO     | bayan.api | - - | [API] ── Starting Bayan Library v1.0.0 ──
+2026-10-17T01:34:39.740042409Z [inf]  2026-10-17T01:34:39 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:34:40.012486173Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:34:40.012491897Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:34:40.012497692Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:34:40.012503463Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:34:40.012507957Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:34:40.012513858Z [inf]  2026-10-17T01:34:39 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:34:40.012518502Z [inf]  2026-10-17T01:34:40 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:34:40.012523215Z [inf]  2026-10-17T01:34:40 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:34:40.012527769Z [inf]  2026-10-17T01:34:40 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:34:40.012532884Z [inf]  2026-10-17T01:34:40 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:34:40.024592743Z [inf]  2026-10-17T01:34:40 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:34:40.945147268Z [inf]  2026-10-17T01:34:40 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:34:41.335787521Z [inf]  2026-10-17T01:34:41 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:34:41.794719187Z [inf]  2026-10-17T01:34:41 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:34:42.067541023Z [inf]  2026-10-17T01:34:42 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:34:43.197156426Z [inf]  2026-10-17T01:34:43 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:34:43.197164364Z [inf]  2026-10-17T01:34:43 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:34:48.154959937Z [inf]  2026-10-17T01:34:48 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:34:48.154968436Z [inf]  2026-10-17T01:34:48 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:34:48.160416304Z [inf]  2026-10-17T01:34:48 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:34:49.032788497Z [inf]  2026-10-17T01:34:49 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:34:49.032797028Z [inf]  2026-10-17T01:34:49 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:34:49.854451471Z [inf]  2026-10-17T01:34:49 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:34:49.854457404Z [inf]  2026-10-17T01:34:49 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:34:54.649969872Z [inf]  2026-10-17T01:34:54 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:34:54.649988756Z [inf]  2026-10-17T01:34:54 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:34:54.649993691Z [inf]  2026-10-17T01:34:54 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:34:55.966132204Z [inf]  2026-10-17T01:34:55 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:34:55.966135465Z [inf]  2026-10-17T01:34:55 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:34:56.158081630Z [inf]  2026-10-17T01:34:56 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:34:56.158091582Z [inf]  2026-10-17T01:34:56 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:35:01.213166001Z [inf]  2026-10-17T01:35:01 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:35:01.213173386Z [inf]  2026-10-17T01:35:01 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:35:02.273802349Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:35:02.275681370Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:35:02.466432740Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:35:02.466439207Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:35:02.468268160Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:35:02.475098924Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:35:02.475103687Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:35:02.475107541Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:35:02.475110869Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:35:02.476487459Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:35:03.185222735Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:35:03.185233359Z [inf]  2026-10-17T01:35:02 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:35:04.600142824Z [inf]  2026-10-17T01:35:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:35:04.635017984Z [inf]  2026-10-17T01:35:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:35:04.642186281Z [inf]  2026-10-17T01:35:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:35:04.644764942Z [inf]  2026-10-17T01:35:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:35:04.646531781Z [inf]  2026-10-17T01:35:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:35:04.646539358Z [inf]  2026-10-17T01:35:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:35:04.694434651Z [inf]  2026-10-17T01:35:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:35:04.694443639Z [inf]  2026-10-17T01:35:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:35:04.710960695Z [inf]  2026-10-17T01:35:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:35:04.855312407Z [inf]  2026-10-17T01:35:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:35:05.228453876Z [inf]  2026-10-17T01:35:04 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:35:05.228463232Z [inf]  2026-10-17T01:35:04 | WARNING  | bayan.bot | - - | [Main] Redis client not available — stream consumer disabled.
+2026-10-17T01:35:05.228468187Z [inf]  2026-10-17T01:35:04 | INFO     | bayan.bot | - - | [Main] Delivery mode: stream
+2026-10-17T01:35:05.228473392Z [inf]  2026-10-17T01:35:04 | INFO     | bayan.bot | - - | [Main] Starting polling, health server, and consumers …
+2026-10-17T01:35:05.228477920Z [inf]  2026-10-17T01:35:04 | INFO     | bayan.bot | - - | [Main] Outbox consumer disabled (mode=stream — stream-only).
+2026-10-17T01:35:05.228483236Z [inf]  2026-10-17T01:35:04 | INFO     | bayan.bot | - - | [Health] Listening on http://0.0.0.0:8081/health
+2026-10-17T01:35:05.228488066Z [inf]  2026-10-17T01:35:05 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:35:05.228494219Z [inf]  2026-10-17T01:35:05 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:35:05.228499640Z [inf]  2026-10-17T01:35:05 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:35:05.228504971Z [inf]  2026-10-17T01:35:05 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:35:05.228509829Z [inf]  2026-10-17T01:35:05 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:35:05.228514641Z [inf]  2026-10-17T01:35:05 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:35:05.228519693Z [inf]  2026-10-17T01:35:05 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:35:05.228907000Z [inf]  2026-10-17T01:35:05 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:35:05.228912609Z [inf]  2026-10-17T01:35:05 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:35:05.228916961Z [inf]  2026-10-17T01:35:05 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:35:06.491124319Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:35:06.491128691Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:35:06.491132843Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:35:06.491137081Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:35:06.491141143Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:35:06.491146474Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:35:06.491150772Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:35:06.491155103Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:35:06.491159378Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:35:06.909079168Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:35:06.909085269Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:35:06.909091246Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Worker] Dependencies ready: HarvestBookUseCase=<application.use_cases.harvest_book_use_case.HarvestBookUseCase object at 0x7f9ef4a552d0>  DailyQueueRepo=<infrastructure.adapters.sqlalchemy_daily_queue_repo.SqlalchemyDailyQueueRepo object at 0x7f9ef70a66d0>
+2026-10-17T01:35:06.909098645Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — reader_repo and file_storage resolved.
+2026-10-17T01:35:06.909104413Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Worker] Account purge ENABLED — scheduling purge loop.
+2026-10-17T01:35:06.909109359Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Worker] Provider refresh ENABLED — scheduling refresh loop.
+2026-10-17T01:35:06.909114508Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Worker] Session cleanup ENABLED — scheduling cleanup loop.
+2026-10-17T01:35:06.909119508Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Worker] Monitoring evaluator ENABLED — scheduling monitoring loop.
+2026-10-17T01:35:06.909124217Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — scheduling extraction loop.
+2026-10-17T01:35:06.909129289Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Worker] Automated backups ENABLED — scheduling backup loop.
+2026-10-17T01:35:06.909133355Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Worker] Running 9 supervised background loop(s).
+2026-10-17T01:35:06.909138137Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Worker] Loop started  (idle_sleep=10s  error_sleep=30s  batch=1).
+2026-10-17T01:35:06.910012651Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop starting (interval=24.0h, initial_delay=120s).
+2026-10-17T01:35:06.910018771Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop starting (interval=6.0h, initial_delay=60s).
+2026-10-17T01:35:06.910023835Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop starting (interval=1.0h, initial_delay=30s).
+2026-10-17T01:35:06.910190806Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop started (idle_sleep=30s batch=5).
+2026-10-17T01:35:06.910200231Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Backup] Loop started (interval=6h, retention=30d, max=10).
+2026-10-17T01:35:06.910205130Z [inf]  2026-10-17T01:35:06 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Creating backup: bayan_backup_20261017_013506.dump
+2026-10-17T01:35:06.910209262Z [inf]  2026-10-17T01:35:06 | INFO     | bayan.worker | - - | [Worker Health] Listening on http://0.0.0.0:9090/health
+2026-10-17T01:35:07.385014755Z [inf]  2026-10-17T01:35:07 | INFO     | bayan.worker | - - | [Worker] Listening for queue notifications on channel 'new_queue_item'.
+2026-10-17T01:35:07.661233763Z [inf]  2026-10-17T01:35:07 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:35:07.661241302Z [inf]  2026-10-17T01:35:07 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:35:07.661249828Z [inf]  2026-10-17T01:35:07 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:35:07.661256953Z [inf]  2026-10-17T01:35:07 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:35:07.661264664Z [inf]  2026-10-17T01:35:07 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:35:07.661272897Z [inf]  2026-10-17T01:35:07 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:35:07.661279178Z [inf]  2026-10-17T01:35:07 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:35:07.661285662Z [inf]  2026-10-17T01:35:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:35:07.718243583Z [inf]  2026-10-17T01:35:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:35:07.718250294Z [inf]  2026-10-17T01:35:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:35:08.899501632Z [inf]  2026-10-17T01:35:08 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:35:09.323770179Z [inf]  2026-10-17T01:35:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:35:09.323773712Z [inf]  2026-10-17T01:35:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:35:09.323777737Z [inf]  2026-10-17T01:35:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:35:09.323781897Z [inf]  2026-10-17T01:35:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:35:09.323786779Z [inf]  2026-10-17T01:35:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:35:09.323790619Z [inf]  2026-10-17T01:35:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:35:09.323796509Z [inf]  2026-10-17T01:35:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:35:09.323800444Z [inf]  2026-10-17T01:35:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:35:09.323804429Z [inf]  2026-10-17T01:35:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:35:09.323808236Z [inf]  2026-10-17T01:35:09 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:35:09.323811940Z [inf]  2026-10-17T01:35:09 | INFO     | bayan.api | - - | [API] ── Composition root ready ──
+2026-10-17T01:35:09.323815946Z [inf]  2026-10-17T01:35:09 | INFO     | bayan.api | - - | [API] WebSocket push consumer started.
+2026-10-17T01:35:09.325408163Z [inf]  2026-10-17T01:35:09 | INFO     | bayan.api.websocket_consumer | - - | [WSPushConsumer] started (group=bayand-ws)
+2026-10-17T01:35:09.325416325Z [err]  INFO:     Application startup complete.
+2026-10-17T01:35:09.325422608Z [err]  INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-10-17T01:35:11.893191433Z [inf]  2026-10-17T01:35:11 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:35:19.807432140Z [inf]  2026-10-17T01:35:19 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Verifying backup integrity: bayan_backup_20261017_013506.dump
+2026-10-17T01:35:19.807439900Z [inf]  2026-10-17T01:35:19 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Integrity check passed for bayan_backup_20261017_013506.dump
+2026-10-17T01:35:19.807444888Z [inf]  2026-10-17T01:35:19 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Backup created successfully: bayan_backup_20261017_013506.dump (0.19 MB)
+2026-10-17T01:35:19.807448366Z [inf]  2026-10-17T01:35:19 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Verifying backup integrity: bayan_backup_20261017_013506.dump
+2026-10-17T01:35:19.807452644Z [inf]  2026-10-17T01:35:19 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Integrity check passed for bayan_backup_20261017_013506.dump
+2026-10-17T01:35:39.752630542Z [inf]  2026-10-17T01:35:36 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] ▶ starting cleanup cycle …
+2026-10-17T01:36:09.599043490Z [inf]  2026-10-17T01:36:06 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ▶ starting refresh cycle …
+2026-10-17T01:36:09.599048704Z [inf]  2026-10-17T01:36:07 | INFO     | application.use_cases.auth.refresh_provider_data_use_case | - - | [RefreshProvider] 0 telegram identities to refresh.
+2026-10-17T01:36:09.599053636Z [inf]  2026-10-17T01:36:07 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ✓ checked=0 updated=0.
+2026-10-17T01:36:12.207230331Z [inf]  2026-10-17T01:36:11 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:36:51.670215015Z [inf]  1:M 17 Oct 2026 01:36:43.546 * 1 changes in 60 seconds. Saving...
+2026-10-17T01:36:51.670221125Z [inf]  1:M 17 Oct 2026 01:36:43.547 * Background saving started by pid 47
+2026-10-17T01:36:51.670224625Z [inf]  47:C 17 Oct 2026 01:36:43.553 * DB saved on disk
+2026-10-17T01:36:51.670228155Z [inf]  47:C 17 Oct 2026 01:36:43.553 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+2026-10-17T01:36:51.670231585Z [inf]  1:M 17 Oct 2026 01:36:43.648 * Background saving terminated with success
+2026-10-17T01:36:52.070844783Z [inf]  2026-10-17T01:36:43 | INFO     | bayan.api.observability | - - | [-] OPTIONS /api/v1/auth/refresh → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:36:52.070850232Z [inf]  INFO:     100.64.0.1:15350 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 200 OK
+2026-10-17T01:36:52.070855435Z [inf]  2026-10-17T01:36:43 | INFO     | bayan.api.observability | - - | [-] POST /api/v1/auth/refresh → 401  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:36:52.070859917Z [inf]  INFO:     100.64.0.1:15350 - "POST /api/v1/auth/refresh HTTP/1.1" 401 Unauthorized
+2026-10-17T01:36:52.070864408Z [inf]  2026-10-17T01:36:51 | INFO     | bayan.api.observability | - - | [-] POST /api/v1/auth/refresh → 401  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:36:52.070869359Z [inf]  INFO:     100.64.0.2:57390 - "POST /api/v1/auth/refresh HTTP/1.1" 401 Unauthorized
+2026-10-17T01:36:52.070874128Z [inf]  2026-10-17T01:36:52 | INFO     | bayan.api.observability | - - | [-] OPTIONS /api/v1/auth/google → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:36:52.070879038Z [inf]  INFO:     100.64.0.3:11450 - "OPTIONS /api/v1/auth/google HTTP/1.1" 200 OK
+2026-10-17T01:36:54.871584036Z [inf]  2026-10-17T01:36:54 | INFO     | infrastructure.web_admin_seeder | 3aa2086f3f6a4e85 - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:37:02.115534693Z [inf]  2026-10-17T01:37:01 | WARNING  | infrastructure.web_admin_seeder | 3aa2086f3f6a4e85 - | [WebAdminSeeder] ELEVATED — email=essa231rt@gmail.com has been granted super_admin role (user_id=1d282c3fd02442378bdf6c9dd6db914b).
+2026-10-17T01:37:04.140635340Z [err]  [start] Worker exited (code=137) — restarting in 2s.
+2026-10-17T01:37:05.791860562Z [inf]  2026-10-17T01:37:05 | INFO     | bayan.api.observability | - - | [-] POST /api/v1/auth/google → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:05.791866333Z [inf]  INFO:     100.64.0.4:50650 - "POST /api/v1/auth/google HTTP/1.1" 200 OK
+2026-10-17T01:37:06.119542301Z [inf]  2026-10-17T01:37:05 | INFO     | bayan.api.observability | - - | [-] OPTIONS /api/v1/users/me → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:06.119547559Z [inf]  INFO:     100.64.0.5:53302 - "OPTIONS /api/v1/users/me HTTP/1.1" 200 OK
+2026-10-17T01:37:06.119553394Z [inf]  [start] Worker restarted (PID=176).
+2026-10-17T01:37:06.119558477Z [inf]  2026-10-17T01:37:06 | INFO     | bayan.api.observability | - - | [-] OPTIONS /api/v1/roles/permissions → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:06.119563974Z [inf]  INFO:     100.64.0.6:27428 - "OPTIONS /api/v1/roles/permissions HTTP/1.1" 200 OK
+2026-10-17T01:37:06.119569881Z [inf]  2026-10-17T01:37:06 | INFO     | bayan.api.observability | - - | [-] OPTIONS /api/v1/billing/history → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:06.119574884Z [inf]  INFO:     100.64.0.1:42492 - "OPTIONS /api/v1/billing/history HTTP/1.1" 200 OK
+2026-10-17T01:37:06.119579334Z [inf]  2026-10-17T01:37:06 | INFO     | bayan.api.observability | - - | [-] OPTIONS /api/v1/billing/current → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:06.119584564Z [inf]  INFO:     100.64.0.7:35378 - "OPTIONS /api/v1/billing/current HTTP/1.1" 200 OK
+2026-10-17T01:37:06.119589211Z [inf]  2026-10-17T01:37:06 | INFO     | bayan.api.observability | - - | [-] OPTIONS /api/v1/roles/permissions → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:06.119593685Z [inf]  INFO:     100.64.0.2:27952 - "OPTIONS /api/v1/roles/permissions HTTP/1.1" 200 OK
+2026-10-17T01:37:07.567455688Z [inf]  2026-10-17T01:37:07 | INFO     | bayan.api.observability | - - | [-] GET /api/v1/users/me → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:07.567463488Z [inf]  INFO:     100.64.0.5:53302 - "GET /api/v1/users/me HTTP/1.1" 200 OK
+2026-10-17T01:37:07.646430892Z [inf]  2026-10-17T01:37:07 | INFO     | bayan.api.observability | - - | [-] GET /api/v1/billing/current → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:07.646437812Z [inf]  INFO:     100.64.0.8:10040 - "GET /api/v1/billing/current HTTP/1.1" 200 OK
+2026-10-17T01:37:07.735658944Z [inf]  2026-10-17T01:37:07 | INFO     | bayan.api.observability | - - | [-] GET /api/v1/roles/permissions → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:07.735666623Z [inf]  INFO:     100.64.0.8:10048 - "GET /api/v1/roles/permissions HTTP/1.1" 200 OK
+2026-10-17T01:37:08.358805572Z [inf]  2026-10-17T01:37:07 | INFO     | bayan.api.observability | - - | [-] OPTIONS /api/v1/admin/users → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:08.358810263Z [inf]  INFO:     100.64.0.9:54258 - "OPTIONS /api/v1/admin/users?limit=1 HTTP/1.1" 200 OK
+2026-10-17T01:37:08.358815693Z [inf]  2026-10-17T01:37:08 | INFO     | bayan.api.observability | - - | [-] GET /api/v1/billing/history → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:08.358820253Z [inf]  INFO:     100.64.0.2:27952 - "GET /api/v1/billing/history HTTP/1.1" 200 OK
+2026-10-17T01:37:08.675680270Z [inf]  2026-10-17T01:37:08 | INFO     | bayan.api.observability | - - | [-] GET /api/v1/roles/permissions → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:08.675686778Z [inf]  INFO:     100.64.0.6:27428 - "GET /api/v1/roles/permissions HTTP/1.1" 200 OK
+2026-10-17T01:37:11.009708080Z [inf]  2026-10-17T01:37:11 | INFO     | bayan.api.observability | - - | [-] GET /api/v1/admin/users → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:11.009714301Z [inf]  INFO:     100.64.0.10:55062 - "GET /api/v1/admin/users?limit=1 HTTP/1.1" 200 OK
+2026-10-17T01:37:12.507742631Z [inf]  2026-10-17T01:37:12 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:37:12.507746307Z [inf]  2026-10-17T01:37:12 | INFO     | bayan.worker | - - |   Worker — starting up  id=default
+2026-10-17T01:37:12.507752067Z [inf]  2026-10-17T01:37:12 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:37:12.507755586Z [inf]  2026-10-17T01:37:12 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:37:12.507758802Z [inf]  2026-10-17T01:37:12 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:37:13.515055458Z [inf]  2026-10-17T01:37:13 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:37:13.515069092Z [inf]  2026-10-17T01:37:13 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:37:13.515076059Z [inf]  2026-10-17T01:37:13 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:37:13.515083263Z [inf]  2026-10-17T01:37:13 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:37:13.515090825Z [inf]  2026-10-17T01:37:13 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:37:13.515098021Z [inf]  2026-10-17T01:37:13 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:37:13.743734220Z [inf]  2026-10-17T01:37:13 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:37:13.743742305Z [inf]  2026-10-17T01:37:13 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:37:13.743747451Z [inf]  2026-10-17T01:37:13 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:37:13.743752642Z [inf]  2026-10-17T01:37:13 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:37:13.772629382Z [inf]  2026-10-17T01:37:13 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:37:13.897449166Z [inf]  2026-10-17T01:37:13 | INFO     | bayan.api.observability | - - | [-] GET /api/v1/admin/users → 200  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:37:13.897457364Z [inf]  INFO:     100.64.0.9:54258 - "GET /api/v1/admin/users?limit=1 HTTP/1.1" 200 OK
+2026-10-17T01:37:15.747164185Z [inf]  2026-10-17T01:37:15 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:37:16.580046072Z [inf]  2026-10-17T01:37:16 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:37:17.976456811Z [inf]  2026-10-17T01:37:17 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:37:17.976464240Z [inf]  2026-10-17T01:37:17 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:37:22.855885048Z [inf]  2026-10-17T01:37:22 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:37:22.855893045Z [inf]  2026-10-17T01:37:22 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:37:23.904635926Z [inf]  2026-10-17T01:37:23 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:37:23.904640470Z [inf]  2026-10-17T01:37:23 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:37:30.135910717Z [inf]  2026-10-17T01:37:30 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] NO-OP — email=essa231rt@gmail.com already has super_admin role assigned.
+2026-10-17T01:37:30.135915856Z [inf]  2026-10-17T01:37:30 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:37:30.137701438Z [inf]  2026-10-17T01:37:30 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:37:30.144510097Z [inf]  2026-10-17T01:37:30 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:37:30.144518166Z [inf]  2026-10-17T01:37:30 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:37:30.144525411Z [inf]  2026-10-17T01:37:30 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:37:30.145797135Z [inf]  2026-10-17T01:37:30 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:37:30.145804328Z [inf]  2026-10-17T01:37:30 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:37:30.261749978Z [inf]  2026-10-17T01:37:30 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:37:30.261755387Z [inf]  2026-10-17T01:37:30 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:37:31.690909427Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:37:31.690914553Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:37:31.690919204Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:37:31.690923978Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:37:31.690928407Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:37:31.690932834Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:37:31.690937823Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:37:31.690942988Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:37:32.001052116Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:37:32.001057056Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:37:32.001062225Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:37:32.001066605Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Worker] Dependencies ready: HarvestBookUseCase=<application.use_cases.harvest_book_use_case.HarvestBookUseCase object at 0x7efc1d81e850>  DailyQueueRepo=<infrastructure.adapters.sqlalchemy_daily_queue_repo.SqlalchemyDailyQueueRepo object at 0x7efc1fbabd90>
+2026-10-17T01:37:32.001071160Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — reader_repo and file_storage resolved.
+2026-10-17T01:37:32.001075552Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Worker] Account purge ENABLED — scheduling purge loop.
+2026-10-17T01:37:32.001079896Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Worker] Provider refresh ENABLED — scheduling refresh loop.
+2026-10-17T01:37:32.001084326Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Worker] Session cleanup ENABLED — scheduling cleanup loop.
+2026-10-17T01:37:32.001088475Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Worker] Monitoring evaluator ENABLED — scheduling monitoring loop.
+2026-10-17T01:37:32.001100230Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — scheduling extraction loop.
+2026-10-17T01:37:32.001105138Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Worker] Automated backups ENABLED — scheduling backup loop.
+2026-10-17T01:37:32.001108527Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Worker] Running 9 supervised background loop(s).
+2026-10-17T01:37:32.001983859Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Worker] Loop started  (idle_sleep=10s  error_sleep=30s  batch=1).
+2026-10-17T01:37:32.001987889Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop starting (interval=24.0h, initial_delay=120s).
+2026-10-17T01:37:32.001991467Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop starting (interval=6.0h, initial_delay=60s).
+2026-10-17T01:37:32.001996919Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop starting (interval=1.0h, initial_delay=30s).
+2026-10-17T01:37:32.002001033Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop started (idle_sleep=30s batch=5).
+2026-10-17T01:37:32.002004326Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Backup] Loop started (interval=6h, retention=30d, max=10).
+2026-10-17T01:37:32.002008191Z [inf]  2026-10-17T01:37:31 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Creating backup: bayan_backup_20261017_013731.dump
+2026-10-17T01:37:32.002011822Z [inf]  2026-10-17T01:37:31 | INFO     | bayan.worker | - - | [Worker Health] Listening on http://0.0.0.0:9090/health
+2026-10-17T01:37:32.371574505Z [inf]  2026-10-17T01:37:32 | INFO     | bayan.worker | - - | [Worker] Listening for queue notifications on channel 'new_queue_item'.
+2026-10-17T01:37:36.825491664Z [inf]  2026-10-17T01:37:36 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:37:44.699910189Z [inf]  2026-10-17T01:37:44 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Verifying backup integrity: bayan_backup_20261017_013731.dump
+2026-10-17T01:37:44.746942922Z [inf]  2026-10-17T01:37:44 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Integrity check passed for bayan_backup_20261017_013731.dump
+2026-10-17T01:37:44.746950437Z [inf]  2026-10-17T01:37:44 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Backup created successfully: bayan_backup_20261017_013731.dump (0.19 MB)
+2026-10-17T01:37:44.746955850Z [inf]  2026-10-17T01:37:44 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Verifying backup integrity: bayan_backup_20261017_013731.dump
+2026-10-17T01:37:44.761405219Z [inf]  2026-10-17T01:37:44 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Integrity check passed for bayan_backup_20261017_013731.dump
+2026-10-17T01:37:51.601604010Z [inf]  1:M 17 Oct 2026 01:37:44.005 * 1 changes in 60 seconds. Saving...
+2026-10-17T01:37:51.601616290Z [inf]  1:M 17 Oct 2026 01:37:44.005 * Background saving started by pid 48
+2026-10-17T01:37:51.601621410Z [inf]  48:C 17 Oct 2026 01:37:44.011 * DB saved on disk
+2026-10-17T01:37:51.601625360Z [inf]  48:C 17 Oct 2026 01:37:44.011 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+2026-10-17T01:37:51.601629390Z [inf]  1:M 17 Oct 2026 01:37:44.105 * Background saving terminated with success
+2026-10-17T01:38:04.529279672Z [inf]  2026-10-17T01:38:01 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] ▶ starting cleanup cycle …
+2026-10-17T01:38:34.266468381Z [inf]  2026-10-17T01:38:31 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ▶ starting refresh cycle …
+2026-10-17T01:38:34.266475558Z [inf]  2026-10-17T01:38:32 | INFO     | application.use_cases.auth.refresh_provider_data_use_case | - - | [RefreshProvider] 0 telegram identities to refresh.
+2026-10-17T01:38:34.266479590Z [inf]  2026-10-17T01:38:32 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ✓ checked=0 updated=0.
+2026-10-17T01:38:36.869207322Z [inf]  2026-10-17T01:38:36 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:39:37.155177486Z [inf]  2026-10-17T01:39:31 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] ▶ starting purge cycle …
+2026-10-17T01:39:37.155181082Z [inf]  2026-10-17T01:39:32 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] ✓ purged 0 accounts.
+2026-10-17T01:39:37.155184617Z [inf]  2026-10-17T01:39:36 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:40:37.123714688Z [inf]  2026-10-17T01:40:36 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:41:27.116775940Z [inf]  2026-10-17T01:41:23 | INFO     | bayan.api.observability | - - | [-] POST /api/v1/auth/refresh → 401  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:41:27.116781427Z [inf]  INFO:     100.64.0.11:12754 - "POST /api/v1/auth/refresh HTTP/1.1" 401 Unauthorized
+2026-10-17T01:41:32.035413172Z [inf]  1:M 17 Oct 2026 01:41:23.930 * 1 changes in 60 seconds. Saving...
+2026-10-17T01:41:32.035417982Z [inf]  1:M 17 Oct 2026 01:41:23.930 * Background saving started by pid 49
+2026-10-17T01:41:32.035422082Z [inf]  49:C 17 Oct 2026 01:41:23.936 * DB saved on disk
+2026-10-17T01:41:32.035427002Z [inf]  49:C 17 Oct 2026 01:41:23.936 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+2026-10-17T01:41:32.035430852Z [inf]  1:M 17 Oct 2026 01:41:24.031 * Background saving terminated with success
+2026-10-17T01:41:32.212276190Z [inf]  2026-10-17T01:41:32 | INFO     | bayan.api.observability | - - | [-] POST /api/v1/auth/refresh → 401  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:41:32.212283879Z [inf]  INFO:     100.64.0.11:12764 - "POST /api/v1/auth/refresh HTTP/1.1" 401 Unauthorized
+2026-10-17T01:41:33.149487619Z [inf]  2026-10-17T01:41:32 | INFO     | infrastructure.web_admin_seeder | c31d455ccfa74c0a - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:41:36.853275626Z [inf]  2026-10-17T01:41:36 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:41:39.331699106Z [inf]  2026-10-17T01:41:39 | INFO     | infrastructure.web_admin_seeder | c31d455ccfa74c0a - | [WebAdminSeeder] NO-OP — email=essa231rt@gmail.com already has super_admin role assigned.
+2026-10-17T01:41:41.240511964Z [err]  [start] FATAL: API process exited (code=137) — stopping container.
+2026-10-17T01:41:41.240518033Z [inf]  2026-10-17T01:41:41 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T01:41:41.240523478Z [inf]  2026-10-17T01:41:41 | INFO     | bayan.bot | - - | [Health] Stopped.
+2026-10-17T01:41:41.240528576Z [inf]  2026-10-17T01:41:41 | INFO     | bayan.bot | - - | [Polling] Stopping aiogram dispatcher …
+2026-10-17T01:41:41.326172852Z [inf]  2026-10-17T01:41:41 | INFO     | bayan.bot | - - | [Main] Entering teardown …
+2026-10-17T01:41:41.326178501Z [inf]  2026-10-17T01:41:41 | INFO     | bayan.bot | - - | [Main] FSM Redis client closed.
+2026-10-17T01:41:41.326183622Z [inf]  2026-10-17T01:41:41 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Tearing down dependencies ─────────────────
+2026-10-17T01:41:41.503803644Z [inf]  2026-10-17T01:41:41 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:41:41.503809418Z [inf]  2026-10-17T01:41:41 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:41:41.503815276Z [inf]  2026-10-17T01:41:41 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Teardown complete ──────────────────────────
+2026-10-17T01:41:41.503820645Z [inf]  2026-10-17T01:41:41 | INFO     | bayan.bot | - - | [Main] Bot session closed.
+2026-10-17T01:41:41.503825278Z [inf]  2026-10-17T01:41:41 | INFO     | bayan.bot | - - | ══ Shutdown complete. Bye! ══
+2026-10-17T01:41:43.247296055Z [inf]  2026-10-17T01:41:43 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop exited cleanly.
+2026-10-17T01:41:43.247302708Z [inf]  2026-10-17T01:41:43 | INFO     | bayan.worker | - - | [Worker Health] Stopped.
+2026-10-17T01:41:43.247311078Z [inf]  2026-10-17T01:41:43 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop exited cleanly.
+2026-10-17T01:41:43.247320802Z [inf]  2026-10-17T01:41:43 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] Loop exited cleanly.
+2026-10-17T01:41:43.247321588Z [inf]  2026-10-17T01:41:43 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T01:41:43.247331972Z [inf]  2026-10-17T01:41:43 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop exited cleanly.
+2026-10-17T01:41:43.247333624Z [inf]  2026-10-17T01:41:43 | INFO     | bayan.worker | - - | [Backup] Loop exited cleanly.
+2026-10-17T01:41:43.247346677Z [inf]  2026-10-17T01:41:43 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop exited cleanly.
+2026-10-17T01:41:43.247347222Z [inf]  2026-10-17T01:41:43 | INFO     | bayan.worker | - - | [Worker] Loop exited cleanly  (processed=0  failed=0).
+2026-10-17T01:41:43.692477586Z [inf]  2026-10-17T01:41:43 | INFO     | bayan.worker | - - | [Worker] Entering teardown …
+2026-10-17T01:41:43.926747563Z [inf]  2026-10-17T01:41:43 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:41:43.926756947Z [inf]  2026-10-17T01:41:43 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:41:43.926761795Z [inf]  2026-10-17T01:41:43 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Worker resources closed.
+2026-10-17T01:41:43.926766806Z [inf]  2026-10-17T01:41:43 | INFO     | bayan.worker | - - | ══ Worker shutdown complete. Bye! ══
+2026-10-17T01:41:45.749499244Z [inf]  [start] Running database migrations...
+2026-10-17T01:41:48.605801604Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:41:48.605810219Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:41:49.371224410Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:41:49.996178503Z [inf]  [start] Migrations complete.
+2026-10-17T01:41:49.996185924Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:41:49.996191003Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:41:49.996195776Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:41:49.996200071Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:41:56.713799437Z [inf]  2026-10-17T01:41:56 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:41:56.713805670Z [inf]  2026-10-17T01:41:56 | INFO     | bayan.bot | - - |   Bayan Library v1.0.0 — Bot starting up
+2026-10-17T01:41:56.713811173Z [inf]  2026-10-17T01:41:56 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:41:56.713817917Z [inf]  2026-10-17T01:41:56 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:41:56.722474010Z [inf]  2026-10-17T01:41:56 | INFO     | bayan.bot | - - | [Dispatcher] Using RedisStorage for FSM.
+2026-10-17T01:41:56.792117402Z [inf]  2026-10-17T01:41:56 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:41:56.792125858Z [inf]  2026-10-17T01:41:56 | INFO     | bayan.worker | - - |   Worker — starting up  id=default
+2026-10-17T01:41:56.792132183Z [inf]  2026-10-17T01:41:56 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:41:56.792137533Z [inf]  2026-10-17T01:41:56 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:41:56.792144763Z [inf]  2026-10-17T01:41:56 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:41:57.694383650Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:41:57.694392410Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:41:57.705487937Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:41:57.707416795Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:41:57.707423684Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:41:57.707428890Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:41:57.903674354Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:41:57.903682539Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:41:57.932911197Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:41:57.932917684Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:41:57.932924292Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:41:57.932930017Z [inf]  2026-10-17T01:41:57 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:41:58.092337385Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:41:58.092347673Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:41:58.092353981Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:41:58.092360886Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:41:58.105695226Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:41:58.149902540Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:41:58.149913651Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:41:58.149919077Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:41:58.149924436Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:41:58.163658988Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:41:58.165710524Z [inf]  2026-10-17T01:41:58 | INFO     | bayan.api | - - | [API] Trusted hosts: ['bayan-frontend-two.vercel.app', '*.railway.app']
+2026-10-17T01:41:58.165716439Z [inf]  2026-10-17T01:41:58 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:41:58.165721726Z [inf]  2026-10-17T01:41:58 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:41:58.167175625Z [inf]  2026-10-17T01:41:58 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:41:58.167181428Z [inf]  2026-10-17T01:41:58 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:41:58.235486957Z [inf]  2026-10-17T01:41:58 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:41:58.235494537Z [inf]  2026-10-17T01:41:58 | INFO     | bayan.api | - - | [API] Trusted hosts: ['bayan-frontend-two.vercel.app', '*.railway.app']
+2026-10-17T01:41:58.235500111Z [inf]  2026-10-17T01:41:58 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:41:58.235506183Z [inf]  2026-10-17T01:41:58 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:41:58.236588028Z [inf]  2026-10-17T01:41:58 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:41:58.238353130Z [inf]  2026-10-17T01:41:58 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:41:58.546944297Z [err]  INFO:     Started server process [17]
+2026-10-17T01:41:58.546954232Z [err]  INFO:     Waiting for application startup.
+2026-10-17T01:41:58.546958940Z [inf]  2026-10-17T01:41:58 | INFO     | bayan.api | - - | [API] ── Starting Bayan Library v1.0.0 ──
+2026-10-17T01:41:58.546965172Z [inf]  2026-10-17T01:41:58 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:41:58.797678123Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:41:58.797684327Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:41:58.810439348Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:41:58.810446599Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:41:58.810450886Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:41:58.810455033Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:41:58.895504486Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:41:58.895512670Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:41:58.895518281Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:41:58.895522516Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:41:58.919498340Z [inf]  2026-10-17T01:41:58 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:42:00.097855666Z [inf]  2026-10-17T01:42:00 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:42:00.172900785Z [inf]  2026-10-17T01:42:00 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:42:00.780594573Z [inf]  2026-10-17T01:42:00 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:42:00.925498386Z [inf]  2026-10-17T01:42:00 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:42:02.285895003Z [inf]  2026-10-17T01:42:02 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:42:02.285903483Z [inf]  2026-10-17T01:42:02 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:42:07.163238704Z [inf]  2026-10-17T01:42:07 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:42:07.163250614Z [inf]  2026-10-17T01:42:07 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:42:07.163255727Z [inf]  2026-10-17T01:42:07 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:42:08.007419525Z [inf]  2026-10-17T01:42:08 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:42:08.009343946Z [inf]  2026-10-17T01:42:08 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:42:08.674618315Z [inf]  2026-10-17T01:42:08 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:42:08.674624039Z [inf]  2026-10-17T01:42:08 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:42:13.816214288Z [inf]  2026-10-17T01:42:13 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:42:13.816221378Z [inf]  2026-10-17T01:42:13 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:42:13.816230141Z [inf]  2026-10-17T01:42:13 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:42:14.494566630Z [inf]  2026-10-17T01:42:14 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:42:14.494572803Z [inf]  2026-10-17T01:42:14 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:42:15.130437973Z [inf]  2026-10-17T01:42:15 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:42:15.130442916Z [inf]  2026-10-17T01:42:15 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:42:20.255918543Z [inf]  2026-10-17T01:42:20 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:42:20.255923675Z [inf]  2026-10-17T01:42:20 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:42:20.921685249Z [inf]  2026-10-17T01:42:20 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:42:20.921692506Z [inf]  2026-10-17T01:42:20 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:42:22.603103665Z [inf]  2026-10-17T01:42:22 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] NO-OP — email=essa231rt@gmail.com already has super_admin role assigned.
+2026-10-17T01:42:22.603113914Z [inf]  2026-10-17T01:42:22 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:42:22.603119395Z [inf]  2026-10-17T01:42:22 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:42:22.603123938Z [inf]  2026-10-17T01:42:22 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:42:22.603129197Z [inf]  2026-10-17T01:42:22 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:42:22.603134200Z [inf]  2026-10-17T01:42:22 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:42:22.603139517Z [inf]  2026-10-17T01:42:22 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:42:22.603144629Z [inf]  2026-10-17T01:42:22 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:42:23.228637942Z [inf]  2026-10-17T01:42:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:42:23.228642768Z [inf]  2026-10-17T01:42:23 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:42:24.586342622Z [inf]  2026-10-17T01:42:24 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:42:24.615624398Z [inf]  2026-10-17T01:42:24 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:42:24.631652782Z [inf]  2026-10-17T01:42:24 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:42:24.637080612Z [inf]  2026-10-17T01:42:24 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:42:24.637088636Z [inf]  2026-10-17T01:42:24 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:42:24.637093945Z [inf]  2026-10-17T01:42:24 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:42:24.675467595Z [inf]  2026-10-17T01:42:24 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:42:24.675474874Z [inf]  2026-10-17T01:42:24 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:42:24.711451101Z [inf]  2026-10-17T01:42:24 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:42:25.257700462Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:42:25.257705229Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:42:25.257709727Z [inf]  2026-10-17T01:42:25 | WARNING  | bayan.bot | - - | [Main] Redis client not available — stream consumer disabled.
+2026-10-17T01:42:25.257714674Z [inf]  2026-10-17T01:42:25 | INFO     | bayan.bot | - - | [Main] Delivery mode: stream
+2026-10-17T01:42:25.257719870Z [inf]  2026-10-17T01:42:25 | INFO     | bayan.bot | - - | [Main] Starting polling, health server, and consumers …
+2026-10-17T01:42:25.257724591Z [inf]  2026-10-17T01:42:25 | INFO     | bayan.bot | - - | [Main] Outbox consumer disabled (mode=stream — stream-only).
+2026-10-17T01:42:25.257730418Z [inf]  2026-10-17T01:42:25 | INFO     | bayan.bot | - - | [Health] Listening on http://0.0.0.0:8081/health
+2026-10-17T01:42:25.257735207Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] NO-OP — email=essa231rt@gmail.com already has super_admin role assigned.
+2026-10-17T01:42:25.257739843Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:42:25.257744895Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:42:25.257750582Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:42:25.257755803Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:42:25.257760322Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:42:25.257764640Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:42:25.257769620Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:42:25.328521292Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:42:25.328529368Z [inf]  2026-10-17T01:42:25 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:42:26.711449050Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:42:26.733086610Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:42:26.745940460Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:42:26.747367753Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:42:26.747377881Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:42:26.747384051Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:42:26.754807019Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:42:26.754812826Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:42:26.768159438Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:42:26.875061624Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:42:26.875069449Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:42:26.875076027Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Worker] Dependencies ready: HarvestBookUseCase=<application.use_cases.harvest_book_use_case.HarvestBookUseCase object at 0x7f91f2919f10>  DailyQueueRepo=<infrastructure.adapters.sqlalchemy_daily_queue_repo.SqlalchemyDailyQueueRepo object at 0x7f9200e60710>
+2026-10-17T01:42:26.875080543Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — reader_repo and file_storage resolved.
+2026-10-17T01:42:26.875090466Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Worker] Account purge ENABLED — scheduling purge loop.
+2026-10-17T01:42:26.875095327Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Worker] Provider refresh ENABLED — scheduling refresh loop.
+2026-10-17T01:42:26.875099674Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Worker] Session cleanup ENABLED — scheduling cleanup loop.
+2026-10-17T01:42:26.875104364Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Worker] Monitoring evaluator ENABLED — scheduling monitoring loop.
+2026-10-17T01:42:26.875109591Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — scheduling extraction loop.
+2026-10-17T01:42:26.875114585Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Worker] Automated backups ENABLED — scheduling backup loop.
+2026-10-17T01:42:26.875119555Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Worker] Running 9 supervised background loop(s).
+2026-10-17T01:42:26.875123893Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Worker] Loop started  (idle_sleep=10s  error_sleep=30s  batch=1).
+2026-10-17T01:42:26.876244597Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop starting (interval=24.0h, initial_delay=120s).
+2026-10-17T01:42:26.876254335Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop starting (interval=6.0h, initial_delay=60s).
+2026-10-17T01:42:26.876262859Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop starting (interval=1.0h, initial_delay=30s).
+2026-10-17T01:42:26.876268130Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop started (idle_sleep=30s batch=5).
+2026-10-17T01:42:26.876275239Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Backup] Loop started (interval=6h, retention=30d, max=10).
+2026-10-17T01:42:26.876281463Z [inf]  2026-10-17T01:42:26 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Creating backup: bayan_backup_20261017_014226.dump
+2026-10-17T01:42:26.876286231Z [inf]  2026-10-17T01:42:26 | INFO     | bayan.worker | - - | [Worker Health] Listening on http://0.0.0.0:9090/health
+2026-10-17T01:42:27.408443910Z [inf]  2026-10-17T01:42:27 | INFO     | bayan.worker | - - | [Worker] Listening for queue notifications on channel 'new_queue_item'.
+2026-10-17T01:42:27.408449661Z [inf]  2026-10-17T01:42:27 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] NO-OP — email=essa231rt@gmail.com already has super_admin role assigned.
+2026-10-17T01:42:27.408455549Z [inf]  2026-10-17T01:42:27 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:42:27.408460762Z [inf]  2026-10-17T01:42:27 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:42:27.408465980Z [inf]  2026-10-17T01:42:27 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:42:27.408471598Z [inf]  2026-10-17T01:42:27 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:42:27.408478249Z [inf]  2026-10-17T01:42:27 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:42:27.408484200Z [inf]  2026-10-17T01:42:27 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:42:27.408490043Z [inf]  2026-10-17T01:42:27 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:42:27.408495268Z [inf]  2026-10-17T01:42:27 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:42:27.408500282Z [inf]  2026-10-17T01:42:27 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:42:28.552366177Z [inf]  2026-10-17T01:42:28 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:42:28.552370131Z [inf]  2026-10-17T01:42:28 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:42:28.552374598Z [inf]  2026-10-17T01:42:28 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:42:28.552378572Z [inf]  2026-10-17T01:42:28 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:42:28.552382647Z [inf]  2026-10-17T01:42:28 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:42:28.552386712Z [inf]  2026-10-17T01:42:28 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:42:28.552390787Z [inf]  2026-10-17T01:42:28 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:42:28.552394447Z [inf]  2026-10-17T01:42:28 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:42:28.552398844Z [inf]  2026-10-17T01:42:28 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:42:28.596135189Z [inf]  2026-10-17T01:42:28 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:42:28.602799823Z [inf]  2026-10-17T01:42:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:42:28.602807936Z [inf]  2026-10-17T01:42:28 | INFO     | bayan.api | - - | [API] ── Composition root ready ──
+2026-10-17T01:42:28.609281719Z [inf]  2026-10-17T01:42:28 | INFO     | bayan.api | - - | [API] WebSocket push consumer started.
+2026-10-17T01:42:28.609287923Z [inf]  2026-10-17T01:42:28 | INFO     | bayan.api.websocket_consumer | - - | [WSPushConsumer] started (group=bayand-ws)
+2026-10-17T01:42:28.609292144Z [err]  INFO:     Application startup complete.
+2026-10-17T01:42:28.609300207Z [err]  INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-10-17T01:42:31.872457745Z [inf]  2026-10-17T01:42:31 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:42:32.354624323Z [inf]  1:M 17 Oct 2026 01:42:25.066 * 1 changes in 60 seconds. Saving...
+2026-10-17T01:42:32.354629613Z [inf]  1:M 17 Oct 2026 01:42:25.067 * Background saving started by pid 50
+2026-10-17T01:42:32.354635333Z [inf]  50:C 17 Oct 2026 01:42:25.075 * DB saved on disk
+2026-10-17T01:42:32.354640573Z [inf]  50:C 17 Oct 2026 01:42:25.075 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+2026-10-17T01:42:32.354646133Z [inf]  1:M 17 Oct 2026 01:42:25.167 * Background saving terminated with success
+2026-10-17T01:42:39.812359369Z [inf]  2026-10-17T01:42:39 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Verifying backup integrity: bayan_backup_20261017_014226.dump
+2026-10-17T01:42:39.854473964Z [inf]  2026-10-17T01:42:39 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Integrity check passed for bayan_backup_20261017_014226.dump
+2026-10-17T01:42:39.854483374Z [inf]  2026-10-17T01:42:39 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Backup created successfully: bayan_backup_20261017_014226.dump (0.19 MB)
+2026-10-17T01:42:39.854492162Z [inf]  2026-10-17T01:42:39 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Verifying backup integrity: bayan_backup_20261017_014226.dump
+2026-10-17T01:42:39.877652053Z [inf]  2026-10-17T01:42:39 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Integrity check passed for bayan_backup_20261017_014226.dump
+2026-10-17T01:42:59.634968489Z [inf]  2026-10-17T01:42:56 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] ▶ starting cleanup cycle …
+2026-10-17T01:43:29.112730312Z [inf]  2026-10-17T01:43:26 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ▶ starting refresh cycle …
+2026-10-17T01:43:29.112739243Z [inf]  2026-10-17T01:43:27 | INFO     | application.use_cases.auth.refresh_provider_data_use_case | - - | [RefreshProvider] 0 telegram identities to refresh.
+2026-10-17T01:43:29.112744876Z [inf]  2026-10-17T01:43:27 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ✓ checked=0 updated=0.
+2026-10-17T01:43:32.148533081Z [inf]  2026-10-17T01:43:31 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:44:02.019784829Z [inf]  2026-10-17T01:43:54 | INFO     | bayan.api.observability | - - | [-] POST /api/v1/auth/refresh → 401  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:44:02.019789749Z [inf]  INFO:     100.64.0.1:21262 - "POST /api/v1/auth/refresh HTTP/1.1" 401 Unauthorized
+2026-10-17T01:44:02.019794334Z [inf]  2026-10-17T01:44:01 | INFO     | bayan.api.observability | - - | [-] POST /api/v1/auth/refresh → 401  origin=https://bayan-frontend-two.vercel.app
+2026-10-17T01:44:02.019799995Z [inf]  INFO:     100.64.0.2:33444 - "POST /api/v1/auth/refresh HTTP/1.1" 401 Unauthorized
+2026-10-17T01:44:02.246070589Z [inf]  1:M 17 Oct 2026 01:43:54.901 * 1 changes in 60 seconds. Saving...
+2026-10-17T01:44:02.246076389Z [inf]  1:M 17 Oct 2026 01:43:54.902 * Background saving started by pid 51
+2026-10-17T01:44:02.246080009Z [inf]  51:C 17 Oct 2026 01:43:54.907 * DB saved on disk
+2026-10-17T01:44:02.246084489Z [inf]  51:C 17 Oct 2026 01:43:54.907 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+2026-10-17T01:44:02.246087969Z [inf]  1:M 17 Oct 2026 01:43:55.002 * Background saving terminated with success
+2026-10-17T01:44:02.844638890Z [inf]  2026-10-17T01:44:02 | INFO     | infrastructure.web_admin_seeder | cd597f04e0194127 - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:44:09.099238468Z [inf]  2026-10-17T01:44:09 | INFO     | infrastructure.web_admin_seeder | cd597f04e0194127 - | [WebAdminSeeder] NO-OP — email=essa231rt@gmail.com already has super_admin role assigned.
+2026-10-17T01:44:10.966154006Z [err]  [start] FATAL: API process exited (code=137) — stopping container.
+2026-10-17T01:44:10.966160895Z [inf]  2026-10-17T01:44:10 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T01:44:10.966166465Z [inf]  2026-10-17T01:44:10 | INFO     | bayan.bot | - - | [Health] Stopped.
+2026-10-17T01:44:10.966171037Z [inf]  2026-10-17T01:44:10 | INFO     | bayan.bot | - - | [Polling] Stopping aiogram dispatcher …
+2026-10-17T01:44:11.143901619Z [inf]  2026-10-17T01:44:11 | INFO     | bayan.bot | - - | [Main] Entering teardown …
+2026-10-17T01:44:11.143912837Z [inf]  2026-10-17T01:44:11 | INFO     | bayan.bot | - - | [Main] FSM Redis client closed.
+2026-10-17T01:44:11.143918928Z [inf]  2026-10-17T01:44:11 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Tearing down dependencies ─────────────────
+2026-10-17T01:44:11.321374954Z [inf]  2026-10-17T01:44:11 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:44:11.321382757Z [inf]  2026-10-17T01:44:11 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:44:11.323446705Z [inf]  2026-10-17T01:44:11 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Teardown complete ──────────────────────────
+2026-10-17T01:44:11.323458621Z [inf]  2026-10-17T01:44:11 | INFO     | bayan.bot | - - | [Main] Bot session closed.
+2026-10-17T01:44:11.323464823Z [inf]  2026-10-17T01:44:11 | INFO     | bayan.bot | - - | ══ Shutdown complete. Bye! ══
+2026-10-17T01:44:12.565658313Z [inf]  2026-10-17T01:44:12 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T01:44:12.565665512Z [inf]  2026-10-17T01:44:12 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop exited cleanly.
+2026-10-17T01:44:12.565670465Z [inf]  2026-10-17T01:44:12 | INFO     | bayan.worker | - - | [Backup] Loop exited cleanly.
+2026-10-17T01:44:12.565674277Z [inf]  2026-10-17T01:44:12 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop exited cleanly.
+2026-10-17T01:44:12.565678118Z [inf]  2026-10-17T01:44:12 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop exited cleanly.
+2026-10-17T01:44:12.565682255Z [inf]  2026-10-17T01:44:12 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] Loop exited cleanly.
+2026-10-17T01:44:12.565686133Z [inf]  2026-10-17T01:44:12 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop exited cleanly.
+2026-10-17T01:44:12.565689718Z [inf]  2026-10-17T01:44:12 | INFO     | bayan.worker | - - | [Worker] Loop exited cleanly  (processed=0  failed=0).
+2026-10-17T01:44:13.020167009Z [inf]  2026-10-17T01:44:12 | INFO     | bayan.worker | - - | [Worker Health] Stopped.
+2026-10-17T01:44:13.540183289Z [inf]  2026-10-17T01:44:13 | INFO     | bayan.worker | - - | [Worker] Entering teardown …
+2026-10-17T01:44:13.716966431Z [inf]  2026-10-17T01:44:13 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:44:13.716973500Z [inf]  2026-10-17T01:44:13 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:44:13.716980311Z [inf]  2026-10-17T01:44:13 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Worker resources closed.
+2026-10-17T01:44:13.716986290Z [inf]  2026-10-17T01:44:13 | INFO     | bayan.worker | - - | ══ Worker shutdown complete. Bye! ══
+2026-10-17T01:44:15.736757034Z [inf]  [start] Running database migrations...
+2026-10-17T01:44:18.568936153Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:44:18.568948387Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:44:19.183277340Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:44:20.071147901Z [inf]  [start] Migrations complete.
+2026-10-17T01:44:20.071153463Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:44:20.071158592Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:44:20.071163953Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:44:20.071169309Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:44:27.158527161Z [inf]  2026-10-17T01:44:27 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:44:27.158536520Z [inf]  2026-10-17T01:44:27 | INFO     | bayan.worker | - - |   Worker — starting up  id=default
+2026-10-17T01:44:27.158540435Z [inf]  2026-10-17T01:44:27 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:44:27.158544180Z [inf]  2026-10-17T01:44:27 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:44:27.158548243Z [inf]  2026-10-17T01:44:27 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:44:27.419964979Z [inf]  2026-10-17T01:44:27 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:44:27.419973637Z [inf]  2026-10-17T01:44:27 | INFO     | bayan.bot | - - |   Bayan Library v1.0.0 — Bot starting up
+2026-10-17T01:44:27.419979301Z [inf]  2026-10-17T01:44:27 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:44:27.419985429Z [inf]  2026-10-17T01:44:27 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:44:27.419991471Z [inf]  2026-10-17T01:44:27 | INFO     | bayan.bot | - - | [Dispatcher] Using RedisStorage for FSM.
+2026-10-17T01:44:28.474698842Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:44:28.474704248Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:44:28.474710589Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:44:28.474714760Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:44:28.474719544Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:44:28.474724373Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:44:28.732908322Z [inf]  2026-10-17T01:44:28 | INFO     | bayan.api | - - | [API] Trusted hosts: ['bayan-frontend-two.vercel.app', '*.railway.app']
+2026-10-17T01:44:28.732914331Z [inf]  2026-10-17T01:44:28 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:44:28.732919179Z [inf]  2026-10-17T01:44:28 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:44:28.738892653Z [inf]  2026-10-17T01:44:28 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:44:28.738899962Z [inf]  2026-10-17T01:44:28 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:44:28.765163926Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:44:28.765169118Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:44:28.804764396Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:44:28.806470509Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:44:28.806476149Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:44:28.806481266Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:44:28.847749316Z [inf]  2026-10-17T01:44:28 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:44:28.847755733Z [inf]  2026-10-17T01:44:28 | INFO     | bayan.api | - - | [API] Trusted hosts: ['bayan-frontend-two.vercel.app', '*.railway.app']
+2026-10-17T01:44:28.847759624Z [inf]  2026-10-17T01:44:28 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:44:28.847763447Z [inf]  2026-10-17T01:44:28 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:44:28.847767175Z [inf]  2026-10-17T01:44:28 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:44:28.847770525Z [inf]  2026-10-17T01:44:28 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:44:29.175190335Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:44:29.175203706Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:44:29.175211086Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:44:29.175230710Z [err]  INFO:     Started server process [17]
+2026-10-17T01:44:29.175237730Z [err]  INFO:     Waiting for application startup.
+2026-10-17T01:44:29.175244691Z [inf]  2026-10-17T01:44:28 | INFO     | bayan.api | - - | [API] ── Starting Bayan Library v1.0.0 ──
+2026-10-17T01:44:29.175251993Z [inf]  2026-10-17T01:44:28 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:44:29.175258736Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:44:29.175264856Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:44:29.175271725Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:44:29.175278080Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:44:29.175284770Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:44:29.175528683Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:44:29.175534921Z [inf]  2026-10-17T01:44:28 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:44:29.494977178Z [inf]  2026-10-17T01:44:29 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:44:29.494982109Z [inf]  2026-10-17T01:44:29 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:44:29.494986903Z [inf]  2026-10-17T01:44:29 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:44:29.494991489Z [inf]  2026-10-17T01:44:29 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:44:29.494998698Z [inf]  2026-10-17T01:44:29 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:44:29.495004072Z [inf]  2026-10-17T01:44:29 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:44:29.596778844Z [inf]  2026-10-17T01:44:29 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:44:29.596791600Z [inf]  2026-10-17T01:44:29 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:44:29.596799717Z [inf]  2026-10-17T01:44:29 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:44:29.596806159Z [inf]  2026-10-17T01:44:29 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:44:29.624429747Z [inf]  2026-10-17T01:44:29 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:44:31.212320866Z [inf]  2026-10-17T01:44:30 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:44:31.212327603Z [inf]  2026-10-17T01:44:30 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:44:31.623499068Z [inf]  2026-10-17T01:44:31 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:44:31.703102078Z [inf]  2026-10-17T01:44:31 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:44:33.232044635Z [inf]  2026-10-17T01:44:33 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:44:33.232152240Z [inf]  2026-10-17T01:44:33 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:44:38.356593652Z [inf]  2026-10-17T01:44:38 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:44:38.356598374Z [inf]  2026-10-17T01:44:38 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:44:38.356604224Z [inf]  2026-10-17T01:44:38 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:44:38.936657265Z [inf]  2026-10-17T01:44:38 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:44:38.936665701Z [inf]  2026-10-17T01:44:38 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:44:39.561278414Z [inf]  2026-10-17T01:44:39 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:44:39.561288226Z [inf]  2026-10-17T01:44:39 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
