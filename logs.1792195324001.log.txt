@@ -1,0 +1,1034 @@
+2026-10-16T23:56:27.552995205Z [inf]  
+2026-10-16T23:56:27.552999345Z [inf]  Traceback (most recent call last):
+2026-10-16T23:56:27.553003515Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:56:27.553007265Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:56:27.553010845Z [inf]  TimeoutError
+2026-10-16T23:56:27.553015705Z [inf]  2026-10-16T23:56:27 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:56:27.553020205Z [inf]  future: <Task finished name='Task-1330' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:56:27.553024355Z [inf]  Traceback (most recent call last):
+2026-10-16T23:56:27.553028025Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:56:27.553032015Z [inf]      return fut.result()
+2026-10-16T23:56:27.553036015Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:56:27.553611857Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:56:27.553617517Z [inf]      await fut
+2026-10-16T23:56:27.553622847Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:56:27.553626187Z [inf]  
+2026-10-16T23:56:27.553629567Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:56:27.553632867Z [inf]  
+2026-10-16T23:56:27.553635997Z [inf]  Traceback (most recent call last):
+2026-10-16T23:56:27.553639537Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:56:27.553642737Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:56:27.553647186Z [inf]  TimeoutError
+2026-10-16T23:56:31.770037747Z [inf]  2026-10-16T23:56:31 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.16s.
+2026-10-16T23:56:32.941895766Z [inf]  2026-10-16T23:56:32 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 2.14s.
+2026-10-16T23:56:35.092667393Z [inf]  2026-10-16T23:56:35 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 4.62s.
+2026-10-16T23:56:38.175105618Z [inf]  2026-10-16T23:56:38 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:56:38.175111208Z [inf]  future: <Task finished name='Task-1336' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:56:38.175117068Z [inf]  Traceback (most recent call last):
+2026-10-16T23:56:38.175124017Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:56:38.175130247Z [inf]      return fut.result()
+2026-10-16T23:56:38.175135397Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:56:38.175140917Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:56:38.175146617Z [inf]      await fut
+2026-10-16T23:56:38.175152317Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:56:38.175157817Z [inf]  
+2026-10-16T23:56:38.175163677Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:56:38.175168677Z [inf]  
+2026-10-16T23:56:38.175175117Z [inf]  Traceback (most recent call last):
+2026-10-16T23:56:38.175180477Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:56:38.175185527Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:56:38.175191107Z [inf]  TimeoutError
+2026-10-16T23:56:38.175196746Z [inf]  2026-10-16T23:56:38 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:56:38.175202676Z [inf]  future: <Task finished name='Task-1335' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:56:38.175207066Z [inf]  Traceback (most recent call last):
+2026-10-16T23:56:38.175212106Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:56:38.175217246Z [inf]      return fut.result()
+2026-10-16T23:56:38.175222666Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:56:38.175507402Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:56:38.175513952Z [inf]      await fut
+2026-10-16T23:56:38.175519312Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:56:38.175524642Z [inf]  
+2026-10-16T23:56:38.175530252Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:56:38.175535522Z [inf]  
+2026-10-16T23:56:38.175540892Z [inf]  Traceback (most recent call last):
+2026-10-16T23:56:38.175545742Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:56:38.175550632Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:56:38.175555782Z [inf]  TimeoutError
+2026-10-16T23:56:39.769133712Z [inf]  2026-10-16T23:56:39 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-16T23:56:48.710191621Z [inf]  2026-10-16T23:56:48 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-16T23:56:48.753617354Z [inf]  2026-10-16T23:56:48 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:56:48.753624664Z [inf]  future: <Task finished name='Task-1343' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:56:48.753628714Z [inf]  Traceback (most recent call last):
+2026-10-16T23:56:48.753632514Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:56:48.753635994Z [inf]      return fut.result()
+2026-10-16T23:56:48.753640064Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:56:48.753643814Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:56:48.753647594Z [inf]      await fut
+2026-10-16T23:56:48.753651124Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:56:48.753655544Z [inf]  
+2026-10-16T23:56:48.753659124Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:56:48.753665014Z [inf]  
+2026-10-16T23:56:48.753669324Z [inf]  Traceback (most recent call last):
+2026-10-16T23:56:48.753673544Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:56:48.753679134Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:56:48.753682734Z [inf]  TimeoutError
+2026-10-16T23:56:48.753685634Z [inf]  2026-10-16T23:56:48 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:56:48.753690474Z [inf]  future: <Task finished name='Task-1342' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:56:48.753693763Z [inf]  Traceback (most recent call last):
+2026-10-16T23:56:48.753696863Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:56:48.753702993Z [inf]      return fut.result()
+2026-10-16T23:56:48.753708383Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:56:48.753883321Z [inf]  TimeoutError
+2026-10-16T23:56:48.753907211Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:56:48.753912741Z [inf]      await fut
+2026-10-16T23:56:48.753916421Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:56:48.753919891Z [inf]  
+2026-10-16T23:56:48.753923860Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:56:48.753926950Z [inf]  
+2026-10-16T23:56:48.753929750Z [inf]  Traceback (most recent call last):
+2026-10-16T23:56:48.753932560Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:56:48.753935770Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:08.777724563Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:08.777731143Z [inf]      return fut.result()
+2026-10-16T23:57:08.777735073Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:08.777743623Z [inf]  2026-10-16T23:56:59 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:08.777758733Z [inf]  future: <Task finished name='Task-1350' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:08.777761793Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:08.777764973Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:08.777767913Z [inf]      return fut.result()
+2026-10-16T23:57:08.777770933Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:08.777773733Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:08.777776203Z [inf]      await fut
+2026-10-16T23:57:08.777780113Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:08.777783783Z [inf]  
+2026-10-16T23:57:08.777787083Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:08.777789953Z [inf]  
+2026-10-16T23:57:08.777793343Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:08.777797133Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:08.777800892Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:08.777804432Z [inf]  TimeoutError
+2026-10-16T23:57:08.777808202Z [inf]  2026-10-16T23:56:59 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:08.777812842Z [inf]  future: <Task finished name='Task-1349' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:08.777815812Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:08.778631381Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:08.778642470Z [inf]      await fut
+2026-10-16T23:57:08.778647310Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:08.778653380Z [inf]  
+2026-10-16T23:57:08.778662910Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:08.778668250Z [inf]  
+2026-10-16T23:57:08.778672050Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:08.778676240Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:08.778680370Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:08.778684590Z [inf]  TimeoutError
+2026-10-16T23:57:09.998573639Z [inf]  2026-10-16T23:57:09 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:09.998576889Z [inf]  future: <Task finished name='Task-1355' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:09.998579599Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:09.998582739Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:09.998585499Z [inf]      return fut.result()
+2026-10-16T23:57:09.998588469Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:09.998591069Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:09.998594009Z [inf]      await fut
+2026-10-16T23:57:09.998596599Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:09.998599219Z [inf]  
+2026-10-16T23:57:09.998601839Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:09.998604339Z [inf]  
+2026-10-16T23:57:09.998607269Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:09.998610349Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:09.998613049Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:09.998616099Z [inf]  TimeoutError
+2026-10-16T23:57:09.998618979Z [inf]  2026-10-16T23:57:09 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:09.998621579Z [inf]  future: <Task finished name='Task-1354' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:09.998625249Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:09.998628539Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:09.998631029Z [inf]      return fut.result()
+2026-10-16T23:57:09.998633539Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:09.998933165Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:09.998937525Z [inf]      await fut
+2026-10-16T23:57:09.998941105Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:09.998944705Z [inf]  
+2026-10-16T23:57:09.998948145Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:09.998952134Z [inf]  
+2026-10-16T23:57:09.998955444Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:09.998958654Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:09.998962004Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:09.998965114Z [inf]  TimeoutError
+2026-10-16T23:57:29.930392422Z [inf]      await fut
+2026-10-16T23:57:29.930398362Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:29.930398492Z [inf]  2026-10-16T23:57:20 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:29.930402152Z [inf]  
+2026-10-16T23:57:29.930403842Z [inf]  future: <Task finished name='Task-1362' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:29.930405332Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:29.930408522Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:29.930409202Z [inf]  
+2026-10-16T23:57:29.930413652Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:29.930414052Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:29.930416982Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:29.930419102Z [inf]      return fut.result()
+2026-10-16T23:57:29.930420052Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:29.930423062Z [inf]  TimeoutError
+2026-10-16T23:57:29.930423602Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:29.930425852Z [inf]  2026-10-16T23:57:20 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:29.930428032Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:29.930428532Z [inf]  future: <Task finished name='Task-1361' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:29.930431022Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:29.930435462Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:29.930441992Z [inf]      return fut.result()
+2026-10-16T23:57:29.930444542Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:29.931015993Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:29.931018833Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:29.931021763Z [inf]      await fut
+2026-10-16T23:57:29.931026233Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:29.931027763Z [inf]  TimeoutError
+2026-10-16T23:57:29.931030513Z [inf]  
+2026-10-16T23:57:29.931098622Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:29.931103552Z [inf]  
+2026-10-16T23:57:29.931107382Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:29.931110812Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:31.256359913Z [inf]  2026-10-16T23:57:31 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:31.256360813Z [inf]  TimeoutError
+2026-10-16T23:57:31.256366083Z [inf]  future: <Task finished name='Task-1367' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:31.256367433Z [inf]  2026-10-16T23:57:31 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:31.256370403Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:31.256371233Z [inf]  future: <Task finished name='Task-1366' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:31.256374033Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:31.256375723Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:31.256379113Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:31.256382223Z [inf]      return fut.result()
+2026-10-16T23:57:31.256383023Z [inf]      return fut.result()
+2026-10-16T23:57:31.256386123Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:31.256386653Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:31.256390353Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:31.256394603Z [inf]      await fut
+2026-10-16T23:57:31.256398253Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:31.256401803Z [inf]  
+2026-10-16T23:57:31.256404783Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:31.256408863Z [inf]  
+2026-10-16T23:57:31.256411903Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:31.256415763Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:31.256420192Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:31.256727778Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:31.256730918Z [inf]      await fut
+2026-10-16T23:57:31.256734578Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:31.256737548Z [inf]  
+2026-10-16T23:57:31.256740488Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:31.256743428Z [inf]  
+2026-10-16T23:57:31.256746178Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:31.256748938Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:31.256752608Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:31.256755308Z [inf]  TimeoutError
+2026-10-16T23:57:51.296760323Z [inf]  2026-10-16T23:57:41 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:51.296768273Z [inf]  future: <Task finished name='Task-1372' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:51.296772283Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:51.296775893Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:51.296779073Z [inf]      return fut.result()
+2026-10-16T23:57:51.296782962Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:51.296786652Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:51.296789582Z [inf]      await fut
+2026-10-16T23:57:51.296793632Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:51.296798872Z [inf]  
+2026-10-16T23:57:51.296802252Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:51.296805332Z [inf]  
+2026-10-16T23:57:51.296808332Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:51.296812672Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:51.296816182Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:51.296819452Z [inf]  TimeoutError
+2026-10-16T23:57:51.296822572Z [inf]  2026-10-16T23:57:41 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:51.296826352Z [inf]  future: <Task finished name='Task-1371' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:51.296829982Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:51.296834112Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:51.296837452Z [inf]      return fut.result()
+2026-10-16T23:57:51.296840772Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:51.297099848Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:51.297104258Z [inf]      await fut
+2026-10-16T23:57:51.297108198Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:51.297111108Z [inf]  
+2026-10-16T23:57:51.297114018Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:51.297117268Z [inf]  
+2026-10-16T23:57:51.297119758Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:51.297122118Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:51.297124668Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:51.297129448Z [inf]  TimeoutError
+2026-10-16T23:57:51.297131868Z [inf]  2026-10-16T23:57:44 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 0.96s.
+2026-10-16T23:57:51.297134858Z [inf]  2026-10-16T23:57:45 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.78s.
+2026-10-16T23:57:51.297137478Z [inf]  2026-10-16T23:57:47 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 4.27s.
+2026-10-16T23:57:51.297558572Z [inf]  2026-10-16T23:57:48 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-16T23:57:51.808124058Z [inf]  2026-10-16T23:57:51 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-16T23:57:52.538442958Z [inf]  2026-10-16T23:57:52 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:52.538450008Z [inf]  future: <Task finished name='Task-1379' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:52.538454887Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:52.538458987Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:52.538463767Z [inf]      return fut.result()
+2026-10-16T23:57:52.538467657Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:52.538471887Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:52.538476207Z [inf]      await fut
+2026-10-16T23:57:52.538479897Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:52.538484257Z [inf]  
+2026-10-16T23:57:52.538488547Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:52.538491907Z [inf]  
+2026-10-16T23:57:52.538495607Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:52.538498937Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:52.538502177Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:52.538505597Z [inf]  TimeoutError
+2026-10-16T23:57:52.538509407Z [inf]  2026-10-16T23:57:52 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:57:52.538513087Z [inf]  future: <Task finished name='Task-1378' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:57:52.538516337Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:52.538519617Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:57:52.538523387Z [inf]      return fut.result()
+2026-10-16T23:57:52.538526727Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:57:52.538533976Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:57:52.538539576Z [inf]      await fut
+2026-10-16T23:57:52.538543756Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:57:52.538548706Z [inf]  
+2026-10-16T23:57:52.538553976Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:57:52.538558616Z [inf]  
+2026-10-16T23:57:52.538563096Z [inf]  Traceback (most recent call last):
+2026-10-16T23:57:52.538567456Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:57:52.538575846Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:57:52.538582476Z [inf]  TimeoutError
+2026-10-16T23:58:12.564153716Z [inf]  2026-10-16T23:58:03 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:12.564159586Z [inf]  future: <Task finished name='Task-1386' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:12.564164496Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:12.564168606Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:12.564173786Z [inf]      return fut.result()
+2026-10-16T23:58:12.564177666Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:12.564182366Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:12.564186265Z [inf]      await fut
+2026-10-16T23:58:12.564190865Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:12.564195565Z [inf]  
+2026-10-16T23:58:12.564199215Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:12.564203045Z [inf]  
+2026-10-16T23:58:12.564207205Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:12.564211435Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:12.564215845Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:12.564219575Z [inf]  TimeoutError
+2026-10-16T23:58:12.564223855Z [inf]  2026-10-16T23:58:03 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:12.564227285Z [inf]  future: <Task finished name='Task-1385' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:12.564230865Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:12.564235095Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:12.564241615Z [inf]      return fut.result()
+2026-10-16T23:58:12.564245895Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:12.564981055Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:12.564995935Z [inf]      await fut
+2026-10-16T23:58:12.564999305Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:12.565002925Z [inf]  
+2026-10-16T23:58:12.565006205Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:12.565009424Z [inf]  
+2026-10-16T23:58:12.565013364Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:12.565016484Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:12.565019364Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:12.565026213Z [inf]  TimeoutError
+2026-10-16T23:58:12.565029063Z [inf]  2026-10-16T23:58:06 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 0.82s.
+2026-10-16T23:58:12.565032223Z [inf]  2026-10-16T23:58:07 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 2.09s.
+2026-10-16T23:58:12.565036233Z [inf]  2026-10-16T23:58:09 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 4.55s.
+2026-10-16T23:58:13.801709062Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:13.801728842Z [inf]  2026-10-16T23:58:13 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:13.801733662Z [inf]  future: <Task finished name='Task-1393' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:13.801737882Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:13.801742132Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:13.801747642Z [inf]      return fut.result()
+2026-10-16T23:58:13.801750552Z [inf]  
+2026-10-16T23:58:13.801753581Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:13.801758641Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:13.801764591Z [inf]      await fut
+2026-10-16T23:58:13.801768131Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:13.801770961Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:13.801776551Z [inf]  
+2026-10-16T23:58:13.801781471Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:13.801799751Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:13.801824661Z [inf]  TimeoutError
+2026-10-16T23:58:13.801834100Z [inf]  2026-10-16T23:58:13 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:13.801838880Z [inf]  future: <Task finished name='Task-1392' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:13.801845170Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:13.801848980Z [inf]      return fut.result()
+2026-10-16T23:58:13.801852290Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:13.801856470Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:13.801860760Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:13.801897280Z [inf]      await fut
+2026-10-16T23:58:13.801907189Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:13.801914469Z [inf]  
+2026-10-16T23:58:13.801920039Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:13.801924589Z [inf]  
+2026-10-16T23:58:13.801929219Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:13.801932949Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:13.801937109Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:13.801941269Z [inf]  TimeoutError
+2026-10-16T23:58:14.203724045Z [inf]  2026-10-16T23:58:14 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-16T23:58:34.167882182Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:34.167889031Z [inf]  TimeoutError
+2026-10-16T23:58:34.167893221Z [inf]  2026-10-16T23:58:24 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:34.167896341Z [inf]  future: <Task finished name='Task-1397' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:34.167899681Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:34.167903211Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:34.167903421Z [inf]  2026-10-16T23:58:24 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:34.167905931Z [inf]      return fut.result()
+2026-10-16T23:58:34.167908361Z [inf]  future: <Task finished name='Task-1398' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:34.167908861Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:34.167911931Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:34.167915511Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:34.167918831Z [inf]      return fut.result()
+2026-10-16T23:58:34.167921871Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:34.167923291Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:34.167925231Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:34.167926831Z [inf]      await fut
+2026-10-16T23:58:34.167928381Z [inf]      await fut
+2026-10-16T23:58:34.167931561Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:34.167932511Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:34.167934991Z [inf]  
+2026-10-16T23:58:34.167935791Z [inf]  
+2026-10-16T23:58:34.167938731Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:34.167938811Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:34.167941901Z [inf]  
+2026-10-16T23:58:34.167942221Z [inf]  
+2026-10-16T23:58:34.167944851Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:34.167947291Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:34.167948211Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:34.167951051Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:34.167951131Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:34.167954271Z [inf]  TimeoutError
+2026-10-16T23:58:35.025564378Z [inf]  2026-10-16T23:58:35 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:35.025575488Z [inf]  future: <Task finished name='Task-1403' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:35.025582618Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:35.025589308Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:35.025594548Z [inf]      return fut.result()
+2026-10-16T23:58:35.025601227Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:35.025606747Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:35.025611267Z [inf]      await fut
+2026-10-16T23:58:35.025615957Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:35.025622797Z [inf]  
+2026-10-16T23:58:35.025628827Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:35.025634357Z [inf]  
+2026-10-16T23:58:35.025639517Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:35.025644697Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:35.025651047Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:35.025655937Z [inf]  TimeoutError
+2026-10-16T23:58:35.025660877Z [inf]  2026-10-16T23:58:35 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:35.025665067Z [inf]  future: <Task finished name='Task-1402' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:35.025669077Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:35.025673697Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:35.025678366Z [inf]      return fut.result()
+2026-10-16T23:58:35.025683356Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:35.025688496Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:35.025692726Z [inf]      await fut
+2026-10-16T23:58:35.025699126Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:35.025703996Z [inf]  
+2026-10-16T23:58:35.025709026Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:35.025713836Z [inf]  
+2026-10-16T23:58:35.025719106Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:35.025724606Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:35.025729546Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:35.025734496Z [inf]  TimeoutError
+2026-10-16T23:58:55.021635776Z [inf]  2026-10-16T23:58:45 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:55.021647125Z [inf]  future: <Task finished name='Task-1410' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:55.021654045Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:55.021662385Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:55.021668975Z [inf]      return fut.result()
+2026-10-16T23:58:55.021675315Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:55.021681145Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:55.021686055Z [inf]      await fut
+2026-10-16T23:58:55.021691025Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:55.021697125Z [inf]  
+2026-10-16T23:58:55.021702095Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:55.021707245Z [inf]  
+2026-10-16T23:58:55.021712115Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:55.021717895Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:55.021723174Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:55.021728424Z [inf]  TimeoutError
+2026-10-16T23:58:55.021733394Z [inf]  2026-10-16T23:58:45 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:55.021739384Z [inf]  future: <Task finished name='Task-1409' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:55.021755564Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:55.021761744Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:55.021767734Z [inf]      return fut.result()
+2026-10-16T23:58:55.021774274Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:55.022050210Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:55.022059290Z [inf]      await fut
+2026-10-16T23:58:55.022063780Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:55.022068020Z [inf]  
+2026-10-16T23:58:55.022071840Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:55.022076240Z [inf]  
+2026-10-16T23:58:55.022080580Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:55.022084540Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:55.022088180Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:55.022092280Z [inf]  TimeoutError
+2026-10-16T23:58:55.022098410Z [inf]  2026-10-16T23:58:48 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-16T23:58:55.022102080Z [inf]  2026-10-16T23:58:49 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.18s.
+2026-10-16T23:58:55.022106039Z [inf]  2026-10-16T23:58:50 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.98s.
+2026-10-16T23:58:55.022110889Z [inf]  2026-10-16T23:58:52 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 3.72s.
+2026-10-16T23:58:56.109972723Z [inf]  2026-10-16T23:58:56 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-16T23:58:56.291775311Z [inf]  2026-10-16T23:58:56 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:56.291786080Z [inf]  future: <Task finished name='Task-1415' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:56.291800920Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:56.291806330Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:56.291812450Z [inf]      return fut.result()
+2026-10-16T23:58:56.291816920Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:56.291820490Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:56.291824160Z [inf]      await fut
+2026-10-16T23:58:56.291827860Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:56.291833300Z [inf]  
+2026-10-16T23:58:56.291837480Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:56.291841520Z [inf]  
+2026-10-16T23:58:56.291845840Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:56.291849450Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:56.291853010Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:56.291856440Z [inf]  TimeoutError
+2026-10-16T23:58:56.291859639Z [inf]  2026-10-16T23:58:56 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:58:56.291864099Z [inf]  future: <Task finished name='Task-1414' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:58:56.291867509Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:56.291871489Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:58:56.291874629Z [inf]      return fut.result()
+2026-10-16T23:58:56.291878619Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:58:56.292343553Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:58:56.292349763Z [inf]      await fut
+2026-10-16T23:58:56.292354773Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:58:56.292358713Z [inf]  
+2026-10-16T23:58:56.292362243Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:58:56.292366133Z [inf]  
+2026-10-16T23:58:56.292369493Z [inf]  Traceback (most recent call last):
+2026-10-16T23:58:56.292372823Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:58:56.292376473Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:58:56.292380813Z [inf]  TimeoutError
+2026-10-16T23:59:16.273125278Z [inf]  2026-10-16T23:59:06 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:59:16.273125618Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:59:16.273133888Z [inf]  
+2026-10-16T23:59:16.273134108Z [inf]  future: <Task finished name='Task-1422' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:59:16.273139768Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:16.273139808Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:59:16.273145558Z [inf]  
+2026-10-16T23:59:16.273146178Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:59:16.273151708Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:16.273154178Z [inf]      return fut.result()
+2026-10-16T23:59:16.273158617Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:59:16.273158637Z [inf]  
+2026-10-16T23:59:16.273160077Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:59:16.273163947Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:59:16.273167767Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:59:16.273174577Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:59:16.273174607Z [inf]  TimeoutError
+2026-10-16T23:59:16.273175117Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:59:16.273178917Z [inf]  TimeoutError
+2026-10-16T23:59:16.273182617Z [inf]      await fut
+2026-10-16T23:59:16.273184087Z [inf]  2026-10-16T23:59:06 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:59:16.273188857Z [inf]  future: <Task finished name='Task-1421' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:59:16.273195737Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:16.273197897Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:59:16.273199027Z [inf]  
+2026-10-16T23:59:16.273201107Z [inf]      await fut
+2026-10-16T23:59:16.273205907Z [inf]      return fut.result()
+2026-10-16T23:59:16.273205917Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:16.273213327Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:59:16.273214077Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:59:16.273214937Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:59:16.273220287Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:59:17.600641223Z [inf]  2026-10-16T23:59:17 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:59:17.600646773Z [inf]  future: <Task finished name='Task-1429' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:59:17.600650293Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:17.600654263Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:59:17.600657883Z [inf]      return fut.result()
+2026-10-16T23:59:17.600661023Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:59:17.600663583Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:59:17.600667043Z [inf]      await fut
+2026-10-16T23:59:17.600669873Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:59:17.600673233Z [inf]  
+2026-10-16T23:59:17.600676153Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:59:17.600679753Z [inf]  
+2026-10-16T23:59:17.600684283Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:17.600687493Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:59:17.600690453Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:59:17.600693293Z [inf]  TimeoutError
+2026-10-16T23:59:17.600695833Z [inf]  2026-10-16T23:59:17 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:59:17.600698932Z [inf]  future: <Task finished name='Task-1428' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:59:17.600701832Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:17.600705112Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:59:17.600708862Z [inf]      return fut.result()
+2026-10-16T23:59:17.600712612Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:59:17.600934259Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:59:17.600940219Z [inf]      await fut
+2026-10-16T23:59:17.600944019Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:59:17.600947259Z [inf]  
+2026-10-16T23:59:17.600950169Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:59:17.600953369Z [inf]  
+2026-10-16T23:59:17.600956639Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:17.600959369Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:59:17.600962259Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:59:17.600965059Z [inf]  TimeoutError
+2026-10-16T23:59:21.088498883Z [inf]  2026-10-16T23:59:21 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.16s.
+2026-10-16T23:59:22.259038968Z [inf]  2026-10-16T23:59:22 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 2.16s.
+2026-10-16T23:59:24.548706119Z [inf]  2026-10-16T23:59:24 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 3.88s.
+2026-10-16T23:59:28.247725135Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:59:28.247731625Z [inf]  2026-10-16T23:59:28 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:59:28.247733835Z [inf]      await fut
+2026-10-16T23:59:28.247743595Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:59:28.247743895Z [inf]  future: <Task finished name='Task-1434' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:59:28.247749755Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:28.247754015Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:59:28.247758795Z [inf]      return fut.result()
+2026-10-16T23:59:28.247765125Z [inf]  
+2026-10-16T23:59:28.247767265Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:59:28.247774275Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:59:28.247775275Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:59:28.247783165Z [inf]  
+2026-10-16T23:59:28.247783985Z [inf]      await fut
+2026-10-16T23:59:28.247791254Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:28.247792014Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:59:28.247799524Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:59:28.247799834Z [inf]  
+2026-10-16T23:59:28.247807254Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:59:28.247807564Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:59:28.247815634Z [inf]  
+2026-10-16T23:59:28.247815934Z [inf]  TimeoutError
+2026-10-16T23:59:28.247822654Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:28.247826564Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:59:28.247829974Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:59:28.247833544Z [inf]  TimeoutError
+2026-10-16T23:59:28.247836844Z [inf]  2026-10-16T23:59:28 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:59:28.247840394Z [inf]  future: <Task finished name='Task-1433' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:59:28.247843174Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:28.247849134Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:59:28.247852204Z [inf]      return fut.result()
+2026-10-16T23:59:28.247856054Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:59:28.283299926Z [inf]  2026-10-16T23:59:28 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-16T23:59:48.258222100Z [inf]  
+2026-10-16T23:59:48.258230339Z [inf]  2026-10-16T23:59:38 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:59:48.258231099Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:48.258238049Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:59:48.258241879Z [inf]  future: <Task finished name='Task-1439' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:59:48.258245009Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:59:48.258249729Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:48.258252439Z [inf]  TimeoutError
+2026-10-16T23:59:48.258259339Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:59:48.258260349Z [inf]  2026-10-16T23:59:38 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:59:48.258267929Z [inf]      return fut.result()
+2026-10-16T23:59:48.258268089Z [inf]  future: <Task finished name='Task-1438' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:59:48.258276379Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:48.258276589Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:59:48.258284389Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:59:48.258284799Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:59:48.258292329Z [inf]      return fut.result()
+2026-10-16T23:59:48.258292639Z [inf]      await fut
+2026-10-16T23:59:48.258300039Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:59:48.258301509Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:59:48.258306338Z [inf]  
+2026-10-16T23:59:48.258311388Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:59:48.258385467Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:59:48.258398407Z [inf]      await fut
+2026-10-16T23:59:48.258405337Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:59:48.258413727Z [inf]  
+2026-10-16T23:59:48.258419157Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:59:48.258424427Z [inf]  
+2026-10-16T23:59:48.258431257Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:48.258435387Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:59:48.258439657Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:59:48.258444627Z [inf]  TimeoutError
+2026-10-16T23:59:48.676577070Z [inf]  2026-10-16T23:59:48 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-16T23:59:49.654243588Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:59:49.654243598Z [inf]  2026-10-16T23:59:49 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:59:49.654244468Z [inf]      return fut.result()
+2026-10-16T23:59:49.654253718Z [inf]  
+2026-10-16T23:59:49.654257018Z [inf]  future: <Task finished name='Task-1446' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:59:49.654257908Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:59:49.654261708Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:59:49.654265058Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:49.654267408Z [inf]  
+2026-10-16T23:59:49.654270698Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:59:49.654272528Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:49.654276218Z [inf]      return fut.result()
+2026-10-16T23:59:49.654277188Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-16T23:59:49.654281818Z [inf]             ^^^^^^^^^^^^
+2026-10-16T23:59:49.654282558Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:59:49.654286838Z [inf]  TimeoutError
+2026-10-16T23:59:49.654286948Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:59:49.654291088Z [inf]  2026-10-16T23:59:49 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-16T23:59:49.654292258Z [inf]      await fut
+2026-10-16T23:59:49.654295128Z [inf]  future: <Task finished name='Task-1445' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-16T23:59:49.654299737Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:49.654304897Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-16T23:59:49.654353167Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-16T23:59:49.654357647Z [inf]  TimeoutError
+2026-10-16T23:59:49.654390346Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-16T23:59:49.654394656Z [inf]      await fut
+2026-10-16T23:59:49.654398876Z [inf]  asyncio.exceptions.CancelledError
+2026-10-16T23:59:49.654402656Z [inf]  
+2026-10-16T23:59:49.654407116Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-16T23:59:49.654412586Z [inf]  
+2026-10-16T23:59:49.654416866Z [inf]  Traceback (most recent call last):
+2026-10-16T23:59:49.654420486Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:09.655310533Z [inf]  2026-10-17T00:00:00 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:09.655315653Z [inf]  future: <Task finished name='Task-1453' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:09.655320053Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:09.655329133Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:09.655334623Z [inf]      return fut.result()
+2026-10-17T00:00:09.655339193Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:09.655346773Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:09.655351033Z [inf]      await fut
+2026-10-17T00:00:09.655355273Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:09.655359853Z [inf]  
+2026-10-17T00:00:09.655363913Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:09.655367873Z [inf]  
+2026-10-17T00:00:09.655375343Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:09.655379123Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:09.655382643Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:09.655385792Z [inf]  TimeoutError
+2026-10-17T00:00:09.655389932Z [inf]  2026-10-17T00:00:00 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:09.655396972Z [inf]  future: <Task finished name='Task-1452' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:09.655400672Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:09.655404162Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:09.655407592Z [inf]      return fut.result()
+2026-10-17T00:00:09.655411232Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:09.655622619Z [inf]  TimeoutError
+2026-10-17T00:00:09.655627739Z [inf]  2026-10-17T00:00:03 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 0.88s.
+2026-10-17T00:00:09.655634319Z [inf]  2026-10-17T00:00:04 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 2.07s.
+2026-10-17T00:00:09.655641849Z [inf]  2026-10-17T00:00:06 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 3.76s.
+2026-10-17T00:00:09.655642479Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:09.655652299Z [inf]      await fut
+2026-10-17T00:00:09.655656879Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:09.655661749Z [inf]  
+2026-10-17T00:00:09.655666639Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:09.655673199Z [inf]  
+2026-10-17T00:00:09.655678639Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:09.655683259Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:09.655688329Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:10.012221433Z [inf]  2026-10-17T00:00:10 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-17T00:00:10.931145346Z [inf]  2026-10-17T00:00:10 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:10.931150886Z [inf]  future: <Task finished name='Task-1458' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:10.931154856Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:10.931159186Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:10.931163586Z [inf]      return fut.result()
+2026-10-17T00:00:10.931167496Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:10.931171666Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:10.931175426Z [inf]      await fut
+2026-10-17T00:00:10.931181416Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:10.931186046Z [inf]  
+2026-10-17T00:00:10.931190066Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:10.931194036Z [inf]  
+2026-10-17T00:00:10.931197846Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:10.931201366Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:10.931205156Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:10.931209256Z [inf]  TimeoutError
+2026-10-17T00:00:10.931213855Z [inf]  2026-10-17T00:00:10 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:10.931219525Z [inf]  future: <Task finished name='Task-1457' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:10.931223945Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:10.931229325Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:10.931233005Z [inf]      return fut.result()
+2026-10-17T00:00:10.931236805Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:10.931416633Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:10.931429403Z [inf]      await fut
+2026-10-17T00:00:10.931435843Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:10.931442673Z [inf]  
+2026-10-17T00:00:10.931449522Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:10.931455122Z [inf]  
+2026-10-17T00:00:10.931460282Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:10.931465522Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:10.931470532Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:10.931475792Z [inf]  TimeoutError
+2026-10-17T00:00:15.016635200Z [inf]  2026-10-17T00:00:15 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.20s.
+2026-10-17T00:00:16.326864511Z [inf]  2026-10-17T00:00:16 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 2.29s.
+2026-10-17T00:00:18.524910925Z [inf]  2026-10-17T00:00:18 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 3.67s.
+2026-10-17T00:00:21.562598955Z [inf]  2026-10-17T00:00:21 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:21.562609725Z [inf]  future: <Task finished name='Task-1465' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:21.562618635Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:21.562623025Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:21.562627205Z [inf]      return fut.result()
+2026-10-17T00:00:21.562631655Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:21.562636075Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:21.562641444Z [inf]      await fut
+2026-10-17T00:00:21.562645364Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:21.562651364Z [inf]  
+2026-10-17T00:00:21.562655274Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:21.562659244Z [inf]  
+2026-10-17T00:00:21.562663254Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:21.562667294Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:21.562670894Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:21.562675024Z [inf]  TimeoutError
+2026-10-17T00:00:21.562679924Z [inf]  2026-10-17T00:00:21 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:21.562684184Z [inf]  future: <Task finished name='Task-1464' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:21.562687904Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:21.562691454Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:21.562695784Z [inf]      return fut.result()
+2026-10-17T00:00:21.562699414Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:21.563223866Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:21.563228966Z [inf]      await fut
+2026-10-17T00:00:21.563233326Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:21.563237086Z [inf]  
+2026-10-17T00:00:21.563241426Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:21.563244306Z [inf]  
+2026-10-17T00:00:21.563247685Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:21.563250135Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:21.563253145Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:21.563256025Z [inf]  TimeoutError
+2026-10-17T00:00:22.179293513Z [inf]  2026-10-17T00:00:22 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-17T00:00:27.184523108Z [inf]  2026-10-17T00:00:27 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.13s.
+2026-10-17T00:00:28.312115402Z [inf]  2026-10-17T00:00:28 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 2.12s.
+2026-10-17T00:00:30.449886433Z [inf]  2026-10-17T00:00:30 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 4.02s.
+2026-10-17T00:00:32.180787477Z [inf]  2026-10-17T00:00:32 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:32.180794767Z [inf]  future: <Task finished name='Task-1470' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:32.180798887Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:32.180801847Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:32.180805187Z [inf]      return fut.result()
+2026-10-17T00:00:32.180808887Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:32.180812407Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:32.180815357Z [inf]      await fut
+2026-10-17T00:00:32.180818637Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:32.180821737Z [inf]  
+2026-10-17T00:00:32.180825617Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:32.180828467Z [inf]  
+2026-10-17T00:00:32.180831367Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:32.180834527Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:32.180838297Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:32.180842746Z [inf]  TimeoutError
+2026-10-17T00:00:32.180846536Z [inf]  2026-10-17T00:00:32 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:32.180851126Z [inf]  future: <Task finished name='Task-1469' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:32.180856196Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:32.180859796Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:32.180865126Z [inf]      return fut.result()
+2026-10-17T00:00:32.180868516Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:32.181045984Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:32.181058434Z [inf]      await fut
+2026-10-17T00:00:32.181064664Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:32.181068933Z [inf]  
+2026-10-17T00:00:32.181073443Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:32.181078323Z [inf]  
+2026-10-17T00:00:32.181082413Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:32.181086823Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:32.181090653Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:32.181094573Z [inf]  TimeoutError
+2026-10-17T00:00:34.459485059Z [inf]  2026-10-17T00:00:34 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-17T00:00:36.608430502Z [inf]  INFO:     100.64.0.1:29770 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T00:00:42.825368979Z [inf]  2026-10-17T00:00:42 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:42.825380329Z [inf]  future: <Task finished name='Task-1475' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:42.825388249Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:42.825394409Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:42.825399899Z [inf]      return fut.result()
+2026-10-17T00:00:42.825407449Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:42.825413329Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:42.825418748Z [inf]      await fut
+2026-10-17T00:00:42.825424208Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:42.825429598Z [inf]  
+2026-10-17T00:00:42.825435218Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:42.825440128Z [inf]  
+2026-10-17T00:00:42.825445748Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:42.825450938Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:42.825456318Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:42.825461758Z [inf]  TimeoutError
+2026-10-17T00:00:42.825466988Z [inf]  2026-10-17T00:00:42 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:42.825473038Z [inf]  future: <Task finished name='Task-1474' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:42.825477978Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:42.825483308Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:42.825488678Z [inf]      return fut.result()
+2026-10-17T00:00:42.825499277Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:42.825645836Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:42.825651495Z [inf]      await fut
+2026-10-17T00:00:42.825655275Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:42.825659835Z [inf]  
+2026-10-17T00:00:42.825663925Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:42.825667275Z [inf]  
+2026-10-17T00:00:42.825670665Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:42.825673885Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:42.825677155Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:42.825680495Z [inf]  TimeoutError
+2026-10-17T00:00:48.719618990Z [inf]  2026-10-17T00:00:48 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T00:00:53.512697921Z [inf]  2026-10-17T00:00:53 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:53.512703751Z [inf]  future: <Task finished name='Task-1482' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:53.512707421Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:53.512710631Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:53.512714071Z [inf]      return fut.result()
+2026-10-17T00:00:53.512718171Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:53.512721981Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:53.512725721Z [inf]      await fut
+2026-10-17T00:00:53.512729511Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:53.512732631Z [inf]  
+2026-10-17T00:00:53.512736180Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:53.512739400Z [inf]  
+2026-10-17T00:00:53.512742820Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:53.512750270Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:53.512754480Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:53.512757610Z [inf]  TimeoutError
+2026-10-17T00:00:53.512760880Z [inf]  2026-10-17T00:00:53 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:00:53.512769960Z [inf]  future: <Task finished name='Task-1481' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:00:53.512773600Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:53.512776910Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:00:53.512780040Z [inf]      return fut.result()
+2026-10-17T00:00:53.512783030Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:00:53.513126315Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:00:53.513130935Z [inf]      await fut
+2026-10-17T00:00:53.513134745Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:00:53.513137695Z [inf]  
+2026-10-17T00:00:53.513140595Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:00:53.513144055Z [inf]  
+2026-10-17T00:00:53.513147175Z [inf]  Traceback (most recent call last):
+2026-10-17T00:00:53.513150045Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:00:53.513153005Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:00:53.513155545Z [inf]  TimeoutError
+2026-10-17T00:00:59.157155506Z [inf]  INFO:     100.64.0.2:14456 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T00:00:59.267335521Z [inf]  INFO:     100.64.0.3:61336 - "OPTIONS /api/v1/auth/google HTTP/1.1" 400 Bad Request
+2026-10-17T00:01:04.134120246Z [inf]  
+2026-10-17T00:01:04.134125665Z [inf]  2026-10-17T00:01:04 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:01:04.134126965Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:01:04.134129415Z [inf]  future: <Task finished name='Task-1489' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:01:04.134130755Z [inf]  
+2026-10-17T00:01:04.134133145Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:04.134133895Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:04.134136325Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:01:04.134136765Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:01:04.134139145Z [inf]      return fut.result()
+2026-10-17T00:01:04.134140725Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:01:04.134142095Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:01:04.134144295Z [inf]  TimeoutError
+2026-10-17T00:01:04.134145655Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:01:04.134148585Z [inf]  2026-10-17T00:01:04 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:01:04.134148895Z [inf]      await fut
+2026-10-17T00:01:04.134152375Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:01:04.134153605Z [inf]  future: <Task finished name='Task-1488' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:01:04.134156605Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:04.134159835Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:01:04.134162865Z [inf]      return fut.result()
+2026-10-17T00:01:04.134165625Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:01:04.134396642Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:01:04.134408662Z [inf]      await fut
+2026-10-17T00:01:04.134416572Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:01:04.134421182Z [inf]  
+2026-10-17T00:01:04.134424692Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:01:04.134428941Z [inf]  
+2026-10-17T00:01:04.134433131Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:04.134437011Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:01:04.134444971Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:01:04.134449151Z [inf]  TimeoutError
+2026-10-17T00:01:08.428617413Z [inf]  INFO:     100.64.0.4:51144 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T00:01:08.428620233Z [inf]  INFO:     100.64.0.5:25708 - "OPTIONS /api/v1/auth/google HTTP/1.1" 400 Bad Request
+2026-10-17T00:01:09.458011416Z [inf]  2026-10-17T00:01:09 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 0.82s.
+2026-10-17T00:01:10.278380334Z [inf]  2026-10-17T00:01:10 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.67s.
+2026-10-17T00:01:12.009768891Z [inf]  2026-10-17T00:01:11 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 3.71s.
+2026-10-17T00:01:14.774394331Z [inf]  2026-10-17T00:01:14 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:01:14.774399291Z [inf]  future: <Task finished name='Task-1494' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:01:14.774403321Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:14.774408330Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:01:14.774412690Z [inf]      return fut.result()
+2026-10-17T00:01:14.774417280Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:01:14.774421160Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:01:14.774425460Z [inf]      await fut
+2026-10-17T00:01:14.774429560Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:01:14.774433740Z [inf]  
+2026-10-17T00:01:14.774437950Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:01:14.774441500Z [inf]  
+2026-10-17T00:01:14.774445600Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:14.774449390Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:01:14.774452670Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:01:14.774456310Z [inf]  TimeoutError
+2026-10-17T00:01:14.774459670Z [inf]  2026-10-17T00:01:14 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:01:14.774463710Z [inf]  future: <Task finished name='Task-1493' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:01:14.774467080Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:14.774469820Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:01:14.774473080Z [inf]      return fut.result()
+2026-10-17T00:01:14.774476370Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:01:14.774712056Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:14.774717746Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:01:14.774721526Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:01:14.774724666Z [inf]  TimeoutError
+2026-10-17T00:01:14.774751926Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:01:14.774758706Z [inf]      await fut
+2026-10-17T00:01:14.774763046Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:01:14.774766976Z [inf]  
+2026-10-17T00:01:14.774769886Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:01:14.774773906Z [inf]  
+2026-10-17T00:01:15.105043227Z [inf]  INFO:     100.64.0.2:17048 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T00:01:15.239947290Z [inf]  INFO:     100.64.0.6:45818 - "OPTIONS /api/v1/auth/google HTTP/1.1" 400 Bad Request
+2026-10-17T00:01:15.693772246Z [inf]  2026-10-17T00:01:15 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
+2026-10-17T00:01:25.473762244Z [inf]  2026-10-17T00:01:25 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:01:25.473764644Z [inf]  future: <Task finished name='Task-1501' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:01:25.473767024Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:25.473769714Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:01:25.473772714Z [inf]      return fut.result()
+2026-10-17T00:01:25.473775154Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:01:25.473777784Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:01:25.473780134Z [inf]      await fut
+2026-10-17T00:01:25.473783294Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:01:25.473785754Z [inf]  
+2026-10-17T00:01:25.473789774Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:01:25.473792134Z [inf]  
+2026-10-17T00:01:25.473794444Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:25.473797154Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:01:25.473799974Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:01:25.473802934Z [inf]  TimeoutError
+2026-10-17T00:01:25.473805644Z [inf]  2026-10-17T00:01:25 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:01:25.473808644Z [inf]  future: <Task finished name='Task-1500' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:01:25.473811483Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:25.473814203Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:01:25.473817253Z [inf]      return fut.result()
+2026-10-17T00:01:25.473819803Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:01:25.474943188Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:01:25.474945628Z [inf]      await fut
+2026-10-17T00:01:25.474948448Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:01:25.474951528Z [inf]  
+2026-10-17T00:01:25.474954488Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:01:25.474956717Z [inf]  
+2026-10-17T00:01:25.474958987Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:25.474961677Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:01:25.474964597Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:01:25.474967317Z [inf]  TimeoutError
+2026-10-17T00:01:45.378015939Z [inf]  2026-10-17T00:01:35 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:01:45.378034928Z [inf]  future: <Task finished name='Task-1506' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:01:45.378039848Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:45.378044568Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:01:45.378048728Z [inf]      return fut.result()
+2026-10-17T00:01:45.378052748Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:01:45.378058118Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:01:45.378063778Z [inf]      await fut
+2026-10-17T00:01:45.378067678Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:01:45.378072068Z [inf]  
+2026-10-17T00:01:45.378076288Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:01:45.378080148Z [inf]  
+2026-10-17T00:01:45.378084178Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:45.378087408Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:01:45.378090798Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:01:45.378094788Z [inf]  TimeoutError
+2026-10-17T00:01:45.378098088Z [inf]  2026-10-17T00:01:35 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:01:45.378102508Z [inf]  future: <Task finished name='Task-1505' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:01:45.378106367Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:45.378110177Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:01:45.378113357Z [inf]      return fut.result()
+2026-10-17T00:01:45.378117267Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:01:45.378649860Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:01:45.378658890Z [inf]      await fut
+2026-10-17T00:01:45.378664920Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:01:45.378669080Z [inf]  
+2026-10-17T00:01:45.378672260Z [inf]  2026-10-17T00:01:44 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 4.76s.
+2026-10-17T00:01:45.378674510Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:01:45.378679740Z [inf]  
+2026-10-17T00:01:45.378683070Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:45.378686240Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:01:45.378689260Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:01:45.378693700Z [inf]  TimeoutError
+2026-10-17T00:01:45.378697120Z [inf]  2026-10-17T00:01:40 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 1.02s.
+2026-10-17T00:01:45.378700010Z [inf]  2026-10-17T00:01:41 | WARNING  | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Transient error HTTPConnectionPool(host='localhost', port=4318): Max retries exceeded with url: /v1/traces (Caused by NewConnectionError("HTTPConnection(host='localhost', port=4318): Failed to establish a new connection: [Errno 111] Connection refused")) encountered while exporting span batch, retrying in 2.34s.
+2026-10-17T00:01:46.625129334Z [inf]  2026-10-17T00:01:46 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:01:46.625144124Z [inf]  future: <Task finished name='Task-1511' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:01:46.625156804Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:46.625162714Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:01:46.625169804Z [inf]      return fut.result()
+2026-10-17T00:01:46.625176143Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:01:46.625182363Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:01:46.625188513Z [inf]      await fut
+2026-10-17T00:01:46.625194663Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:01:46.625201333Z [inf]  
+2026-10-17T00:01:46.625206573Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:01:46.625212433Z [inf]  
+2026-10-17T00:01:46.625218023Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:46.625223673Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:01:46.625230453Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:01:46.625236403Z [inf]  TimeoutError
+2026-10-17T00:01:46.625241913Z [inf]  2026-10-17T00:01:46 | ERROR    | asyncio | - - | Task exception was never retrieved
+2026-10-17T00:01:46.625247833Z [inf]  future: <Task finished name='Task-1510' coro=<wait_for() done, defined at /usr/local/lib/python3.11/asyncio/tasks.py:436> exception=TimeoutError()>
+2026-10-17T00:01:46.625253652Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:46.625260152Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 500, in wait_for
+2026-10-17T00:01:46.625265872Z [inf]      return fut.result()
+2026-10-17T00:01:46.625271402Z [inf]             ^^^^^^^^^^^^
+2026-10-17T00:01:46.625343971Z [inf]    File "/usr/local/lib/python3.11/asyncio/locks.py", line 213, in wait
+2026-10-17T00:01:46.625349261Z [inf]      await fut
+2026-10-17T00:01:46.625352841Z [inf]  asyncio.exceptions.CancelledError
+2026-10-17T00:01:46.625356021Z [inf]  
+2026-10-17T00:01:46.625359481Z [inf]  The above exception was the direct cause of the following exception:
+2026-10-17T00:01:46.625362421Z [inf]  
+2026-10-17T00:01:46.625367191Z [inf]  Traceback (most recent call last):
+2026-10-17T00:01:46.625369941Z [inf]    File "/usr/local/lib/python3.11/asyncio/tasks.py", line 502, in wait_for
+2026-10-17T00:01:46.625373511Z [inf]      raise exceptions.TimeoutError() from exc
+2026-10-17T00:01:46.625376251Z [inf]  TimeoutError
+2026-10-17T00:01:48.665571327Z [inf]  2026-10-17T00:01:48 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T00:01:48.800950004Z [inf]  2026-10-17T00:01:48 | ERROR    | opentelemetry.exporter.otlp.proto.http.trace_exporter | - - | Failed to export span batch due to timeout, max retries or shutdown.
