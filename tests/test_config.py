@@ -557,6 +557,29 @@ class TestSettings:
         s = Settings(RAILWAY_FRONTEND_URL="https://front.example.com")
         assert s.cors_origins == ["https://explicit.example.com"]
 
+    def _clear_trusted_env(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.delenv("TRUSTED_HOSTS", raising=False)
+
+    def test_trusted_hosts_comma_separated_env_is_accepted(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Regression: a plain comma-separated TRUSTED_HOSTS must not crash startup."""
+        self._clear_trusted_env(monkeypatch)
+        monkeypatch.setenv("TRUSTED_HOSTS", "api.example.com, *.example.com")
+        s = Settings()
+        assert s.TRUSTED_HOSTS == ["api.example.com", "*.example.com"]
+        assert s.trusted_hosts == ["api.example.com", "*.example.com"]
+
+    def test_trusted_hosts_json_form_still_accepted(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self._clear_trusted_env(monkeypatch)
+        monkeypatch.setenv("TRUSTED_HOSTS", '["api.example.com"]')
+        assert Settings().TRUSTED_HOSTS == ["api.example.com"]
+
+    def test_trusted_hosts_empty_string_falls_back_to_derived(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self._clear_trusted_env(monkeypatch)
+        monkeypatch.setenv("TRUSTED_HOSTS", "")
+        s = Settings(ENVIRONMENT="production")
+        assert s.TRUSTED_HOSTS == []
+        assert "*.railway.app" in s.trusted_hosts
+
     def _env(self, monkeypatch: pytest.MonkeyPatch, **extra: str) -> None:
         required = {
             "BOT_TOKEN": "test:bot",

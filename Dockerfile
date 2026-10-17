@@ -21,10 +21,21 @@ RUN addgroup --system --gid 1001 bayan && \
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y \
+# pg_dump refuses to dump a server whose major version is newer than the
+# client ("aborting because of server version mismatch").  Debian's default
+# ``postgresql-client`` is PostgreSQL 17, but Neon now runs 18.x, so pull the
+# matching client from the official PGDG apt repository.
+RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
-    postgresql-client \
+    gnupg \
+    && install -d /usr/share/postgresql-common/pgdg \
+    && curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc \
+        -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+    && echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(. /etc/os-release && echo "$VERSION_CODENAME")-pgdg main" \
+        > /etc/apt/sources.list.d/pgdg.list \
+    && apt-get update && apt-get install -y --no-install-recommends \
+    postgresql-client-18 \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /app/data/backups && chown -R bayan:bayan /app/data
 

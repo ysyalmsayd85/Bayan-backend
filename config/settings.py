@@ -348,7 +348,11 @@ class Settings(BaseSettings):
         return origins
 
     # ── Trusted Hosts (R9) ───────────────────────────────────
-    TRUSTED_HOSTS: list[str] = Field(
+    # ``NoDecode`` mirrors ``CORS_ORIGINS``: the documented comma-separated
+    # form (``TRUSTED_HOSTS=api.example.com,*.example.com``) must be accepted,
+    # otherwise pydantic-settings JSON-decodes the value and crashes startup
+    # with a SettingsError — taking the whole API down in a restart loop.
+    TRUSTED_HOSTS: Annotated[list[str], NoDecode] = Field(
         default_factory=list,
         description=(
             "Comma-separated list of allowed HTTP ``Host`` header values backed "
@@ -361,6 +365,18 @@ class Settings(BaseSettings):
             "explicitly here in production."
         ),
     )
+
+    @field_validator("TRUSTED_HOSTS", mode="before")
+    @classmethod
+    def trusted_hosts_parse(cls, v: object) -> object:
+        if isinstance(v, str):
+            raw = v.strip()
+            if not raw:
+                return []
+            if raw.startswith("["):
+                return json.loads(raw)
+            return [host.strip() for host in raw.split(",") if host.strip()]
+        return v
 
     @property
     def trusted_hosts(self) -> list[str]:
