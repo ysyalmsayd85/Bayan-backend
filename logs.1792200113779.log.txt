@@ -1,0 +1,1114 @@
+2026-10-17T01:08:44.904533355Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:08:44.904534125Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:08:44.904538164Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:08:44.904544344Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:08:44.904545254Z [err]  
+2026-10-17T01:08:44.904550504Z [err]  Traceback (most recent call last):
+2026-10-17T01:08:44.904554844Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:08:44.904558904Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:08:44.904570084Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:08:44.904573724Z [err]      _settings = get_settings()
+2026-10-17T01:08:44.904578474Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:08:44.904584473Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:08:44.904588473Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:08:44.904593153Z [err]             ^^^^^^^^^^
+2026-10-17T01:08:44.904597073Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:08:44.904600963Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:08:44.904605593Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:08:44.904609813Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:08:44.904613463Z [err]      source_state = source()
+2026-10-17T01:08:44.904617123Z [err]                     ^^^^^^^^
+2026-10-17T01:08:44.904620783Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:08:44.973330704Z [inf]  [start] Running database migrations...
+2026-10-17T01:08:47.039110739Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:08:47.039114849Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:08:47.559486728Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:08:48.081980751Z [inf]  [start] Migrations complete.
+2026-10-17T01:08:48.081986721Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:08:48.081992351Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:08:48.081995991Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:08:48.081999601Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:08:49.119406126Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:08:49.119416896Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:08:49.119422586Z [err]  Traceback (most recent call last):
+2026-10-17T01:08:49.119424766Z [err]      _settings = get_settings()
+2026-10-17T01:08:49.119429296Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:08:49.119431366Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:08:49.119435856Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:08:49.119439736Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:08:49.119441516Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:08:49.119446445Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:08:49.119448835Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:08:49.119455095Z [err]             ^^^^^^^^^^
+2026-10-17T01:08:49.119455405Z [err]      raise e
+2026-10-17T01:08:49.119462455Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:08:49.119463965Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:08:49.119467505Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:08:49.119471635Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:08:49.119474985Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:08:49.119480775Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:08:49.119481405Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:08:49.119486065Z [err]      return json.loads(value)
+2026-10-17T01:08:49.119488805Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:08:49.119491854Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:08:49.119495514Z [err]      source_state = source()
+2026-10-17T01:08:49.119498004Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:08:49.119502144Z [err]                     ^^^^^^^^
+2026-10-17T01:08:49.119504504Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:08:49.119509194Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:08:49.119511364Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:08:49.119517294Z [err]      raise SettingsError(
+2026-10-17T01:08:49.119518144Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:08:49.119524364Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:08:49.119524514Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:08:49.119531544Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:08:49.119532274Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:08:49.119535944Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:08:49.119538633Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:08:49.119542193Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:08:49.119544993Z [err]  
+2026-10-17T01:08:49.119547513Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:08:49.119550293Z [err]  
+2026-10-17T01:08:49.119552983Z [err]  Traceback (most recent call last):
+2026-10-17T01:08:49.119556283Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:10:10.518225736Z [inf]  Starting Container
+2026-10-17T01:10:10.754263862Z [err]   Downloaded psycopg2-binary
+2026-10-17T01:10:10.754267762Z [err]   Downloaded virtualenv
+2026-10-17T01:10:10.771112020Z [err]   Downloaded ruff
+2026-10-17T01:10:10.805153259Z [err]   Downloaded mypy
+2026-10-17T01:10:11.668058937Z [err]        Built bayan-core @ file:///app
+2026-10-17T01:10:11.668068317Z [err]  Uninstalled 1 package in 1ms
+2026-10-17T01:10:11.668074647Z [err]  Installed 52 packages in 31ms
+2026-10-17T01:10:14.859427491Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:10:14.859430571Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:10:15.138393894Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:10:15.774114530Z [inf]  [start] Migrations complete.
+2026-10-17T01:10:15.774116970Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:10:15.774119670Z [inf]  [start] API started (PID=68, port=8080, workers=1)
+2026-10-17T01:10:15.774122190Z [inf]  [start] Bot health server started (PID=69, port=8081)
+2026-10-17T01:10:15.774124990Z [inf]  [start] Worker started (PID=70, health port=9090)
+2026-10-17T01:10:17.208953552Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:17.208957312Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:10:17.208959802Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:10:17.208962212Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:17.208964802Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:10:17.208967352Z [err]      raise e
+2026-10-17T01:10:17.208969892Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:10:17.208972702Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:10:17.208975172Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:17.208977502Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:10:17.208979832Z [err]      return json.loads(value)
+2026-10-17T01:10:17.208982012Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:17.208984982Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:10:17.208987352Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:10:17.208989611Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:17.208991951Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:10:17.208994271Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:10:17.208996411Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:17.208999101Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:10:17.209001381Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:10:17.209003561Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:10:17.209005911Z [err]  
+2026-10-17T01:10:17.209008011Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:10:17.209010291Z [err]  
+2026-10-17T01:10:17.209014121Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:17.209016311Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:10:17.209018461Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:10:17.209020781Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:10:17.209023401Z [err]      _settings = get_settings()
+2026-10-17T01:10:17.209025741Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:10:17.209028331Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:10:17.209030431Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:10:17.209032471Z [err]             ^^^^^^^^^^
+2026-10-17T01:10:17.209035161Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:10:17.209037551Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:10:17.209039820Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:17.209042150Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:10:17.209044590Z [err]      source_state = source()
+2026-10-17T01:10:17.209046710Z [err]                     ^^^^^^^^
+2026-10-17T01:10:17.209049180Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:10:17.209051250Z [err]      raise SettingsError(
+2026-10-17T01:10:17.209053450Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:10:17.341747385Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:10:17.860560296Z [inf]  [start] Running database migrations...
+2026-10-17T01:10:19.561741541Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:10:19.561744791Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:10:20.379112109Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:10:20.898573517Z [inf]  [start] Migrations complete.
+2026-10-17T01:10:20.898576897Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:10:20.898580007Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:10:20.898582777Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:10:20.898585337Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:10:21.515281451Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:10:21.515286451Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:10:21.515287651Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:21.515292251Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:10:21.515293361Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:10:21.515298771Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:10:21.515299281Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:10:21.515300051Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:10:21.515303761Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:21.515304341Z [err]  
+2026-10-17T01:10:21.515307121Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:10:21.515310291Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:10:21.515311211Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:10:21.515316091Z [err]             ^^^^^^^^^^
+2026-10-17T01:10:21.515316241Z [err]      raise e
+2026-10-17T01:10:21.515317961Z [err]  
+2026-10-17T01:10:21.515320951Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:10:21.515323721Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:21.515327470Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:10:21.515327670Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:10:21.515331360Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:10:21.515335250Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:21.515337650Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:10:21.515338330Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:10:21.515342050Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:10:21.515342580Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:10:21.515346320Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:21.515348770Z [err]      _settings = get_settings()
+2026-10-17T01:10:21.515348960Z [err]      return json.loads(value)
+2026-10-17T01:10:21.515354680Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:10:21.515354820Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:21.515361560Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:10:21.515362320Z [err]      source_state = source()
+2026-10-17T01:10:21.515369220Z [err]                     ^^^^^^^^
+2026-10-17T01:10:21.515369480Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:10:21.515376759Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:10:21.515376889Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:21.515385139Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:10:21.515385309Z [err]      raise SettingsError(
+2026-10-17T01:10:21.515391269Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:10:21.515393499Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:10:21.515396369Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:21.590330177Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:10:22.115565979Z [inf]  [start] Running database migrations...
+2026-10-17T01:10:23.926142277Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:10:23.926145457Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:10:24.963643336Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:10:25.130766242Z [inf]  [start] Migrations complete.
+2026-10-17T01:10:25.130770662Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:10:25.130773532Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:10:25.130783802Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:10:25.130786452Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:10:25.921194110Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:25.921204299Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:10:25.921212369Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:10:25.921216109Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:25.921220099Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:10:25.921223809Z [err]      raise e
+2026-10-17T01:10:25.921227029Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:10:25.921230489Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:10:25.921233929Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:25.921238379Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:10:25.921242299Z [err]      return json.loads(value)
+2026-10-17T01:10:25.921245959Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:25.921249699Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:10:25.921252998Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:10:25.921256758Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:25.921260258Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:10:25.921265178Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:10:25.921268998Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:25.921272998Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:10:25.921277028Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:10:25.921280978Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:10:25.921284998Z [err]  
+2026-10-17T01:10:25.921289528Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:10:25.921292768Z [err]  
+2026-10-17T01:10:25.921296638Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:25.921300217Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:10:25.921303697Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:10:25.921308857Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:10:25.921312117Z [err]      _settings = get_settings()
+2026-10-17T01:10:25.921315577Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:10:25.921320177Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:10:25.921324037Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:10:25.921327257Z [err]             ^^^^^^^^^^
+2026-10-17T01:10:25.921330937Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:10:25.921334527Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:10:25.921338227Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:25.921342077Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:10:25.921345607Z [err]      source_state = source()
+2026-10-17T01:10:25.921349466Z [err]                     ^^^^^^^^
+2026-10-17T01:10:25.921353946Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:10:25.921357196Z [err]      raise SettingsError(
+2026-10-17T01:10:25.921360526Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:10:25.988822706Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:10:26.384471711Z [inf]  [start] Running database migrations...
+2026-10-17T01:10:28.295386135Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:10:28.295389165Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:10:28.891675087Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:10:29.411233787Z [inf]  [start] Migrations complete.
+2026-10-17T01:10:29.411238127Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:10:29.411243247Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:10:29.411246847Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:10:29.411250597Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:10:30.162145029Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:30.162149559Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:10:30.162153659Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:10:30.162403504Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:30.162414693Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:10:30.162419643Z [err]      raise e
+2026-10-17T01:10:30.162424583Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:10:30.162429063Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:10:30.162433193Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:30.162437183Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:10:30.162441643Z [err]      return json.loads(value)
+2026-10-17T01:10:30.162445333Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:30.162449653Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:10:30.162641879Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:10:30.162659438Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:30.162665358Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:10:30.162669628Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:10:30.162674008Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:30.162677738Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:10:30.162681488Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:10:30.162687758Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:10:30.162692588Z [err]  
+2026-10-17T01:10:30.162696228Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:10:30.162699698Z [err]  
+2026-10-17T01:10:30.162703728Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:30.162707827Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:10:30.162711737Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:10:30.162717247Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:10:30.162721617Z [err]      _settings = get_settings()
+2026-10-17T01:10:30.162725227Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:10:30.162728987Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:10:30.166207477Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:10:30.166216216Z [err]             ^^^^^^^^^^
+2026-10-17T01:10:30.166221196Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:10:30.166225636Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:10:30.166229766Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:30.166235036Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:10:30.166239366Z [err]      source_state = source()
+2026-10-17T01:10:30.166243586Z [err]                     ^^^^^^^^
+2026-10-17T01:10:30.166247486Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:10:30.166252386Z [err]      raise SettingsError(
+2026-10-17T01:10:30.166257176Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:10:30.298815974Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:10:30.701584926Z [inf]  [start] Running database migrations...
+2026-10-17T01:10:32.583547902Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:10:32.583553582Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:10:33.208017303Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:10:33.828328128Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:10:33.828335878Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:10:33.828339778Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:10:33.828365688Z [inf]  [start] Migrations complete.
+2026-10-17T01:10:33.828368948Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:10:34.590354017Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:10:34.590364706Z [err]      _settings = get_settings()
+2026-10-17T01:10:34.590369156Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:10:34.590372966Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:10:34.590377626Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:10:34.590377776Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:34.590382036Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:10:34.590382326Z [err]             ^^^^^^^^^^
+2026-10-17T01:10:34.590386006Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:10:34.590386596Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:10:34.590390706Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:34.590390726Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:10:34.590394566Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:34.590399386Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:10:34.590403796Z [err]      source_state = source()
+2026-10-17T01:10:34.590407096Z [err]                     ^^^^^^^^
+2026-10-17T01:10:34.590409705Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:10:34.590413055Z [err]      raise SettingsError(
+2026-10-17T01:10:34.590418615Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:10:34.590435965Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:10:34.590439635Z [err]      raise e
+2026-10-17T01:10:34.590443135Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:10:34.590446695Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:10:34.590449455Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:34.590453115Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:10:34.590456605Z [err]      return json.loads(value)
+2026-10-17T01:10:34.590460094Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:34.590463084Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:10:34.590468344Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:10:34.590471584Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:34.590474594Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:10:34.590477934Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:10:34.590481124Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:34.590484844Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:10:34.590491934Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:10:34.590495014Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:10:34.590498474Z [err]  
+2026-10-17T01:10:34.590501884Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:10:34.590504674Z [err]  
+2026-10-17T01:10:34.590507603Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:34.590510973Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:10:34.590514803Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:10:34.722717429Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:10:35.143962036Z [inf]  [start] Running database migrations...
+2026-10-17T01:10:37.058762952Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:10:37.058767592Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:10:37.703213719Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:10:38.369231768Z [inf]  [start] Migrations complete.
+2026-10-17T01:10:38.369236878Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:10:38.369240008Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:10:38.369243168Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:10:38.369247318Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:10:39.228009273Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:39.228016063Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:10:39.228020993Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:10:39.228026483Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:39.228031343Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:10:39.228035793Z [err]      raise e
+2026-10-17T01:10:39.228123381Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:10:39.228134921Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:10:39.228139371Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:39.228144260Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:10:39.228149260Z [err]      return json.loads(value)
+2026-10-17T01:10:39.228155490Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:39.228166930Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:10:39.228171810Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:10:39.228176180Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:39.228185440Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:10:39.228189630Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:10:39.228193849Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:39.228197869Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:10:39.228377946Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:10:39.228378196Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:10:39.228384026Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:10:39.228384746Z [err]             ^^^^^^^^^^
+2026-10-17T01:10:39.228387965Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:10:39.228388485Z [err]  
+2026-10-17T01:10:39.228391005Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:10:39.228391985Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:10:39.228393735Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:39.228395355Z [err]  
+2026-10-17T01:10:39.228397175Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:10:39.228398575Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:39.228400425Z [err]      source_state = source()
+2026-10-17T01:10:39.228401445Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:10:39.228403405Z [err]                     ^^^^^^^^
+2026-10-17T01:10:39.228404765Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:10:39.228406935Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:10:39.228408145Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:10:39.228410245Z [err]      raise SettingsError(
+2026-10-17T01:10:39.228411215Z [err]      _settings = get_settings()
+2026-10-17T01:10:39.228413205Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:10:39.228414335Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:10:39.228417525Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:10:39.262194619Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:10:39.781562486Z [inf]  [start] Running database migrations...
+2026-10-17T01:10:41.557090273Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:10:41.557096843Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:10:42.217929438Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:10:42.746334733Z [inf]  [start] Migrations complete.
+2026-10-17T01:10:42.746337373Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:10:42.746340933Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:10:42.746343622Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:10:42.746346062Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:10:43.571045302Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:43.571053412Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:10:43.571061522Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:10:43.571069092Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:43.571075322Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:10:43.571077772Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:10:43.571080912Z [err]      raise e
+2026-10-17T01:10:43.571088621Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:10:43.571095021Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:10:43.571097051Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:43.571107541Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:10:43.571107621Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:10:43.571112321Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:10:43.571119211Z [err]      return json.loads(value)
+2026-10-17T01:10:43.571119481Z [err]  
+2026-10-17T01:10:43.571121581Z [err]             ^^^^^^^^^^
+2026-10-17T01:10:43.571122611Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:43.571124151Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:10:43.571127861Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:10:43.571130611Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:43.571135851Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:43.571142660Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:43.571142850Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:10:43.571146810Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:10:43.571147070Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:10:43.571153470Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:10:43.571154910Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:10:43.571158140Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:10:43.571161120Z [err]      _settings = get_settings()
+2026-10-17T01:10:43.571161430Z [err]  
+2026-10-17T01:10:43.571168650Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:10:43.571169360Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:10:43.571172750Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:10:43.571176640Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:10:43.571176930Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:10:43.571177740Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:43.571185080Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:10:43.571188829Z [err]      raise SettingsError(
+2026-10-17T01:10:43.571192089Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:10:43.571199999Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:10:43.571200189Z [err]                     ^^^^^^^^
+2026-10-17T01:10:43.638603011Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:10:44.164196533Z [inf]  [start] Running database migrations...
+2026-10-17T01:10:46.005835153Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:10:46.005845223Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:10:46.671582641Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:10:47.266463697Z [inf]  [start] Migrations complete.
+2026-10-17T01:10:47.266466697Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:10:47.266470777Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:10:47.266473377Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:10:47.266476287Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:10:48.271212046Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:10:48.271222425Z [err]             ^^^^^^^^^^
+2026-10-17T01:10:48.271227325Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:10:48.271234915Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:10:48.271238455Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:48.271243115Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:10:48.271247295Z [err]      source_state = source()
+2026-10-17T01:10:48.271250755Z [err]                     ^^^^^^^^
+2026-10-17T01:10:48.271256455Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:10:48.271257155Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:48.271264535Z [err]      raise SettingsError(
+2026-10-17T01:10:48.271264844Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:10:48.271272414Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:10:48.271273334Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:10:48.271280494Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:10:48.271280834Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:48.271286004Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:10:48.271290974Z [err]      raise e
+2026-10-17T01:10:48.271296004Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:10:48.271299624Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:10:48.271303334Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:48.271306634Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:10:48.271309964Z [err]      return json.loads(value)
+2026-10-17T01:10:48.271313584Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:48.271317323Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:10:48.271321413Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:10:48.271325223Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:48.271328463Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:10:48.271332073Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:10:48.271335053Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:48.271338343Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:10:48.271341493Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:10:48.271344823Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:10:48.271348293Z [err]  
+2026-10-17T01:10:48.271351303Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:10:48.271354703Z [err]  
+2026-10-17T01:10:48.271357443Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:48.271360303Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:10:48.271363712Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:10:48.271366662Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:10:48.271369332Z [err]      _settings = get_settings()
+2026-10-17T01:10:48.271372732Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:10:48.271376712Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:10:48.604707417Z [inf]  [start] Running database migrations...
+2026-10-17T01:10:50.610039100Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:10:50.610042570Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:10:51.077838146Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:10:51.683105234Z [inf]  [start] Migrations complete.
+2026-10-17T01:10:51.683109894Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:10:51.683113024Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:10:51.683116144Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:10:51.683119344Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:10:52.442598632Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:52.442603091Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:10:52.442608361Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:10:52.442611511Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:52.442613851Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:10:52.442616191Z [err]      raise e
+2026-10-17T01:10:52.442618871Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:10:52.442621341Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:10:52.442623831Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:52.442626311Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:10:52.442628861Z [err]      return json.loads(value)
+2026-10-17T01:10:52.442632041Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:52.442634171Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:10:52.442637041Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:10:52.442640061Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:52.442642251Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:10:52.442657410Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:10:52.442659710Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:52.442665710Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:10:52.442781428Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:10:52.442784868Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:10:52.442787258Z [err]  
+2026-10-17T01:10:52.442789808Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:10:52.442792718Z [err]  
+2026-10-17T01:10:52.442795188Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:52.442797927Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:10:52.442800387Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:10:52.442803147Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:10:52.442805757Z [err]      _settings = get_settings()
+2026-10-17T01:10:52.442808167Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:10:52.442810587Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:10:52.442812717Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:10:52.442814987Z [err]             ^^^^^^^^^^
+2026-10-17T01:10:52.442817497Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:10:52.442819837Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:10:52.442822037Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:52.442824437Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:10:52.442826657Z [err]      source_state = source()
+2026-10-17T01:10:52.442829137Z [err]                     ^^^^^^^^
+2026-10-17T01:10:52.442831797Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:10:52.442834157Z [err]      raise SettingsError(
+2026-10-17T01:10:52.442836187Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:10:52.576981734Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:10:53.101333923Z [inf]  [start] Running database migrations...
+2026-10-17T01:10:54.912042821Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:10:54.912051021Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:10:55.500651157Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:10:56.088802943Z [inf]  [start] Migrations complete.
+2026-10-17T01:10:56.088807673Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:10:56.088810473Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:10:56.088813853Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:10:56.088816943Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:10:56.880192095Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:56.880209474Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:10:56.880215174Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:10:56.880215894Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:10:56.880216094Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:10:56.880219684Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:10:56.880230424Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:56.880231184Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:10:56.880231804Z [err]      raise SettingsError(
+2026-10-17T01:10:56.880232434Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:56.880242324Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:10:56.880243654Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:10:56.880245094Z [err]             ^^^^^^^^^^
+2026-10-17T01:10:56.880246104Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:10:56.880253313Z [err]      return json.loads(value)
+2026-10-17T01:10:56.880257643Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:10:56.880259903Z [err]      raise e
+2026-10-17T01:10:56.880260823Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:56.880266533Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:56.880271673Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:10:56.880271963Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:10:56.880280113Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:10:56.880283483Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:10:56.880286123Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:10:56.880288963Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:10:56.880293673Z [err]      source_state = source()
+2026-10-17T01:10:56.880299403Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:56.880302122Z [err]                     ^^^^^^^^
+2026-10-17T01:10:56.880306022Z [err]  
+2026-10-17T01:10:56.880308282Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:10:56.880313522Z [err]  Traceback (most recent call last):
+2026-10-17T01:10:56.880314982Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:10:56.880320682Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:10:56.880324882Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:10:56.880328092Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:10:56.880330812Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:10:56.880336802Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:10:56.880337612Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:10:56.880344942Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:10:56.880346472Z [err]  
+2026-10-17T01:10:56.880352671Z [err]      _settings = get_settings()
+2026-10-17T01:10:56.880357131Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:10:57.021543456Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:10:57.487120990Z [inf]  [start] Running database migrations...
+2026-10-17T01:10:59.364919171Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:10:59.364922641Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:10:59.924091236Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:11:00.513882379Z [inf]  [start] Migrations complete.
+2026-10-17T01:11:00.513887199Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:11:00.513890299Z [inf]  [start] API started (PID=8, port=8080, workers=1)
+2026-10-17T01:11:00.513892829Z [inf]  [start] Bot health server started (PID=9, port=8081)
+2026-10-17T01:11:00.513895619Z [inf]  [start] Worker started (PID=10, health port=9090)
+2026-10-17T01:11:01.375921260Z [err]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:11:01.375925210Z [err]  Traceback (most recent call last):
+2026-10-17T01:11:01.375927180Z [err]  pydantic_settings.exceptions.SettingsError: error parsing value for field "TRUSTED_HOSTS" from source "EnvSettingsSource"
+2026-10-17T01:11:01.375930740Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 551, in __call__
+2026-10-17T01:11:01.375935100Z [err]  [start] FATAL: API process exited (code=1) — stopping container.
+2026-10-17T01:11:01.375938300Z [err]      field_value = self.prepare_field_value(field_name, field, field_value, value_is_complex)
+2026-10-17T01:11:01.375941730Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 134, in prepare_field_value
+2026-10-17T01:11:01.375952860Z [err]      raise e
+2026-10-17T01:11:01.375953730Z [err]                     ^^^^^^^^
+2026-10-17T01:11:01.375954760Z [err]  Traceback (most recent call last):
+2026-10-17T01:11:01.375957869Z [err]  json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-10-17T01:11:01.375960019Z [err]      return _default_decoder.decode(s)
+2026-10-17T01:11:01.375965089Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/providers/env.py", line 131, in prepare_field_value
+2026-10-17T01:11:01.375966529Z [err]    File "<frozen runpy>", line 198, in _run_module_as_main
+2026-10-17T01:11:01.375966539Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 553, in __call__
+2026-10-17T01:11:01.375978479Z [err]      raise SettingsError(
+2026-10-17T01:11:01.375979189Z [err]             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:11:01.375979339Z [err]    File "<frozen runpy>", line 88, in _run_code
+2026-10-17T01:11:01.375979719Z [err]      value = self.decode_complex_value(field_name, field, value)
+2026-10-17T01:11:01.375980599Z [err]  
+2026-10-17T01:11:01.375996089Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 337, in decode
+2026-10-17T01:11:01.375997229Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 247, in __init__
+2026-10-17T01:11:01.375998239Z [err]    File "/app/entrypoints/api_main.py", line 28, in <module>
+2026-10-17T01:11:01.375999259Z [err]  The above exception was the direct cause of the following exception:
+2026-10-17T01:11:01.376000489Z [err]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:11:01.376009088Z [err]      obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+2026-10-17T01:11:01.376016968Z [err]  
+2026-10-17T01:11:01.376017148Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/sources/base.py", line 194, in decode_complex_value
+2026-10-17T01:11:01.376019908Z [err]      _settings = get_settings()
+2026-10-17T01:11:01.376022788Z [err]      super().__init__(**__pydantic_self__.__class__._settings_build_values(sources, init_kwargs))
+2026-10-17T01:11:01.376024278Z [err]                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:11:01.376030548Z [err]      return json.loads(value)
+2026-10-17T01:11:01.376035438Z [err]                  ^^^^^^^^^^^^^^
+2026-10-17T01:11:01.376036848Z [err]    File "/usr/local/lib/python3.11/json/decoder.py", line 355, in raw_decode
+2026-10-17T01:11:01.376038858Z [err]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:11:01.376044368Z [err]             ^^^^^^^^^^^^^^^^^
+2026-10-17T01:11:01.376048878Z [err]      raise JSONDecodeError("Expecting value", s, err.value) from None
+2026-10-17T01:11:01.376050318Z [err]    File "/app/config/settings.py", line 795, in get_settings
+2026-10-17T01:11:01.376055087Z [err]    File "/app/.venv/lib/python3.11/site-packages/pydantic_settings/main.py", line 470, in _settings_build_values
+2026-10-17T01:11:01.376056097Z [err]    File "/usr/local/lib/python3.11/json/__init__.py", line 346, in loads
+2026-10-17T01:11:01.376060827Z [err]      return Settings()  # type: ignore[call-arg]
+2026-10-17T01:11:01.376065747Z [err]      source_state = source()
+2026-10-17T01:11:01.376068057Z [err]             ^^^^^^^^^^
+2026-10-17T01:14:56.782903446Z [err]   Downloaded psycopg2-binary
+2026-10-17T01:14:56.782907396Z [err]   Downloaded virtualenv
+2026-10-17T01:14:56.847426201Z [inf]  Starting Container
+2026-10-17T01:14:56.863714149Z [err]   Downloaded ruff
+2026-10-17T01:14:56.902129123Z [err]   Downloaded mypy
+2026-10-17T01:14:57.804389760Z [err]        Built bayan-core @ file:///app
+2026-10-17T01:14:57.809194369Z [err]  Uninstalled 1 package in 2ms
+2026-10-17T01:14:57.861275396Z [err]  Installed 52 packages in 51ms
+2026-10-17T01:15:02.270862882Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:15:02.270866782Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:15:02.864554671Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:15:03.665750096Z [inf]  [start] Migrations complete.
+2026-10-17T01:15:03.665756085Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:15:03.665759345Z [inf]  [start] API started (PID=64, port=8080, workers=1)
+2026-10-17T01:15:03.665763425Z [inf]  [start] Bot health server started (PID=65, port=8081)
+2026-10-17T01:15:03.665767315Z [inf]  [start] Worker started (PID=66, health port=9090)
+2026-10-17T01:15:08.374842638Z [inf]  2026-10-17T01:15:08 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:15:08.374848838Z [inf]  2026-10-17T01:15:08 | INFO     | bayan.bot | - - |   Bayan Library v1.0.0 — Bot starting up
+2026-10-17T01:15:08.374852328Z [inf]  2026-10-17T01:15:08 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:15:08.374855438Z [inf]  2026-10-17T01:15:08 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:15:08.380981319Z [inf]  2026-10-17T01:15:08 | INFO     | bayan.bot | - - | [Dispatcher] Using RedisStorage for FSM.
+2026-10-17T01:15:08.990573648Z [inf]  2026-10-17T01:15:08 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:15:08.990577168Z [inf]  2026-10-17T01:15:08 | INFO     | bayan.worker | - - |   Worker — starting up  id=default
+2026-10-17T01:15:08.990579978Z [inf]  2026-10-17T01:15:08 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:15:08.990582398Z [inf]  2026-10-17T01:15:08 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:15:08.990585098Z [inf]  2026-10-17T01:15:08 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:15:09.599849935Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:15:09.599856155Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:15:09.610106230Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:15:09.625708832Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:15:09.625714762Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:15:09.625718852Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:15:09.756365082Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:15:09.756373112Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:15:09.756377842Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:15:09.756381952Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:15:09.765505909Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:15:09.803713768Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:15:09.803717138Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:15:09.813586471Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:15:09.813591171Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:15:09.813596121Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:15:09.813604861Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:15:09.884258729Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:15:09.884266338Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:15:09.884270598Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:15:09.884275688Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:15:09.884280608Z [inf]  2026-10-17T01:15:09 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:15:09.908978859Z [inf]  2026-10-17T01:15:09 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:15:09.908983359Z [inf]  2026-10-17T01:15:09 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:15:09.908986179Z [inf]  2026-10-17T01:15:09 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:15:09.908990789Z [inf]  2026-10-17T01:15:09 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:15:09.965810757Z [inf]  2026-10-17T01:15:09 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:15:09.965817897Z [inf]  2026-10-17T01:15:09 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:15:09.965855386Z [inf]  2026-10-17T01:15:09 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:15:09.965859316Z [inf]  2026-10-17T01:15:09 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:15:09.965862856Z [inf]  2026-10-17T01:15:09 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:15:10.009747095Z [err]  INFO:     Started server process [74]
+2026-10-17T01:15:10.009757995Z [err]  INFO:     Waiting for application startup.
+2026-10-17T01:15:10.009762695Z [inf]  2026-10-17T01:15:10 | INFO     | bayan.api | - - | [API] ── Starting Bayan Library v1.0.0 ──
+2026-10-17T01:15:10.009769365Z [inf]  2026-10-17T01:15:10 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:15:10.415721188Z [inf]  2026-10-17T01:15:10 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:15:10.415725178Z [inf]  2026-10-17T01:15:10 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:15:10.415728278Z [inf]  2026-10-17T01:15:10 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:15:10.415731738Z [inf]  2026-10-17T01:15:10 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:15:10.415734798Z [inf]  2026-10-17T01:15:10 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:15:10.415736968Z [inf]  2026-10-17T01:15:10 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:15:10.475747189Z [inf]  2026-10-17T01:15:10 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:15:10.475750268Z [inf]  2026-10-17T01:15:10 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:15:10.475753698Z [inf]  2026-10-17T01:15:10 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:15:10.475756018Z [inf]  2026-10-17T01:15:10 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:15:10.479442052Z [inf]  2026-10-17T01:15:10 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:15:11.653704087Z [inf]  2026-10-17T01:15:11 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:15:11.772715220Z [inf]  2026-10-17T01:15:11 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:15:12.341196505Z [inf]  2026-10-17T01:15:12 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:15:12.365012446Z [inf]  2026-10-17T01:15:12 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:15:13.786366670Z [inf]  2026-10-17T01:15:13 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:15:13.786369380Z [inf]  2026-10-17T01:15:13 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:15:18.454791759Z [inf]  2026-10-17T01:15:18 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:15:18.454796019Z [inf]  2026-10-17T01:15:18 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:15:18.454799649Z [inf]  2026-10-17T01:15:18 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:15:19.250249097Z [inf]  2026-10-17T01:15:19 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:15:19.254528318Z [inf]  2026-10-17T01:15:19 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:15:19.894249243Z [inf]  2026-10-17T01:15:19 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:15:19.894251883Z [inf]  2026-10-17T01:15:19 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:15:24.568276707Z [inf]  2026-10-17T01:15:24 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:15:24.568279667Z [inf]  2026-10-17T01:15:24 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:15:24.568282717Z [inf]  2026-10-17T01:15:24 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:15:25.377889114Z [inf]  2026-10-17T01:15:25 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:15:25.377892654Z [inf]  2026-10-17T01:15:25 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:15:26.012456952Z [inf]  2026-10-17T01:15:26 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:15:26.012459672Z [inf]  2026-10-17T01:15:26 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:15:30.687440527Z [inf]  2026-10-17T01:15:30 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:15:30.687447007Z [inf]  2026-10-17T01:15:30 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:15:31.732350660Z [inf]  2026-10-17T01:15:31 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:15:31.736154889Z [inf]  2026-10-17T01:15:31 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:15:31.880707890Z [inf]  2026-10-17T01:15:31 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:15:31.880711180Z [inf]  2026-10-17T01:15:31 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:15:31.880715170Z [inf]  2026-10-17T01:15:31 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:15:31.884202647Z [inf]  2026-10-17T01:15:31 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:15:31.884206877Z [inf]  2026-10-17T01:15:31 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:15:31.884209767Z [inf]  2026-10-17T01:15:31 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:15:31.884212367Z [inf]  2026-10-17T01:15:31 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:15:31.884214847Z [inf]  2026-10-17T01:15:31 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:15:32.269887876Z [inf]  2026-10-17T01:15:32 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:15:32.269892436Z [inf]  2026-10-17T01:15:32 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:15:33.458601587Z [inf]  2026-10-17T01:15:33 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:15:33.468196295Z [inf]  2026-10-17T01:15:33 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:15:33.477569139Z [inf]  2026-10-17T01:15:33 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:15:33.477924311Z [inf]  2026-10-17T01:15:33 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:15:33.482563764Z [inf]  2026-10-17T01:15:33 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:15:33.482569654Z [inf]  2026-10-17T01:15:33 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:15:33.499356652Z [inf]  2026-10-17T01:15:33 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:15:33.499361032Z [inf]  2026-10-17T01:15:33 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:15:33.519054540Z [inf]  2026-10-17T01:15:33 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:15:33.596855600Z [inf]  2026-10-17T01:15:33 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:15:33.611928304Z [inf]  2026-10-17T01:15:33 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:15:33.611930994Z [inf]  2026-10-17T01:15:33 | WARNING  | bayan.bot | - - | [Main] Redis client not available — stream consumer disabled.
+2026-10-17T01:15:33.611934474Z [inf]  2026-10-17T01:15:33 | INFO     | bayan.bot | - - | [Main] Delivery mode: stream
+2026-10-17T01:15:33.611936914Z [inf]  2026-10-17T01:15:33 | INFO     | bayan.bot | - - | [Main] Starting polling, health server, and consumers …
+2026-10-17T01:15:33.611939224Z [inf]  2026-10-17T01:15:33 | INFO     | bayan.bot | - - | [Main] Outbox consumer disabled (mode=stream — stream-only).
+2026-10-17T01:15:33.611941534Z [inf]  2026-10-17T01:15:33 | INFO     | bayan.bot | - - | [Health] Listening on http://0.0.0.0:8081/health
+2026-10-17T01:15:34.589517860Z [inf]  2026-10-17T01:15:34 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:15:34.589523190Z [inf]  2026-10-17T01:15:34 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:15:34.589528179Z [inf]  2026-10-17T01:15:34 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:15:34.589531789Z [inf]  2026-10-17T01:15:34 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:15:34.589536029Z [inf]  2026-10-17T01:15:34 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:15:34.589539179Z [inf]  2026-10-17T01:15:34 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:15:34.589562439Z [inf]  2026-10-17T01:15:34 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:15:34.589566769Z [inf]  2026-10-17T01:15:34 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:15:34.641127948Z [inf]  2026-10-17T01:15:34 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:15:34.641130508Z [inf]  2026-10-17T01:15:34 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:15:35.205461385Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:15:35.205466154Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:15:35.211164655Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:15:35.211167295Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:15:35.211169715Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:15:35.211172665Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:15:35.215684630Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:15:35.215687090Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:15:35.219944881Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:15:35.569490398Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:15:35.574670549Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker] Account purge ENABLED — scheduling purge loop.
+2026-10-17T01:15:35.574675229Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker] Provider refresh ENABLED — scheduling refresh loop.
+2026-10-17T01:15:35.574679129Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker] Session cleanup ENABLED — scheduling cleanup loop.
+2026-10-17T01:15:35.574700088Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:15:35.574704498Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker] Dependencies ready: HarvestBookUseCase=<application.use_cases.harvest_book_use_case.HarvestBookUseCase object at 0x7fc55d254350>  DailyQueueRepo=<infrastructure.adapters.sqlalchemy_daily_queue_repo.SqlalchemyDailyQueueRepo object at 0x7fc55f704d50>
+2026-10-17T01:15:35.574708468Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — reader_repo and file_storage resolved.
+2026-10-17T01:15:35.575222777Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker] Monitoring evaluator ENABLED — scheduling monitoring loop.
+2026-10-17T01:15:35.575226107Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — scheduling extraction loop.
+2026-10-17T01:15:35.575228937Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker] Automated backups ENABLED — scheduling backup loop.
+2026-10-17T01:15:35.575232397Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker] Running 9 supervised background loop(s).
+2026-10-17T01:15:35.575235927Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker] Loop started  (idle_sleep=10s  error_sleep=30s  batch=1).
+2026-10-17T01:15:35.575964572Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop starting (interval=24.0h, initial_delay=120s).
+2026-10-17T01:15:35.575968252Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop starting (interval=6.0h, initial_delay=60s).
+2026-10-17T01:15:35.575972782Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop starting (interval=1.0h, initial_delay=30s).
+2026-10-17T01:15:35.575976512Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop started (idle_sleep=30s batch=5).
+2026-10-17T01:15:35.579637505Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Backup] Loop started (interval=6h, retention=30d, max=10).
+2026-10-17T01:15:35.579640535Z [inf]  2026-10-17T01:15:35 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Creating backup: bayan_backup_20261017_011535.dump
+2026-10-17T01:15:35.581317990Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker Health] Listening on http://0.0.0.0:9090/health
+2026-10-17T01:15:36.006065890Z [inf]  2026-10-17T01:15:35 | INFO     | bayan.worker | - - | [Worker] Listening for queue notifications on channel 'new_queue_item'.
+2026-10-17T01:15:36.215375785Z [inf]  2026-10-17T01:15:36 | ERROR    | infrastructure.adapters.backup_adapter | - - | [Backup] pg_dump failed: pg_dump: error: aborting because of server version mismatch
+2026-10-17T01:15:36.215383005Z [inf]  pg_dump: detail: server version: 18.6 (653b019); pg_dump version: 17.11 (Debian 17.11-0+deb13u1)
+2026-10-17T01:15:36.215387125Z [inf]  2026-10-17T01:15:36 | ERROR    | bayan.worker | - - | [Backup] Scheduled backup failed: Backup failed: pg_dump: error: aborting because of server version mismatch
+2026-10-17T01:15:36.215390645Z [inf]  pg_dump: detail: server version: 18.6 (653b019); pg_dump version: 17.11 (Debian 17.11-0+deb13u1)
+2026-10-17T01:15:36.215393675Z [inf]  Traceback (most recent call last):
+2026-10-17T01:15:36.215397104Z [inf]    File "/app/entrypoints/worker_main.py", line 483, in _run_backup_loop
+2026-10-17T01:15:36.215400514Z [inf]      backup_path = await adapter.create_backup()
+2026-10-17T01:15:36.215403764Z [inf]                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-17T01:15:36.215407324Z [inf]    File "/app/infrastructure/adapters/backup_adapter.py", line 206, in create_backup
+2026-10-17T01:15:36.215410704Z [inf]      raise RuntimeError(f"Backup failed: {error_msg}")
+2026-10-17T01:15:36.215416894Z [inf]  RuntimeError: Backup failed: pg_dump: error: aborting because of server version mismatch
+2026-10-17T01:15:36.215420234Z [inf]  pg_dump: detail: server version: 18.6 (653b019); pg_dump version: 17.11 (Debian 17.11-0+deb13u1)
+2026-10-17T01:15:36.724699384Z [inf]  2026-10-17T01:15:36 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:15:36.724708504Z [inf]  2026-10-17T01:15:36 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:15:36.724714344Z [inf]  2026-10-17T01:15:36 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:15:36.728838398Z [inf]  2026-10-17T01:15:36 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:15:36.728846608Z [inf]  2026-10-17T01:15:36 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:15:36.728851388Z [inf]  2026-10-17T01:15:36 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:15:36.728855658Z [inf]  2026-10-17T01:15:36 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:15:36.728860088Z [inf]  2026-10-17T01:15:36 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:15:36.777043458Z [inf]  2026-10-17T01:15:36 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:15:36.777052508Z [inf]  2026-10-17T01:15:36 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:15:37.261158295Z [inf]  2026-10-17T01:15:37 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:15:37.265575043Z [inf]  2026-10-17T01:15:37 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:15:37.273671583Z [inf]  2026-10-17T01:15:37 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:15:37.273675403Z [inf]  2026-10-17T01:15:37 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:15:37.273678463Z [inf]  2026-10-17T01:15:37 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:15:37.273680913Z [inf]  2026-10-17T01:15:37 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:15:37.273683953Z [inf]  2026-10-17T01:15:37 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:15:37.274147533Z [inf]  2026-10-17T01:15:37 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:15:37.288566662Z [inf]  2026-10-17T01:15:37 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:15:37.382390316Z [inf]  2026-10-17T01:15:37 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:15:37.382398196Z [inf]  2026-10-17T01:15:37 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:15:37.382402976Z [inf]  2026-10-17T01:15:37 | INFO     | bayan.api | - - | [API] ── Composition root ready ──
+2026-10-17T01:15:37.387035759Z [inf]  2026-10-17T01:15:37 | INFO     | bayan.api | - - | [API] WebSocket push consumer started.
+2026-10-17T01:15:37.387039209Z [inf]  2026-10-17T01:15:37 | INFO     | bayan.api.websocket_consumer | - - | [WSPushConsumer] started (group=bayand-ws)
+2026-10-17T01:15:37.387042049Z [err]  INFO:     Application startup complete.
+2026-10-17T01:15:37.387045039Z [err]  INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-10-17T01:15:40.580086280Z [inf]  2026-10-17T01:15:40 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:15:45.561556561Z [inf]  INFO:     100.64.0.2:45972 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T01:15:55.083765745Z [inf]  INFO:     100.64.0.1:35898 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T01:15:55.190104450Z [inf]  INFO:     100.64.0.4:22532 - "OPTIONS /api/v1/auth/google HTTP/1.1" 400 Bad Request
+2026-10-17T01:16:15.187112123Z [inf]  2026-10-17T01:16:05 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] ▶ starting cleanup cycle …
+2026-10-17T01:16:45.210915751Z [inf]  2026-10-17T01:16:35 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ▶ starting refresh cycle …
+2026-10-17T01:16:45.210919461Z [inf]  2026-10-17T01:16:36 | INFO     | application.use_cases.auth.refresh_provider_data_use_case | - - | [RefreshProvider] 0 telegram identities to refresh.
+2026-10-17T01:16:45.210921941Z [inf]  2026-10-17T01:16:36 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ✓ checked=0 updated=0.
+2026-10-17T01:16:45.210924801Z [inf]  2026-10-17T01:16:40 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:17:19.730576995Z [inf]  Starting Container
+2026-10-17T01:17:20.476295379Z [inf]  [start] Running database migrations...
+2026-10-17T01:17:20.476302957Z [err]     Building bayan-core @ file:///app
+2026-10-17T01:17:20.476308256Z [err]  Downloading psycopg2-binary (4.1MiB)
+2026-10-17T01:17:20.476313593Z [err]  Downloading virtualenv (5.3MiB)
+2026-10-17T01:17:20.476318068Z [err]  Downloading grimp (2.2MiB)
+2026-10-17T01:17:20.476323114Z [err]  Downloading pip (1.7MiB)
+2026-10-17T01:17:20.476328261Z [err]  Downloading mypy (14.2MiB)
+2026-10-17T01:17:20.476332433Z [err]  Downloading ruff (11.0MiB)
+2026-10-17T01:17:20.476337143Z [err]  Downloading ast-serialize (1.2MiB)
+2026-10-17T01:17:20.476342415Z [err]   Downloaded ast-serialize
+2026-10-17T01:17:20.476347020Z [err]   Downloaded pip
+2026-10-17T01:17:20.476351462Z [err]   Downloaded grimp
+2026-10-17T01:17:20.476357542Z [err]   Downloaded psycopg2-binary
+2026-10-17T01:17:20.476362084Z [err]   Downloaded virtualenv
+2026-10-17T01:17:20.476366989Z [err]   Downloaded ruff
+2026-10-17T01:17:20.476371898Z [err]   Downloaded mypy
+2026-10-17T01:17:22.540232527Z [err]  Uninstalled 1 package in 14ms
+2026-10-17T01:17:22.540254964Z [err]  Installed 52 packages in 81ms
+2026-10-17T01:17:22.540371895Z [err]        Built bayan-core @ file:///app
+2026-10-17T01:17:25.230778104Z [inf]  [start] Shutting down...
+2026-10-17T01:17:25.230781434Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T01:17:25.230785303Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.lifecycle | - - | [Lifecycle] Received SIGTERM — initiating graceful shutdown.
+2026-10-17T01:17:25.230788733Z [inf]  2026-10-17T01:17:24 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop exited cleanly.
+2026-10-17T01:17:25.230792883Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.bot | - - | [Health] Stopped.
+2026-10-17T01:17:25.230796553Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.worker | - - | [Backup] Loop exited cleanly.
+2026-10-17T01:17:25.230800753Z [inf]  2026-10-17T01:17:24 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop exited cleanly.
+2026-10-17T01:17:25.230804453Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.bot | - - | [Polling] Stopping aiogram dispatcher …
+2026-10-17T01:17:25.230807383Z [inf]  2026-10-17T01:17:24 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop exited cleanly.
+2026-10-17T01:17:25.230810643Z [inf]  2026-10-17T01:17:24 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] Loop exited cleanly.
+2026-10-17T01:17:25.230813673Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop exited cleanly.
+2026-10-17T01:17:25.230816433Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.worker | - - | [Worker] Loop exited cleanly  (processed=0  failed=0).
+2026-10-17T01:17:25.230819583Z [err]  INFO:     Shutting down
+2026-10-17T01:17:25.230822693Z [err]  INFO:     Waiting for application shutdown.
+2026-10-17T01:17:25.230826313Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.api | - - | [API] ── Tearing down ──
+2026-10-17T01:17:25.230829482Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.api.websocket_consumer | - - | [WSPushConsumer] shutdown complete.
+2026-10-17T01:17:25.231915269Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.api.websocket | - - | [WS] Shutdown: closed 0 connection(s).
+2026-10-17T01:17:25.231924099Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.bot | - - | [Main] Entering teardown …
+2026-10-17T01:17:25.231931229Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.bot | - - | [Main] FSM Redis client closed.
+2026-10-17T01:17:25.231939329Z [inf]  2026-10-17T01:17:24 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Tearing down dependencies ─────────────────
+2026-10-17T01:17:25.231944349Z [inf]  2026-10-17T01:17:24 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:17:25.231949079Z [inf]  2026-10-17T01:17:24 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:17:25.231954239Z [inf]  2026-10-17T01:17:24 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Worker resources closed.
+2026-10-17T01:17:25.231960338Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.api | - - | [API] ── Shutdown complete ──
+2026-10-17T01:17:25.231966208Z [err]  INFO:     Application shutdown complete.
+2026-10-17T01:17:25.231971098Z [err]  INFO:     Finished server process [74]
+2026-10-17T01:17:25.231976328Z [inf]  2026-10-17T01:17:24 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:17:25.231981058Z [inf]  2026-10-17T01:17:24 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:17:25.231985818Z [inf]  2026-10-17T01:17:24 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Teardown complete ──────────────────────────
+2026-10-17T01:17:25.231998338Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.bot | - - | [Main] Bot session closed.
+2026-10-17T01:17:25.232003528Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.bot | - - | ══ Shutdown complete. Bye! ══
+2026-10-17T01:17:25.232107475Z [inf]  2026-10-17T01:17:24 | INFO     | bayan.worker | - - | [Worker Health] Stopped.
+2026-10-17T01:17:25.232111205Z [inf]  2026-10-17T01:17:25 | INFO     | bayan.worker | - - | [Worker] Entering teardown …
+2026-10-17T01:17:25.394628208Z [inf]  2026-10-17T01:17:25 | INFO     | infrastructure.database.engine | - - | [DB Engine] Write engine disposed.
+2026-10-17T01:17:25.394640098Z [inf]  2026-10-17T01:17:25 | INFO     | infrastructure.database.engine | - - | [DB Engine] Read engine disposed.
+2026-10-17T01:17:25.394645118Z [inf]  2026-10-17T01:17:25 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Worker resources closed.
+2026-10-17T01:17:25.394649608Z [inf]  2026-10-17T01:17:25 | INFO     | bayan.worker | - - | ══ Worker shutdown complete. Bye! ══
+2026-10-17T01:17:26.607853987Z [err]  INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-10-17T01:17:26.607884092Z [err]  INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-10-17T01:17:26.760808871Z [inf]  [start] Shutdown complete.
+2026-10-17T01:17:26.891109331Z [err]  INFO  [alembic.env] Alembic migration schema='public' current_schema='public' search_path='public'
+2026-10-17T01:17:27.738198146Z [inf]  Stopping Container
+2026-10-17T01:17:28.845106745Z [inf]  [start] Migrations complete.
+2026-10-17T01:17:28.845113003Z [inf]  [start] API starting (single worker) on port 8080
+2026-10-17T01:17:28.845119958Z [inf]  [start] API started (PID=70, port=8080, workers=1)
+2026-10-17T01:17:28.845126599Z [inf]  [start] Bot health server started (PID=71, port=8081)
+2026-10-17T01:17:28.845132912Z [inf]  [start] Worker started (PID=72, health port=9090)
+2026-10-17T01:17:38.445767482Z [inf]  2026-10-17T01:17:38 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:17:38.445773569Z [inf]  2026-10-17T01:17:38 | INFO     | bayan.bot | - - |   Bayan Library v1.0.0 — Bot starting up
+2026-10-17T01:17:38.445780083Z [inf]  2026-10-17T01:17:38 | INFO     | bayan.bot | - - | ═══════════════════════════════════════════
+2026-10-17T01:17:38.445786585Z [inf]  2026-10-17T01:17:38 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:17:38.445791086Z [inf]  2026-10-17T01:17:38 | INFO     | bayan.bot | - - | [Dispatcher] Using RedisStorage for FSM.
+2026-10-17T01:17:39.372632665Z [inf]  2026-10-17T01:17:39 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:17:39.374615844Z [inf]  2026-10-17T01:17:39 | INFO     | bayan.worker | - - |   Worker — starting up  id=default
+2026-10-17T01:17:39.374623582Z [inf]  2026-10-17T01:17:39 | INFO     | bayan.worker | - - | ═══════════════════════════════════════════
+2026-10-17T01:17:39.374630537Z [inf]  2026-10-17T01:17:39 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:17:39.374638309Z [inf]  2026-10-17T01:17:39 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:17:41.432747428Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:17:41.432751359Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:17:41.432758646Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:17:41.432767125Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:17:41.432768812Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:17:41.432775721Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:17:41.432778131Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:17:41.432784100Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:17:41.432790580Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:17:41.432799696Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:17:41.432807171Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:17:41.432914691Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:17:41.432923548Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:17:41.434409387Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:17:41.434414065Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:17:41.434419353Z [inf]  2026-10-17T01:17:40 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:17:41.434424469Z [inf]  2026-10-17T01:17:41 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:17:41.434431136Z [inf]  2026-10-17T01:17:41 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:17:41.434436567Z [inf]  2026-10-17T01:17:41 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:17:41.434442252Z [inf]  2026-10-17T01:17:41 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:17:41.434447968Z [inf]  2026-10-17T01:17:41 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:17:41.434452604Z [inf]  2026-10-17T01:17:41 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:17:42.416486916Z [inf]  2026-10-17T01:17:42 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:17:42.416499166Z [inf]  2026-10-17T01:17:42 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:17:42.416507109Z [inf]  2026-10-17T01:17:42 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:17:42.416514465Z [inf]  2026-10-17T01:17:42 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:17:42.416522020Z [inf]  2026-10-17T01:17:42 | INFO     | shared.sentry | - - | [Sentry] SENTRY_DSN not set — error tracking disabled.
+2026-10-17T01:17:42.416531845Z [inf]  2026-10-17T01:17:42 | INFO     | bayan.api | - - | [API] CORS allowed origins: ['http://localhost:3000', 'https://bayan-frontend-two.vercel.app']
+2026-10-17T01:17:42.416541316Z [inf]  2026-10-17T01:17:42 | INFO     | bayan.api.rate_limiter | - - | Rate limiter active: 60 requests per 60 seconds (env=production)
+2026-10-17T01:17:42.416548204Z [inf]  2026-10-17T01:17:42 | INFO     | bayan.api.metrics | - - | [Metrics] Middleware installed: request count, latency histogram, error rate.
+2026-10-17T01:17:42.416555475Z [inf]  2026-10-17T01:17:42 | INFO     | bayan.api.observability | - - | Observability middleware active: correlation IDs, request logging, idempotency keys, trace context propagation.
+2026-10-17T01:17:42.416561034Z [err]  INFO:     Started server process [80]
+2026-10-17T01:17:42.416568027Z [err]  INFO:     Waiting for application startup.
+2026-10-17T01:17:42.416574977Z [inf]  2026-10-17T01:17:42 | INFO     | bayan.api | - - | [API] ── Starting Bayan Library v1.0.0 ──
+2026-10-17T01:17:42.416582048Z [inf]  2026-10-17T01:17:42 | INFO     | shared.telemetry | - - | [Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).
+2026-10-17T01:17:43.491730766Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Object storage: Cloudflare R2 (bucket=bayan-books).
+2026-10-17T01:17:43.491742243Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Initialising database engine …
+2026-10-17T01:17:43.491748188Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.database.engine | - - | [DB Engine] Creating new engine for ep-shy-meadow-b977fo74-pooler.c-7.eu-central-1.aws.neon.tech/neondb?ssl=require ...
+2026-10-17T01:17:43.491753124Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.database.engine | - - | [DB Engine] Async SQLAlchemy engine created (pool_size=2, max_overflow=6).
+2026-10-17T01:17:43.491854663Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Starting dependency wiring ──────────────────
+2026-10-17T01:17:43.491860768Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Connecting to Redis …
+2026-10-17T01:17:43.491867100Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Redis connection established.
+2026-10-17T01:17:43.491872532Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.
+2026-10-17T01:17:43.491878114Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] aiohttp ClientSession created.
+2026-10-17T01:17:43.491883761Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.bootstrap_core | - - | [Bootstrap] Wiring core infrastructure adapters …
+2026-10-17T01:17:43.491890312Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.adapters.r2_storage_adapter | - - | R2StorageAdapter: bucket=bayan-books endpoint=https://5427f3d3022f47403223e9823e30a308.r2.cloudflarestorage.com public_base=https://pub-03e2707276844b9ab4ed84fe4df859a7.r2.dev presign=False
+2026-10-17T01:17:43.492174107Z [inf]  2026-10-17T01:17:42 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:17:43.492180334Z [inf]  2026-10-17T01:17:43 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:17:44.491743441Z [inf]  2026-10-17T01:17:43 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:17:45.478415850Z [inf]  2026-10-17T01:17:45 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:17:45.478454044Z [inf]  2026-10-17T01:17:44 | INFO     | infrastructure.database.engine | - - | [DB Engine] Pre-warmed 2 connections (pool_size=2).
+2026-10-17T01:17:45.478458600Z [inf]  2026-10-17T01:17:45 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:17:50.701345326Z [inf]  2026-10-17T01:17:49 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:17:50.701350300Z [inf]  2026-10-17T01:17:49 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:17:50.701354713Z [inf]  2026-10-17T01:17:49 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:17:50.757208926Z [inf]  2026-10-17T01:17:50 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:17:50.770044778Z [inf]  2026-10-17T01:17:50 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:17:51.925356728Z [inf]  2026-10-17T01:17:51 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 16 permissions ready.
+2026-10-17T01:17:51.925364220Z [inf]  2026-10-17T01:17:51 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:17:56.865633217Z [inf]  2026-10-17T01:17:56 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:17:56.865644322Z [inf]  2026-10-17T01:17:56 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding permissions …
+2026-10-17T01:17:56.865657351Z [inf]  2026-10-17T01:17:56 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:17:58.189330694Z [inf]  2026-10-17T01:17:58 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] Seeding roles …
+2026-10-17T01:18:03.274562647Z [inf]  2026-10-17T01:18:02 | INFO     | infrastructure.database.seed_rbac | - - | [SeedRBAC] 5 roles seeded.
+2026-10-17T01:18:03.274574073Z [inf]  2026-10-17T01:18:02 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Wiring repositories …
+2026-10-17T01:18:04.340041058Z [inf]  2026-10-17T01:18:03 | INFO     | infrastructure.admin_seeder | - - | [AdminSeeder] Super-admin user_id=7707839811 already configured — no-op.
+2026-10-17T01:18:04.340049038Z [inf]  2026-10-17T01:18:03 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] Processing 1 email(s) for super_admin elevation: essa231rt@gmail.com
+2026-10-17T01:18:04.340061062Z [inf]  2026-10-17T01:18:04 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:18:04.340073799Z [inf]  2026-10-17T01:18:04 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:18:04.340082478Z [inf]  2026-10-17T01:18:04 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:18:04.340089787Z [inf]  2026-10-17T01:18:04 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:18:04.340097329Z [inf]  2026-10-17T01:18:04 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:18:04.340104138Z [inf]  2026-10-17T01:18:04 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:18:04.340110613Z [inf]  2026-10-17T01:18:04 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:18:04.340117037Z [inf]  2026-10-17T01:18:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:18:05.320926465Z [inf]  2026-10-17T01:18:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:18:05.320930669Z [inf]  2026-10-17T01:18:04 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:18:07.592051698Z [inf]  2026-10-17T01:18:06 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:18:07.592059294Z [inf]  2026-10-17T01:18:06 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:18:07.592067109Z [inf]  2026-10-17T01:18:06 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:18:07.592073072Z [inf]  2026-10-17T01:18:06 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:18:07.592081058Z [inf]  2026-10-17T01:18:06 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:18:07.592087900Z [inf]  2026-10-17T01:18:06 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:18:07.592096979Z [inf]  2026-10-17T01:18:06 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:18:07.592103887Z [inf]  2026-10-17T01:18:06 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:18:07.592110771Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:18:07.592116459Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:18:07.592124142Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:18:07.592131054Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:18:07.596068707Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:18:07.596073177Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:18:07.596078640Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:18:07.596085534Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:18:07.596090944Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:18:07.596096269Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:18:07.596103371Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:18:07.596109473Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:18:07.607351081Z [inf]  2026-10-17T01:18:07 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:18:07.607360223Z [inf]  2026-10-17T01:18:07 | WARNING  | bayan.bot | - - | [Main] Redis client not available — stream consumer disabled.
+2026-10-17T01:18:07.607370323Z [inf]  2026-10-17T01:18:07 | INFO     | bayan.bot | - - | [Main] Delivery mode: stream
+2026-10-17T01:18:07.607377306Z [inf]  2026-10-17T01:18:07 | INFO     | bayan.bot | - - | [Main] Starting polling, health server, and consumers …
+2026-10-17T01:18:07.607384593Z [inf]  2026-10-17T01:18:07 | INFO     | bayan.bot | - - | [Main] Outbox consumer disabled (mode=stream — stream-only).
+2026-10-17T01:18:07.613269114Z [inf]  2026-10-17T01:18:07 | INFO     | bayan.bot | - - | [Health] Listening on http://0.0.0.0:8081/health
+2026-10-17T01:18:08.611336764Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:18:08.611349618Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:18:08.611357928Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:18:08.611365204Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:18:08.611371904Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:18:08.611379861Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:18:08.611388071Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:18:08.611395256Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:18:08.620096869Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:18:08.731014762Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Worker] Running 9 supervised background loop(s).
+2026-10-17T01:18:08.731020342Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:18:08.731030734Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Worker] Loop started  (idle_sleep=10s  error_sleep=30s  batch=1).
+2026-10-17T01:18:08.731034030Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:18:08.731042380Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Worker] Dependencies ready: HarvestBookUseCase=<application.use_cases.harvest_book_use_case.HarvestBookUseCase object at 0x7f91a2b33610>  DailyQueueRepo=<infrastructure.adapters.sqlalchemy_daily_queue_repo.SqlalchemyDailyQueueRepo object at 0x7f91b0dd8c10>
+2026-10-17T01:18:08.731049276Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — reader_repo and file_storage resolved.
+2026-10-17T01:18:08.731057652Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Worker] Account purge ENABLED — scheduling purge loop.
+2026-10-17T01:18:08.731066059Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Worker] Provider refresh ENABLED — scheduling refresh loop.
+2026-10-17T01:18:08.731074467Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Worker] Session cleanup ENABLED — scheduling cleanup loop.
+2026-10-17T01:18:08.731082680Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Worker] Monitoring evaluator ENABLED — scheduling monitoring loop.
+2026-10-17T01:18:08.731091844Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Worker] Content extraction ENABLED — scheduling extraction loop.
+2026-10-17T01:18:08.731099338Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Worker] Automated backups ENABLED — scheduling backup loop.
+2026-10-17T01:18:08.732503895Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] Loop starting (interval=24.0h, initial_delay=120s).
+2026-10-17T01:18:08.732510585Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] Loop starting (interval=6.0h, initial_delay=60s).
+2026-10-17T01:18:08.732517680Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] Loop starting (interval=1.0h, initial_delay=30s).
+2026-10-17T01:18:08.732522055Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker.content_extraction | - - | [ContentExtraction] Loop started (idle_sleep=30s batch=5).
+2026-10-17T01:18:08.741519453Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Backup] Loop started (interval=6h, retention=30d, max=10).
+2026-10-17T01:18:08.741534581Z [inf]  2026-10-17T01:18:08 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Creating backup: bayan_backup_20261017_011808.dump
+2026-10-17T01:18:08.741542792Z [inf]  2026-10-17T01:18:08 | INFO     | bayan.worker | - - | [Worker Health] Listening on http://0.0.0.0:9090/health
+2026-10-17T01:18:09.377358229Z [inf]  2026-10-17T01:18:09 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring auth use cases …
+2026-10-17T01:18:09.377372490Z [inf]  2026-10-17T01:18:09 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring email verification use cases …
+2026-10-17T01:18:09.377379948Z [inf]  2026-10-17T01:18:09 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Wiring Phase 3 account security use cases …
+2026-10-17T01:18:09.377386194Z [inf]  2026-10-17T01:18:09 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Registering auth ports and services …
+2026-10-17T01:18:09.377393994Z [inf]  2026-10-17T01:18:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring infrastructure adapters …
+2026-10-17T01:18:09.377401624Z [inf]  2026-10-17T01:18:09 | INFO     | bayan.worker | - - | [Worker] Listening for queue notifications on channel 'new_queue_item'.
+2026-10-17T01:18:09.377409005Z [inf]  2026-10-17T01:18:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] ScraperAdapter wired with 5 source(s): archive_org, libgen, annas_archive, foulabook, arxiv
+2026-10-17T01:18:09.377415831Z [inf]  2026-10-17T01:18:09 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Object storage: using core-provided instance.
+2026-10-17T01:18:09.377421174Z [inf]  2026-10-17T01:18:09 | INFO     | infrastructure.web_admin_seeder | - - | [WebAdminSeeder] SKIP — no account found for email=essa231rt@gmail.com (user has not registered yet).
+2026-10-17T01:18:09.377428098Z [inf]  2026-10-17T01:18:09 | INFO     | infrastructure.bootstrap_repos | - - | [Bootstrap] Repositories wired (11 registered).
+2026-10-17T01:18:09.377436325Z [inf]  2026-10-17T01:18:09 | INFO     | infrastructure.bootstrap_auth | - - | [Bootstrap] Initialising auth infrastructure …
+2026-10-17T01:18:10.694836629Z [inf]  2026-10-17T01:18:10 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GroqAdapter ready as PRIMARY LLM (model=openai/gpt-oss-120b).
+2026-10-17T01:18:10.694840938Z [inf]  2026-10-17T01:18:10 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] GeminiAdapter ready as FALLBACK LLM (model=gemini-2.0-flash-lite).
+2026-10-17T01:18:10.694846735Z [inf]  2026-10-17T01:18:10 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] SearchPort: Elasticsearch not configured — using PostgreSQL FTS.
+2026-10-17T01:18:10.694850801Z [inf]  2026-10-17T01:18:10 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] QueuePort wired (Redis stream: harvest:queue).
+2026-10-17T01:18:10.694854932Z [inf]  2026-10-17T01:18:10 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] RateLimiterPort wired (Redis).
+2026-10-17T01:18:10.694859693Z [inf]  2026-10-17T01:18:10 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Wiring use cases …
+2026-10-17T01:18:10.694864919Z [inf]  2026-10-17T01:18:10 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Channel Listener wired (Google Books key=anonymous, 48-category two-pass ENABLED)
+2026-10-17T01:18:10.694872482Z [inf]  2026-10-17T01:18:10 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Daily Discovery use case wired (OpenLibrary).
+2026-10-17T01:18:10.694878984Z [inf]  2026-10-17T01:18:10 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Monitoring rule evaluator wired (B-7).
+2026-10-17T01:18:10.694883697Z [inf]  2026-10-17T01:18:10 | INFO     | infrastructure.bootstrap_features | - - | [Bootstrap] Registering use-cases in punq container …
+2026-10-17T01:18:10.694888384Z [inf]  2026-10-17T01:18:10 | INFO     | infrastructure.bootstrap | - - | [Bootstrap] ── Dependency wiring complete ──
+2026-10-17T01:18:10.694893274Z [inf]  2026-10-17T01:18:10 | INFO     | bayan.api | - - | [API] ── Composition root ready ──
+2026-10-17T01:18:10.695965845Z [inf]  2026-10-17T01:18:10 | INFO     | bayan.api | - - | [API] WebSocket push consumer started.
+2026-10-17T01:18:10.695972452Z [inf]  2026-10-17T01:18:10 | INFO     | bayan.api.websocket_consumer | - - | [WSPushConsumer] started (group=bayand-ws)
+2026-10-17T01:18:10.695978348Z [err]  INFO:     Application startup complete.
+2026-10-17T01:18:10.695984341Z [err]  INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+2026-10-17T01:18:13.743089492Z [inf]  2026-10-17T01:18:13 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:18:21.805144990Z [inf]  2026-10-17T01:18:21 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Verifying backup integrity: bayan_backup_20261017_011808.dump
+2026-10-17T01:18:21.805157168Z [inf]  2026-10-17T01:18:21 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Integrity check passed for bayan_backup_20261017_011808.dump
+2026-10-17T01:18:21.805299595Z [inf]  2026-10-17T01:18:21 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Verifying backup integrity: bayan_backup_20261017_011808.dump
+2026-10-17T01:18:21.805306654Z [inf]  2026-10-17T01:18:21 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Integrity check passed for bayan_backup_20261017_011808.dump
+2026-10-17T01:18:21.805315544Z [inf]  2026-10-17T01:18:21 | INFO     | infrastructure.adapters.backup_adapter | - - | [Backup] Backup created successfully: bayan_backup_20261017_011808.dump (0.19 MB)
+2026-10-17T01:18:41.965422853Z [inf]  2026-10-17T01:18:38 | INFO     | infrastructure.jobs.session_cleanup_job | - - | [SessionCleanup] ▶ starting cleanup cycle …
+2026-10-17T01:19:12.916857130Z [inf]  2026-10-17T01:19:08 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ▶ starting refresh cycle …
+2026-10-17T01:19:12.916864301Z [inf]  2026-10-17T01:19:09 | INFO     | application.use_cases.auth.refresh_provider_data_use_case | - - | [RefreshProvider] 0 telegram identities to refresh.
+2026-10-17T01:19:12.916872261Z [inf]  2026-10-17T01:19:09 | INFO     | infrastructure.jobs.provider_refresh_job | - - | [ProviderRefresh] ✓ checked=0 updated=0.
+2026-10-17T01:19:13.797345376Z [inf]  2026-10-17T01:19:13 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:20:14.390906910Z [inf]  2026-10-17T01:20:08 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] ▶ starting purge cycle …
+2026-10-17T01:20:14.390914515Z [inf]  2026-10-17T01:20:09 | INFO     | infrastructure.jobs.account_purge_job | - - | [AccountPurge] ✓ purged 0 accounts.
+2026-10-17T01:20:14.390922492Z [inf]  2026-10-17T01:20:13 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
+2026-10-17T01:20:54.809731324Z [inf]  INFO:     100.64.0.3:25258 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T01:21:01.152694207Z [inf]  INFO:     100.64.0.4:24424 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T01:21:01.152703114Z [inf]  INFO:     100.64.0.5:16856 - "OPTIONS /api/v1/auth/google HTTP/1.1" 400 Bad Request
+2026-10-17T01:21:09.374065451Z [inf]  INFO:     100.64.0.6:25860 - "OPTIONS /api/v1/auth/refresh HTTP/1.1" 400 Bad Request
+2026-10-17T01:21:09.374075893Z [inf]  INFO:     100.64.0.7:51840 - "OPTIONS /api/v1/auth/google HTTP/1.1" 400 Bad Request
+2026-10-17T01:21:14.343384250Z [inf]  2026-10-17T01:21:13 | INFO     | infrastructure.jobs.monitoring_evaluator_job | - - | [Monitoring] cycle complete — evaluated=0 alerts=0.
