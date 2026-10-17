@@ -34,7 +34,7 @@ from config.conv_states import (
     UPLOAD_DESC,
     UPLOAD_TITLE,
 )
-from config.settings import get_settings
+from config.settings import Settings, get_settings
 
 
 class TestConstants:
@@ -520,6 +520,42 @@ class TestSettings:
         get_settings.cache_clear()
         s = get_settings()
         assert s.SUPER_ADMIN_EMAILS == ["solo@example.com"]
+
+    def _clear_cors_env(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.delenv("CORS_ORIGINS", raising=False)
+        monkeypatch.delenv("API_CORS_ORIGINS", raising=False)
+
+    def test_cors_origins_plain_env_name_is_accepted(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Regression: the runtime warning says to set CORS_ORIGINS; it must work."""
+        self._clear_cors_env(monkeypatch)
+        monkeypatch.setenv("CORS_ORIGINS", "https://a.example.com,https://b.example.com")
+        assert Settings().CORS_ORIGINS == ["https://a.example.com", "https://b.example.com"]
+
+    def test_cors_origins_legacy_env_name_still_accepted(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self._clear_cors_env(monkeypatch)
+        monkeypatch.setenv("API_CORS_ORIGINS", "https://legacy.example.com")
+        assert Settings().CORS_ORIGINS == ["https://legacy.example.com"]
+
+    def test_cors_origins_json_form_still_accepted(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self._clear_cors_env(monkeypatch)
+        monkeypatch.setenv("CORS_ORIGINS", '["https://json.example.com"]')
+        assert Settings().CORS_ORIGINS == ["https://json.example.com"]
+
+    def test_cors_origins_trailing_slash_stripped(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self._clear_cors_env(monkeypatch)
+        monkeypatch.setenv("CORS_ORIGINS", "https://slash.example.com/")
+        assert Settings().CORS_ORIGINS == ["https://slash.example.com"]
+
+    def test_railway_frontend_url_trailing_slash_stripped(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self._clear_cors_env(monkeypatch)
+        s = Settings(ENVIRONMENT="production", RAILWAY_FRONTEND_URL="https://front.example.com/")
+        assert s.cors_origins == ["https://front.example.com"]
+
+    def test_plain_cors_env_beats_railway_fallback(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self._clear_cors_env(monkeypatch)
+        monkeypatch.setenv("CORS_ORIGINS", "https://explicit.example.com")
+        s = Settings(RAILWAY_FRONTEND_URL="https://front.example.com")
+        assert s.cors_origins == ["https://explicit.example.com"]
 
     def _env(self, monkeypatch: pytest.MonkeyPatch, **extra: str) -> None:
         required = {

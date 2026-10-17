@@ -31,12 +31,14 @@
 
 from __future__ import annotations
 
+import json
 import os
 from functools import lru_cache
+from typing import Annotated
 from urllib.parse import urlparse
 
-from pydantic import Field, field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import AliasChoices, Field, field_validator, model_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -270,22 +272,39 @@ class Settings(BaseSettings):
     )
 
     # ── CORS (S6 hardening) ──────────────────────────────────
-    CORS_ORIGINS: list[str] = Field(
+    # ``NoDecode`` hands the raw string to the before-validator so the
+    # documented comma-separated form (``CORS_ORIGINS=a.com,b.com``) is
+    # accepted — pydantic-settings would otherwise JSON-decode the value and
+    # crash startup.  Both ``CORS_ORIGINS`` and the legacy ``API_CORS_ORIGINS`
+    # are honoured: the app's own startup warning tells operators to set
+    # ``CORS_ORIGINS``, but the field previously only read the legacy alias,
+    # so following the warning silently produced an empty allowlist and every
+    # browser preflight (login, refresh) failed with CORS 400.
+    CORS_ORIGINS: Annotated[list[str], NoDecode] = Field(
         default_factory=list,
         description=(
             "Comma-separated list of allowed CORS origins.  "
             "An empty list (default) denies all cross-origin requests.  "
             'Set to "*" to allow all origins (insecure — dev only).  '
-            "Reads from the legacy API_CORS_ORIGINS env var for backward "
-            "compatibility."
+            "The legacy API_CORS_ORIGINS name is still honoured."
         ),
-        validation_alias="API_CORS_ORIGINS",
+        validation_alias=AliasChoices("CORS_ORIGINS", "API_CORS_ORIGINS"),
     )
+
+    @field_validator("CORS_ORIGINS", mode="before")
+    @classmethod
+    def cors_origins_parse(cls, v: object) -> object:
+        if isinstance(v, str):
+            raw = v.strip()
+            if raw.startswith("["):
+                return json.loads(raw)
+            return [origin.strip() for origin in raw.split(",") if origin.strip()]
+        return v
 
     @field_validator("CORS_ORIGINS")
     @classmethod
     def cors_origins_valid(cls, v: list[str]) -> list[str]:
-        cleaned = [o.strip() for o in v if o.strip()]
+        cleaned = [o.strip().rstrip("/") for o in v if o.strip()]
         if not cleaned:
             return cleaned
         if cleaned == ["*"]:
@@ -321,7 +340,9 @@ class Settings(BaseSettings):
             return self.CORS_ORIGINS
         origins: list[str] = []
         if self.RAILWAY_FRONTEND_URL:
-            origins.append(self.RAILWAY_FRONTEND_URL)
+            # A trailing slash (or path) would never byte-match the browser's
+            # ``Origin`` header, silently breaking CORS — normalise it away.
+            origins.append(self.RAILWAY_FRONTEND_URL.strip().rstrip("/"))
         if self.ENVIRONMENT == "development":
             origins.extend(["http://localhost:3000", "http://127.0.0.1:3000"])
         return origins

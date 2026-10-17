@@ -378,23 +378,36 @@ async def _supervise(name: str, factory: Callable[[], Awaitable[None]]) -> None:
 
 
 async def _interruptible_idle_sleep(seconds: float) -> None:
+    """Idle for *seconds*, waking early on shutdown or a queue notification.
+
+    Earlier this wrapped each ``event.wait()`` in its own
+    ``asyncio.wait_for`` task.  When neither event fired, both tasks raised
+    ``TimeoutError`` *inside a detached task* whose result nobody awaited, so
+    asyncio logged ``Task exception was never retrieved`` every idle cycle
+    (~10 s in production).  We now race the raw ``wait()`` coroutines with an
+    ``asyncio.wait`` timeout and always reap both tasks in ``finally``.
+    """
     if _queue_notify_event is None or _shutdown_event is None:
         await _interruptible_sleep(seconds)
         return
 
-    shutdown_task = asyncio.create_task(
-        asyncio.wait_for(_shutdown_event.wait(), timeout=seconds),
-    )
-    notify_task = asyncio.create_task(
-        asyncio.wait_for(_queue_notify_event.wait(), timeout=seconds),
-    )
+    shutdown_task = asyncio.create_task(_shutdown_event.wait())
+    notify_task = asyncio.create_task(_queue_notify_event.wait())
 
-    _done, pending = await asyncio.wait(
-        {shutdown_task, notify_task},
-        return_when=asyncio.FIRST_COMPLETED,
-    )
-    for t in pending:
-        t.cancel()
+    try:
+        await asyncio.wait(
+            {shutdown_task, notify_task},
+            timeout=seconds,
+            return_when=asyncio.FIRST_COMPLETED,
+        )
+    finally:
+        for task in (shutdown_task, notify_task):
+            if not task.done():
+                task.cancel()
+        # Retrieve results/exceptions (incl. CancelledError) so nothing is
+        # ever reported as "Task exception was never retrieved".
+        await asyncio.gather(shutdown_task, notify_task, return_exceptions=True)
+
     _queue_notify_event.clear()
 
 

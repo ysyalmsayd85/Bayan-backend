@@ -8,7 +8,9 @@ system runs without it (optional dependency).
 Configuration (environment variables)
 -------------------------------------
 ``OTEL_EXPORTER_OTLP_ENDPOINT``
-    OTLP HTTP exporter endpoint (default ``http://localhost:4318/v1/traces``).
+    OTLP HTTP exporter endpoint.  When neither the argument nor this env var
+    (nor ``OTEL_EXPORTER_OTLP_TRACES_ENDPOINT``) is set, tracing export is
+    disabled — a local collector is never assumed.
 ``OTEL_SERVICE_NAME``
     Overrides *service_name* passed to ``init_telemetry``.
 ``OTEL_TRACES_SAMPLE_RATIO``
@@ -76,9 +78,11 @@ def init_telemetry(
         Value for the ``service.name`` resource attribute.  Overridden by
         the ``OTEL_SERVICE_NAME`` env var if set.
     otlp_endpoint:
-        OTLP HTTP exporter endpoint.  Falls back to
-        ``OTEL_EXPORTER_OTLP_ENDPOINT`` env var, then to
-        ``http://localhost:4318/v1/traces``.
+        OTLP HTTP exporter endpoint.  Falls back to the
+        ``OTEL_EXPORTER_OTLP_ENDPOINT`` / ``OTEL_EXPORTER_OTLP_TRACES_ENDPOINT``
+        env vars.  When none of these is set, export stays disabled (a local
+        collector is never assumed) — set ``OTEL_TRACES_EXPORTER=otlp`` to force
+        the ``http://localhost:4318/v1/traces`` default.
     sample_rate:
         Trace sampling ratio (0.0–1.0).  Default 0.1 (sample 10 %) so a
         default deployment does not flood the collector.  Overridden by the
@@ -97,8 +101,29 @@ def init_telemetry(
         logger.info("[Telemetry] Tracing export disabled (OTEL_TRACES_EXPORTER=none).")
         return
 
+    # Default to NO export unless a collector was explicitly configured.  A
+    # hard-coded localhost:4318 fallback made every deployment without a local
+    # collector spam "Connection refused" retry logs and leak export tasks.
+    # An explicit endpoint (arg or standard OTel env var) opts in; setting
+    # OTEL_TRACES_EXPORTER=otlp restores the local-collector default.
+    configured_endpoint = (
+        otlp_endpoint
+        or os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT")
+        or os.environ.get("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT")
+    )
+    if not configured_endpoint:
+        if traces_exporter == "otlp":
+            logger.warning(
+                "[Telemetry] OTEL_TRACES_EXPORTER=otlp set but no OTLP endpoint configured — "
+                "defaulting to http://localhost:4318/v1/traces."
+            )
+            configured_endpoint = "http://localhost:4318/v1/traces"
+        else:
+            logger.info("[Telemetry] Tracing export disabled (no OTEL_EXPORTER_OTLP_ENDPOINT configured).")
+            return
+
     effective_name = os.environ.get("OTEL_SERVICE_NAME") or service_name
-    endpoint = otlp_endpoint or os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT") or "http://localhost:4318/v1/traces"
+    endpoint = configured_endpoint
     effective_rate = _effective_sample_rate(sample_rate)
 
     resource = Resource.create(

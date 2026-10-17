@@ -79,7 +79,31 @@ class TestInitTelemetry:
     @patch("shared.telemetry.TracerProvider")
     @patch("shared.telemetry.ParentBasedTraceIdRatio")
     @patch("shared.telemetry.otel_trace")
-    def test_default_endpoint(
+    def test_disabled_without_configured_endpoint(
+        self,
+        mock_trace,
+        mock_sampler,
+        mock_provider,
+        mock_processor,
+        mock_exporter,
+        monkeypatch,
+        caplog: pytest.LogCaptureFixture,
+    ) -> None:
+        caplog.set_level("INFO")
+        monkeypatch.delenv("OTEL_TRACES_EXPORTER", raising=False)
+        monkeypatch.delenv("OTEL_EXPORTER_OTLP_ENDPOINT", raising=False)
+        monkeypatch.delenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", raising=False)
+        init_telemetry()
+        mock_exporter.assert_not_called()
+        mock_trace.set_tracer_provider.assert_not_called()
+        assert "Tracing export disabled" in caplog.text
+
+    @patch("shared.telemetry.OTLPSpanExporter")
+    @patch("shared.telemetry.BatchSpanProcessor")
+    @patch("shared.telemetry.TracerProvider")
+    @patch("shared.telemetry.ParentBasedTraceIdRatio")
+    @patch("shared.telemetry.otel_trace")
+    def test_env_endpoint_enables_export(
         self,
         mock_trace,
         mock_sampler,
@@ -89,6 +113,27 @@ class TestInitTelemetry:
         monkeypatch,
     ) -> None:
         monkeypatch.delenv("OTEL_TRACES_EXPORTER", raising=False)
+        monkeypatch.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://otel:4318/v1/traces")
+        init_telemetry()
+        mock_exporter.assert_called_once_with(endpoint="http://otel:4318/v1/traces")
+
+    @patch("shared.telemetry.OTLPSpanExporter")
+    @patch("shared.telemetry.BatchSpanProcessor")
+    @patch("shared.telemetry.TracerProvider")
+    @patch("shared.telemetry.ParentBasedTraceIdRatio")
+    @patch("shared.telemetry.otel_trace")
+    def test_explicit_otlp_exporter_uses_localhost_default(
+        self,
+        mock_trace,
+        mock_sampler,
+        mock_provider,
+        mock_processor,
+        mock_exporter,
+        monkeypatch,
+    ) -> None:
+        monkeypatch.setenv("OTEL_TRACES_EXPORTER", "otlp")
+        monkeypatch.delenv("OTEL_EXPORTER_OTLP_ENDPOINT", raising=False)
+        monkeypatch.delenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", raising=False)
         init_telemetry()
         mock_exporter.assert_called_once_with(endpoint="http://localhost:4318/v1/traces")
 
@@ -108,6 +153,7 @@ class TestInitTelemetry:
     ) -> None:
         monkeypatch.setenv("OTEL_SERVICE_NAME", "env-override")
         monkeypatch.delenv("OTEL_TRACES_EXPORTER", raising=False)
+        monkeypatch.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://otel:4318/v1/traces")
         init_telemetry(service_name="arg-name")
         resource = mock_provider.call_args[1]["resource"]
         attrs = resource._attributes if hasattr(resource, "_attributes") else {}
@@ -129,6 +175,7 @@ class TestInitTelemetry:
     ) -> None:
         monkeypatch.setenv("OTEL_TRACES_SAMPLE_RATIO", "0.05")
         monkeypatch.delenv("OTEL_TRACES_EXPORTER", raising=False)
+        monkeypatch.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://otel:4318/v1/traces")
         init_telemetry(service_name="test-svc", sample_rate=0.5)
         mock_sampler.assert_called_once_with(0.05)
 

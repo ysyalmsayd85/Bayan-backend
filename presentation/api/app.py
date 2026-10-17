@@ -150,7 +150,20 @@ def create_app() -> FastAPI:
         allow_origins=_cors_origins,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "X-Admin-Key", "X-Download-Token", "Accept"],
+        # Superset of every request header the API actually reads from the
+        # frontend.  A header omitted here makes the browser's preflight fail
+        # with 400 and silently blocks the real request (auth included).
+        allow_headers=[
+            "Accept",
+            "Authorization",
+            "Content-Type",
+            "Idempotency-Key",
+            "X-Admin-Key",
+            "X-Correlation-ID",
+            "X-Download-Token",
+            "X-Tenant-ID",
+            "X-Trace-ID",
+        ],
     )
 
     # R30: GZip response compression. Sits inside CORS so CORS headers are
