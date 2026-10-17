@@ -46,6 +46,20 @@ class TestTrustedHostsAllowlist:
         assert "bayan-frontend-prod.up.railway.app" in hosts
         assert "*.railway.app" in hosts
 
+    def test_production_non_railway_frontend_still_trusts_railway_api(self) -> None:
+        # Regression: a Vercel (or custom-domain) frontend must not drop the
+        # API's own *.railway.app host from the allowlist.  When it did,
+        # TrustedHostMiddleware returned 400 for every request — including the
+        # browser CORS preflight — and the login screen showed "No response
+        # from server".
+        settings = Settings(
+            ENVIRONMENT="production",
+            RAILWAY_FRONTEND_URL="https://bayan-frontend-two.vercel.app",
+        )
+        hosts = settings.trusted_hosts
+        assert "bayan-frontend-two.vercel.app" in hosts
+        assert "*.railway.app" in hosts
+
     def test_explicit_trusted_hosts_overrides_defaults(self) -> None:
         settings = Settings(
             ENVIRONMENT="production",

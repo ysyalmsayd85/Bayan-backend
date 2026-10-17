@@ -386,8 +386,14 @@ class Settings(BaseSettings):
             except ValueError:
                 pass
         if self.ENVIRONMENT == "production":
-            if any(h.endswith(".railway.app") for h in hosts):
-                hosts.append("*.railway.app")
+            # The API itself is deployed on Railway, so its own *.railway.app
+            # Host must always be trusted — regardless of where the frontend is
+            # hosted (Vercel, a custom domain, ...).  Previously this was gated
+            # on the *frontend* being on Railway, so a Vercel frontend left the
+            # allowlist without the API's own host and TrustedHostMiddleware
+            # (outermost) rejected every request with 400 — including browser
+            # CORS preflights, surfacing as "No response from server".
+            hosts.append("*.railway.app")
         else:
             # [::1] intentionally omitted: Starlette's TrustedHostMiddleware
             # splits the Host header on ':' so IPv6 literals cannot match.
