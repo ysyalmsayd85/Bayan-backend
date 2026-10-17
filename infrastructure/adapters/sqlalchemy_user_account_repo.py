@@ -37,7 +37,7 @@ from shared.errors import AppError
 from shared.ids import UserId
 from shared.result import Err, Ok, Result
 from shared.tenant_context import TenantContext
-from shared.time_utils import utc_now
+from shared.time_utils import to_naive_utc, utc_now
 
 logger = logging.getLogger(__name__)
 
@@ -312,7 +312,11 @@ class SqlalchemyUserAccountRepo(UserRepo):
     ) -> Result[list[User], AppError]:
         tenant_id = TenantContext.get()
         try:
-            cutoff = utc_now() - timedelta(days=older_than_days)
+            # ``deleted_at`` is TIMESTAMP WITHOUT TIME ZONE (naive UTC), so the
+            # bound cutoff must be naive too — binding an aware datetime makes
+            # asyncpg raise "can't subtract offset-naive and offset-aware
+            # datetimes" and the purge job returns UNAVAILABLE (nothing purged).
+            cutoff = to_naive_utc(utc_now() - timedelta(days=older_than_days))
             async with self._session_factory() as session:
                 stmt = select(UserAccountModel).where(
                     UserAccountModel.status == "pending_deletion",

@@ -8,7 +8,10 @@ bootstrap_features.py, and bootstrap_repos.py to eliminate duplication
 from __future__ import annotations
 
 import os
-from typing import overload
+from typing import TYPE_CHECKING, Any, overload
+
+if TYPE_CHECKING:
+    from sqlalchemy.engine.url import URL
 
 
 def require_env(name: str) -> str:
@@ -35,7 +38,7 @@ def optional_env(name: str, default: str | None = None) -> str | None:
     return value
 
 
-def _clean_postgres_query_params(parsed) -> tuple:
+def _clean_postgres_query_params(parsed: URL) -> dict[str, Any]:
     """Remove query parameters unsupported by the installed asyncpg version.
 
     Neon and some providers add parameters like ``channel_binding`` which are

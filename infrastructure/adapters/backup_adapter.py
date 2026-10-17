@@ -13,7 +13,32 @@ import re
 from datetime import UTC, datetime
 from pathlib import Path
 
+from sqlalchemy.engine.url import make_url
+
 logger = logging.getLogger(__name__)
+
+# libpq SSL modes accepted by ``PGSSLMODE`` for pg_dump/pg_restore/psql.
+_LIBPQ_SSL_MODES = frozenset({"disable", "allow", "prefer", "require", "verify-ca", "verify-full"})
+
+
+def _normalize_sslmode(raw: object) -> str | None:
+    """Translate a URL query parameter into a libpq ``PGSSLMODE`` value.
+
+    ``DATABASE_URL`` may carry SSL intent as ``sslmode=require`` (libpq),
+    ``ssl=require`` (asyncpg), or a boolean such as ``ssl=true``.  Only the
+    forms libpq understands can be forwarded to the CLI tools via
+    ``PGSSLMODE``; anything unrecognised is dropped so libpq falls back to its
+    own default instead of failing on an invalid mode.
+    """
+    if raw is None:
+        return None
+    value = str(raw).strip().lower()
+    if value in ("true", "1", "yes", "on"):
+        return "require"
+    if value in ("false", "0", "no", "off"):
+        return "disable"
+    return value if value in _LIBPQ_SSL_MODES else None
+
 
 # SECURITY: Pattern to validate backup filenames (matches admin_system_router.py)
 BACKUP_NAME_PATTERN = re.compile(r"^[a-zA-Z0-9._-]+\.(dump|sql|pgdump)$")
@@ -74,41 +99,48 @@ class BackupAdapter:
         self._parse_database_url()
 
     def _parse_database_url(self) -> None:
-        """Parse database URL to extract connection parameters."""
-        # Remove async driver prefix if present
-        url = self.database_url
-        if "://" in url:
-            url = url.split("://", 1)[1]
+        """Parse ``DATABASE_URL`` into discrete libpq connection parameters.
 
-        # Remove credentials from URL for logging
-        self._db_url_clean = url
+        Uses SQLAlchemy's URL parser instead of ad-hoc string splitting: a
+        provider DSN such as::
 
-        # Parse components
-        if "@" in url:
-            creds, host_part = url.rsplit("@", 1)
-            if ":" in creds:
-                self._db_user, self._db_password = creds.split(":", 1)
-            else:
-                self._db_user = creds
-                self._db_password = ""
-        else:
-            self._db_user = ""
-            self._db_password = ""
-            host_part = url
+            postgresql://user:pass@ep-x.eu-central-1.aws.neon.tech/neondb?sslmode=require
 
-        # Parse host:port/database
-        if "/" in host_part:
-            host_port, self._db_name = host_part.rsplit("/", 1)
-        else:
-            host_port = host_part
-            self._db_name = ""
+        must yield ``dbname=neondb`` — the naive ``rsplit("/")`` approach used
+        to keep the ``?sslmode=require`` query string attached to the database
+        name, so ``pg_dump -d neondb?sslmode=require`` failed with
+        ``invalid connection option "neondb?sslmode"`` and every scheduled
+        backup aborted.
+        """
+        try:
+            url = make_url(self.database_url)
+        except Exception as exc:  # surface any parse failure as ValueError
+            raise ValueError(f"Invalid DATABASE_URL for backup adapter: {exc}") from exc
 
-        if ":" in host_port:
-            self._db_host, port_str = host_port.rsplit(":", 1)
-            self._db_port = port_str
-        else:
-            self._db_host = host_port
-            self._db_port = "5432"
+        self._db_host = url.host or "localhost"
+        self._db_port = str(url.port or 5432)
+        self._db_user = url.username or ""
+        self._db_password = url.password or ""
+        self._db_name = url.database or ""
+
+        if not self._db_name:
+            raise ValueError("DATABASE_URL has no database name; cannot run pg_dump.")
+
+        query = dict(url.query) if url.query else {}
+        self._sslmode = _normalize_sslmode(query.get("sslmode") or query.get("ssl") or query.get("ssl_mode"))
+
+    def _connection_env(self) -> dict[str, str]:
+        """Return a subprocess environment carrying credentials and SSL mode.
+
+        The password and SSL mode are passed via ``PGPASSWORD``/``PGSSLMODE``
+        rather than the command line so they never appear in ``ps`` output.
+        """
+        env = os.environ.copy()
+        if self._db_password:
+            env["PGPASSWORD"] = self._db_password
+        if self._sslmode:
+            env["PGSSLMODE"] = self._sslmode
+        return env
 
     async def create_backup(self, name: str | None = None) -> Path:
         """Create a new database backup.
@@ -141,8 +173,7 @@ class BackupAdapter:
         backup_path = self.backup_dir / name
         logger.info("[Backup] Creating backup: %s", name)
 
-        env = os.environ.copy()
-        env["PGPASSWORD"] = self._db_password
+        env = self._connection_env()
 
         cmd = [
             "pg_dump",
@@ -206,8 +237,7 @@ class BackupAdapter:
         auth failure, non-numeric output) — callers must treat that as
         "unknown" and fail closed.
         """
-        env = os.environ.copy()
-        env["PGPASSWORD"] = self._db_password
+        env = self._connection_env()
         cmd = [
             "psql",
             "-h",
@@ -283,8 +313,7 @@ class BackupAdapter:
 
         logger.warning("[Backup] Restoring from: %s", backup_path.name)
 
-        env = os.environ.copy()
-        env["PGPASSWORD"] = self._db_password
+        env = self._connection_env()
 
         cmd = [
             "pg_restore",
