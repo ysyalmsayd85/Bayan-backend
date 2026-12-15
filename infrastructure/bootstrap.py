@@ -183,11 +183,12 @@ class FakeBot:
 
 
 async def _create_redis_client():
-    """Create and ping Redis client."""
+    """Create and ping Redis client, closing it if initialization fails."""
     from redis.asyncio import Redis
 
     redis_url = _require_env("REDIS_URL")
     logger.info("[Bootstrap] Connecting to Redis …")
+
     client: Redis = Redis.from_url(
         redis_url,
         decode_responses=True,
@@ -197,15 +198,24 @@ async def _create_redis_client():
         max_connections=20,
         socket_keepalive=True,
     )
-    ping_result = client.ping()
-    if inspect.isawaitable(ping_result):
-        await ping_result
+
+    try:
+        ping_result = client.ping()
+        if inspect.isawaitable(ping_result):
+            await ping_result
+    except BaseException:
+        try:
+            await client.aclose()
+        except Exception:
+            logger.exception("[Bootstrap] Failed to close Redis after ping failure.")
+        raise
+
     logger.info("[Bootstrap] Redis connection established.")
     return client
 
 
 async def _create_http_session() -> aiohttp.ClientSession:
-    """Create aiohttp session with optional custom DNS resolver."""
+    """Create aiohttp session and release connector if session creation fails."""
     try:
         import aiodns  # noqa: F401
 
@@ -216,24 +226,29 @@ async def _create_http_session() -> aiohttp.ClientSession:
             enable_cleanup_closed=True,
             resolver=resolver,
         )
-        logger.info("[Bootstrap] Custom DNS Resolver (8.8.8.8 / 1.1.1.1) configured.")
+        logger.info("[Bootstrap] Custom DNS Resolver configured.")
     except ImportError:
-        logger.warning("[Bootstrap] aiodns not found, falling back to default DNS.")
+        logger.warning("[Bootstrap] aiodns not found; using default DNS.")
         connector = aiohttp.TCPConnector(
             limit=20,
             ttl_dns_cache=300,
             enable_cleanup_closed=True,
         )
 
-    timeout = aiohttp.ClientTimeout(total=60, connect=10)
-    session = aiohttp.ClientSession(
-        connector=connector,
-        timeout=timeout,
-        headers={"User-Agent": USER_AGENT},
-    )
+    try:
+        session = aiohttp.ClientSession(
+            connector=connector,
+            timeout=aiohttp.ClientTimeout(total=60, connect=10),
+            headers={"User-Agent": USER_AGENT},
+        )
+    except BaseException:
+        close_result = connector.close()
+        if inspect.isawaitable(close_result):
+            await close_result
+        raise
+
     logger.info("[Bootstrap] aiohttp ClientSession created.")
     return session
-
 
 # ════════════════════════════════════════════════════════════════════════════
 # Dependency wiring (orchestrator)
@@ -280,26 +295,27 @@ async def setup_dependencies(bot: Any) -> None:
 
     _di = bot._di_container
 
-    # ── 1. I/O Resources ─────────────────────────────────────────────────
+        # ── 1. I/O Resources + transactional wiring ───────────────────────
     _io_resources: list[Any] = []
 
-    redis_client = await _create_redis_client()
-    _io_resources.append(redis_client)
-    http_session = await _create_http_session()
-    _io_resources.append(http_session)
-
-    _di.register_instance(type(redis_client).__mro__[0], redis_client)
-    _di.register_instance(aiohttp.ClientSession, http_session)
-
     try:
-        # ── 2. Core infrastructure (DB engine, cache, file storage) ────────
+        redis_client = await _create_redis_client()
+        _io_resources.append(redis_client)
+
+        http_session = await _create_http_session()
+        _io_resources.append(http_session)
+
+        _di.register_instance(type(redis_client).__mro__[0], redis_client)
+        _di.register_instance(aiohttp.ClientSession, http_session)
+
+        # ── 2. Core infrastructure ────────────────────────────────────
         core = await setup_core(redis_client, http_session)
 
-        # ── 3. Repositories ───────────────────────────────────────────────
+        # ── 3. Repositories ───────────────────────────────────────────
         settings = get_settings()
         repos = await setup_repositories(bot, settings)
 
-        # ── 4. Auth infrastructure + use cases ────────────────────────────
+        # ── 4. Auth infrastructure ────────────────────────────────────
         auth = await setup_auth(
             bot=bot,
             redis_client=redis_client,
@@ -308,7 +324,7 @@ async def setup_dependencies(bot: Any) -> None:
             file_storage=core.file_storage,
         )
 
-        # ── 5. Feature use cases + external adapters ──────────────────────
+        # ── 5. Feature use cases ──────────────────────────────────────
         await setup_features(
             bot=bot,
             redis_client=redis_client,
@@ -323,23 +339,41 @@ async def setup_dependencies(bot: Any) -> None:
         bot._di_wired = True
         logger.info("[Bootstrap] ── Dependency wiring complete ──")
 
-    except Exception as exc:
-        # FIX M-5: Close created I/O resources in reverse order
+    except BaseException:
         logger.critical(
-            "[Bootstrap] Dependency wiring failed at partial state: %s",
-            exc,
+            "[Bootstrap] Dependency wiring failed; rolling back partial state.",
             exc_info=True,
         )
+
+        # DB is created after Redis and HTTP, so dispose it first.
+        try:
+            from infrastructure.database.engine import close_db_engine
+            await close_db_engine()
+        except Exception:
+            logger.exception("[Bootstrap] Database rollback failed.")
+
+        # The decorator must not retain a cache adapter backed by closed Redis.
+        try:
+            from application.use_cases.decorators import set_cache_port
+            set_cache_port(None)
+        except Exception:
+            logger.exception("[Bootstrap] Cache-port reset failed.")
+
+        # Close only bootstrap-owned resources, in reverse creation order.
         for resource in reversed(_io_resources):
             try:
                 if hasattr(resource, "aclose"):
                     await resource.aclose()
                 elif hasattr(resource, "close"):
-                    close_result = resource.close()
-                    if inspect.isawaitable(close_result):
-                        await close_result
-            except Exception as cleanup_exc:
-                logger.debug("[Bootstrap] Cleanup error: %s", cleanup_exc)
+                    result = resource.close()
+                    if inspect.isawaitable(result):
+                        await result
+            except Exception:
+                logger.exception("[Bootstrap] Resource rollback failed.")
+
+        # Discard all partially registered dependencies.
+        bot._di_container = DiContainer()
+        bot._di_wired = False
         raise
 
 
