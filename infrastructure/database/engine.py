@@ -231,29 +231,40 @@ def get_pool_stats() -> dict:
 
 
 async def close_db_engine() -> None:
-    """Dispose of the async SQLAlchemy engines.
+    """Dispose write/read engines exactly once and reset all globals."""
+    global _engine, _async_session_factory
+    global _read_engine, _read_session_factory
 
-    Should be called during application teardown.
-    """
-    global _engine, _async_session_factory, _read_engine, _read_session_factory
+    write_engine = _engine
+    read_engine = _read_engine
 
-    if _engine is not None:
-        try:
-            await _engine.dispose()
-            logger.info("[DB Engine] Write engine disposed.")
-        except RuntimeError:
-            logger.warning("[DB Engine] Write engine dispose skipped — event loop closed.")
-        _engine = None
-        _async_session_factory = None
-
-    if _read_engine is not None and _read_engine is not _engine:
-        try:
-            await _read_engine.dispose()
-            logger.info("[DB Engine] Read engine disposed.")
-        except RuntimeError:
-            logger.warning("[DB Engine] Read engine dispose skipped — event loop closed.")
+    # Reset references regardless of disposal outcome.
+    _engine = None
+    _async_session_factory = None
     _read_engine = None
     _read_session_factory = None
+
+    engines = []
+    if write_engine is not None:
+        engines.append(("write", write_engine))
+
+    if read_engine is not None and read_engine is not write_engine:
+        engines.append(("read", read_engine))
+
+    errors: list[Exception] = []
+
+    for label, engine in engines:
+        try:
+            await engine.dispose()
+            logger.info("[DB Engine] %s engine disposed.", label.capitalize())
+        except Exception as exc:
+            errors.append(exc)
+            logger.exception("[DB Engine] Failed to dispose %s engine.", label)
+
+    if errors:
+        raise RuntimeError(
+            f"Failed to dispose {len(errors)} database engine(s)."
+        ) from errors[0]
 
 
 def get_async_engine():
