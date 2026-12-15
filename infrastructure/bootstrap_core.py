@@ -100,20 +100,32 @@ async def setup_core(
     read_url_raw = os.environ.get("DATABASE_READ_URL", "")
     read_dsn = to_async_dsn(read_url_raw) if read_url_raw else None
 
-    init_db_engine(async_dsn, echo=False, read_url=read_dsn)
-    assert_pool_budget(
-        pool_size=5,
-        max_overflow=5,
-        workers=int(os.environ.get("API_WORKERS", "1")),
-    )
-    await warm_db_connections()
+        try:
+        init_db_engine(async_dsn, echo=False, read_url=read_dsn)
 
-    # ── Seed RBAC roles / permissions (idempotent, first-boot) ─────────────
-    from infrastructure.database.engine import get_async_session_factory
-    from infrastructure.database.seed_rbac import seed_rbac
+        assert_pool_budget(
+            pool_size=5,
+            max_overflow=5,
+            workers=int(os.environ.get("API_WORKERS", "1")),
+        )
 
-    session_factory = get_async_session_factory()
-    async with session_factory() as session:
-        await seed_rbac(session)
+        await warm_db_connections()
 
+        from infrastructure.database.engine import get_async_session_factory
+        from infrastructure.database.seed_rbac import seed_rbac
+
+        session_factory = get_async_session_factory()
+        async with session_factory() as session:
+            await seed_rbac(session)
+
+    except BaseException:
+        from infrastructure.database.engine import close_db_engine
+
+        try:
+            await close_db_engine()
+        except Exception:
+            logger.exception("[Bootstrap] Failed to rollback database initialization.")
+
+        _set_cache_port(None)
+        raise
     return CoreResult(cache=cache, file_storage=file_storage)
