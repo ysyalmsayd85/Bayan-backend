@@ -1,3 +1,4 @@
+
 """infrastructure/bootstrap.py.
 
 ──────────────────────────────────────────────────────────────────────────────
@@ -29,7 +30,7 @@ ACCUMULATED PHASES (read this header before editing!)
     - Object storage is selected by STORAGE_BACKEND: Cloudflare R2 in
       production (R2StorageAdapter), local filesystem for dev.
     - UploadBookUseCase / NotifyUsersUseCase are now presentation-agnostic
-      (no TelegramPort).  The Telegram notify adapter is built only for the
+      (no TelegramPort). The Telegram notify adapter is built only for the
       live bot (DepsBot) and registered under TelegramPort for the Telegram
       presentation layer to deliver notifications.
     - BookRequestRepo / AuditRepo are now registered in the DI container so
@@ -49,7 +50,7 @@ ACCUMULATED PHASES (read this header before editing!)
  * S9 (SaaS Transformation):
     - Entrypoint consolidation: bot_main, api_main, worker_main are canonical.
     - DI upgraded to punq: resolve() uses DiContainer (punq), get() redirects
-      to resolve() for type keys.  String keys remain in _deps for teardown.
+      to resolve() for type keys. String keys remain in _deps for teardown.
  * STAGE 2.1 (2026-07-11): Bootstrap refactored into 4 sub-modules.
     - bootstrap_core    — I/O resources + DB engine + cache
     - bootstrap_repos   — All repositories
@@ -57,14 +58,17 @@ ACCUMULATED PHASES (read this header before editing!)
     - bootstrap_features — Feature use cases + external adapters
     - This file becomes a slim orchestrator.
 
+* PHASE 5 (2026-12-15): Unified bot and worker teardown.
+    - Shared _teardown_container implementation.
+    - Optional DI dependency resolution and safe resource closure.
+    - Reverse-order resource cleanup and DI container reset.
+
 If you patch this file again, append a phase marker at the top of the
 relevant block (search for "Phase NN" to find the right home).
 """
 
 from __future__ import annotations
 
-import asyncio
-import contextlib
 import inspect
 import logging
 from collections.abc import Callable
@@ -101,6 +105,7 @@ class DepsBot(Bot):
 
     @overload
     def get(self, key: Callable[..., _T]) -> _T: ...
+
     @overload
     def get(self, key: type[_T]) -> _T: ...
 
@@ -134,10 +139,10 @@ class FakeBot:
     one dict → race conditions and dependency contamination between processes.
     Now initialised in ``__init__`` as instance-level.
 
-     S9
-     ──
-     ``resolve()`` now resolves through the punq-backed DiContainer.
-     ``get()`` is an alias for ``resolve()``.
+    S9
+    ──
+    ``resolve()`` now resolves through the punq-backed DiContainer.
+    ``get()`` is an alias for ``resolve()``.
     """
 
     def __init__(self, token: str = "", **kwargs: object) -> None:  # nosec B107
@@ -156,7 +161,9 @@ class FakeBot:
         try:
             return self._di_container.resolve(key)
         except KeyError:
-            raise KeyError(f"[FakeBot] DI key {key!r} not registered in punq container.") from None
+            raise KeyError(
+                f"[FakeBot] DI key {key!r} not registered in punq container."
+            ) from None
 
     async def delete_webhook(self, **kwargs: object) -> None:
         """Drop the webhook (no-op for fake bot)."""
@@ -207,7 +214,9 @@ async def _create_redis_client():
         try:
             await client.aclose()
         except Exception:
-            logger.exception("[Bootstrap] Failed to close Redis after ping failure.")
+            logger.exception(
+                "[Bootstrap] Failed to close Redis after ping failure."
+            )
         raise
 
     logger.info("[Bootstrap] Redis connection established.")
@@ -219,7 +228,9 @@ async def _create_http_session() -> aiohttp.ClientSession:
     try:
         import aiodns  # noqa: F401
 
-        resolver = aiohttp.AsyncResolver(nameservers=["8.8.8.8", "1.1.1.1"])
+        resolver = aiohttp.AsyncResolver(
+            nameservers=["8.8.8.8", "1.1.1.1"]
+        )
         connector = aiohttp.TCPConnector(
             limit=20,
             ttl_dns_cache=300,
@@ -227,8 +238,11 @@ async def _create_http_session() -> aiohttp.ClientSession:
             resolver=resolver,
         )
         logger.info("[Bootstrap] Custom DNS Resolver configured.")
+
     except ImportError:
-        logger.warning("[Bootstrap] aiodns not found; using default DNS.")
+        logger.warning(
+            "[Bootstrap] aiodns not found; using default DNS."
+        )
         connector = aiohttp.TCPConnector(
             limit=20,
             ttl_dns_cache=300,
@@ -249,6 +263,7 @@ async def _create_http_session() -> aiohttp.ClientSession:
 
     logger.info("[Bootstrap] aiohttp ClientSession created.")
     return session
+
 
 # ════════════════════════════════════════════════════════════════════════════
 # Dependency wiring (orchestrator)
@@ -274,13 +289,9 @@ async def setup_dependencies(bot: Any) -> None:
 
     # Double-init protection.
     #
-    # FakeBot / DepsBot create an *empty* ``_di_container`` in ``__init__``, so
-    # the mere presence of that attribute cannot distinguish "never wired" from
-    # "already wired" — the previous ``hasattr`` check therefore warned on the
-    # very first wiring and would silently re-register (punq overwrites on
-    # duplicate keys) on a genuine second call, leaking the previous Redis
-    # client, HTTP session and DB engine.  Track wiring with a dedicated flag
-    # and make re-wiring a no-op so resources are never duplicated/overwritten.
+    # FakeBot / DepsBot create an empty _di_container in __init__, so the
+    # mere presence of that attribute cannot distinguish "never wired" from
+    # "already wired". Track wiring with a dedicated flag.
     if getattr(bot, "_di_wired", False):
         logger.warning(
             "[Bootstrap] Container already wired — skipping re-wiring to avoid "
@@ -288,14 +299,16 @@ async def setup_dependencies(bot: Any) -> None:
         )
         return
 
-    logger.info("[Bootstrap] ── Starting dependency wiring ──────────────────")
+    logger.info(
+        "[Bootstrap] ── Starting dependency wiring ──────────────────"
+    )
 
     if not hasattr(bot, "_di_container"):
         bot._di_container = DiContainer()
 
     _di = bot._di_container
 
-        # ── 1. I/O Resources + transactional wiring ───────────────────────
+    # ── 1. I/O Resources + transactional wiring ───────────────────────
     _io_resources: list[Any] = []
 
     try:
@@ -305,8 +318,14 @@ async def setup_dependencies(bot: Any) -> None:
         http_session = await _create_http_session()
         _io_resources.append(http_session)
 
-        _di.register_instance(type(redis_client).__mro__[0], redis_client)
-        _di.register_instance(aiohttp.ClientSession, http_session)
+        _di.register_instance(
+            type(redis_client).__mro__[0],
+            redis_client,
+        )
+        _di.register_instance(
+            aiohttp.ClientSession,
+            http_session,
+        )
 
         # ── 2. Core infrastructure ────────────────────────────────────
         core = await setup_core(redis_client, http_session)
@@ -337,7 +356,9 @@ async def setup_dependencies(bot: Any) -> None:
         )
 
         bot._di_wired = True
-        logger.info("[Bootstrap] ── Dependency wiring complete ──")
+        logger.info(
+            "[Bootstrap] ── Dependency wiring complete ──"
+        )
 
     except BaseException:
         logger.critical(
@@ -348,28 +369,38 @@ async def setup_dependencies(bot: Any) -> None:
         # DB is created after Redis and HTTP, so dispose it first.
         try:
             from infrastructure.database.engine import close_db_engine
+
             await close_db_engine()
         except Exception:
-            logger.exception("[Bootstrap] Database rollback failed.")
+            logger.exception(
+                "[Bootstrap] Database rollback failed."
+            )
 
         # The decorator must not retain a cache adapter backed by closed Redis.
         try:
             from application.use_cases.decorators import set_cache_port
+
             set_cache_port(None)
         except Exception:
-            logger.exception("[Bootstrap] Cache-port reset failed.")
+            logger.exception(
+                "[Bootstrap] Cache-port reset failed."
+            )
 
         # Close only bootstrap-owned resources, in reverse creation order.
         for resource in reversed(_io_resources):
             try:
                 if hasattr(resource, "aclose"):
-                    await resource.aclose()
+                    result = resource.aclose()
+                    if inspect.isawaitable(result):
+                        await result
                 elif hasattr(resource, "close"):
                     result = resource.close()
                     if inspect.isawaitable(result):
                         await result
             except Exception:
-                logger.exception("[Bootstrap] Resource rollback failed.")
+                logger.exception(
+                    "[Bootstrap] Resource rollback failed."
+                )
 
         # Discard all partially registered dependencies.
         bot._di_container = DiContainer()
@@ -378,118 +409,134 @@ async def setup_dependencies(bot: Any) -> None:
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# Teardowns
+# Unified teardown — Bot and Worker
+# PHASE 5 (2026-12-15)
 # ════════════════════════════════════════════════════════════════════════════
+
+
+async def _close_di_dependency(
+    di: Any,
+    dependency_type: type[Any],
+) -> None:
+    """Resolve and close one optional DI dependency."""
+    try:
+        dependency = di.resolve(dependency_type)
+    except Exception:
+        return
+
+    close_method = getattr(dependency, "aclose", None)
+
+    if close_method is None:
+        close_method = getattr(dependency, "close", None)
+
+    if close_method is None:
+        return
+
+    result = close_method()
+
+    if inspect.isawaitable(result):
+        await result
+
+
+async def _teardown_container(container: Any) -> None:
+    """Close owned resources in reverse initialization order."""
+    di = getattr(container, "_di_container", None)
+
+    if di is None:
+        logger.warning(
+            "[Bootstrap] No DI container found."
+        )
+        return
+
+    # Adapters/features are created after core resources.
+    adapter_types = (
+        ScraperPort,
+        GoogleBooksMetadataAdapter,
+        OpenLibraryDiscoveryAdapter,
+        BillingPort,
+    )
+
+    for dependency_type in adapter_types:
+        try:
+            await _close_di_dependency(
+                di,
+                dependency_type,
+            )
+        except Exception:
+            logger.exception(
+                "[Bootstrap] Failed to close dependency %s.",
+                dependency_type.__name__,
+            )
+
+    # DB was initialized after Redis and HTTP.
+    try:
+        from infrastructure.database.engine import close_db_engine
+
+        await close_db_engine()
+
+    except Exception:
+        logger.exception(
+            "[Bootstrap] Database teardown failed."
+        )
+
+    # HTTP and Redis are bootstrap-owned shared resources.
+    try:
+        await _close_di_dependency(
+            di,
+            aiohttp.ClientSession,
+        )
+
+    except Exception:
+        logger.exception(
+            "[Bootstrap] HTTP session teardown failed."
+        )
+
+    try:
+        from redis.asyncio import Redis as RedisType
+
+        await _close_di_dependency(
+            di,
+            RedisType,
+        )
+
+    except Exception:
+        logger.exception(
+            "[Bootstrap] Redis teardown failed."
+        )
+
+    # Remove the module-level cache reference before discarding the container.
+    try:
+        from application.use_cases.decorators import set_cache_port
+
+        set_cache_port(None)
+
+    except Exception:
+        logger.exception(
+            "[Bootstrap] Cache-port reset failed."
+        )
+
+    # A fresh container is required for a subsequent setup_dependencies call.
+    container._di_container = DiContainer()
+    container._di_wired = False
 
 
 async def teardown_dependencies(bot: DepsBot) -> None:
     """Close every long-lived resource owned by the live bot DI graph."""
-    logger.info("[Bootstrap] ── Tearing down dependencies ─────────────────")
-    closers = []
-    _di = bot._di_container
+    logger.info(
+        "[Bootstrap] ── Tearing down dependencies ──"
+    )
 
-    # Scraper facade (closes all 5 underlying adapters)
-    with contextlib.suppress(Exception):
-        scraper = _di.resolve(ScraperPort)  # type: ignore[type-abstract]
-        if hasattr(scraper, "aclose"):
-            closers.append(scraper.aclose())
+    await _teardown_container(bot)
 
-    # Phase 3: Google Books HTTP client
-    with contextlib.suppress(Exception):
-        metadata_adapter = _di.resolve(GoogleBooksMetadataAdapter)
-        if hasattr(metadata_adapter, "aclose"):
-            closers.append(metadata_adapter.aclose())
-
-    # Phase 4: OpenLibrary HTTP client
-    with contextlib.suppress(Exception):
-        discovery_adapter = _di.resolve(OpenLibraryDiscoveryAdapter)
-        if hasattr(discovery_adapter, "aclose"):
-            closers.append(discovery_adapter.aclose())
-
-    # P1-2: Stripe billing HTTP client (Mock adapter has no aclose)
-    with contextlib.suppress(Exception):
-        billing_port = _di.resolve(BillingPort)  # type: ignore[type-abstract]
-        if hasattr(billing_port, "aclose"):
-            closers.append(billing_port.aclose())
-
-    # Shared aiohttp session
-    with contextlib.suppress(Exception):
-        http_session = _di.resolve(aiohttp.ClientSession)
-        if not http_session.closed:
-            closers.append(http_session.close())
-
-    # Redis
-    with contextlib.suppress(Exception):
-        from redis.asyncio import Redis as _RedisType
-
-        redis_client = _di.resolve(_RedisType)
-        closers.append(redis_client.aclose())
-
-    # BAYAN AUTH MIGRATION — Phase 11: dispose SQLAlchemy engine
-    try:
-        from infrastructure.database.engine import close_db_engine
-
-        await close_db_engine()
-    except Exception as exc:
-        logger.warning("[Bootstrap] Error disposing SQLAlchemy engine: %s", exc)
-
-    if closers:
-        await asyncio.gather(*closers, return_exceptions=True)
-    logger.info("[Bootstrap] ── Teardown complete ──────────────────────────")
+    logger.info(
+        "[Bootstrap] ── Teardown complete ──"
+    )
 
 
 async def teardown_worker_dependencies(container: object) -> None:
-    """Close worker-owned resources (subset of the bot teardown)."""
-    _di = getattr(container, "_di_container", None)
-    if _di is None:
-        logger.warning("[Bootstrap] No _di_container found — skipping teardown")
-        return
+    """Close worker-owned resources."""
+    await _teardown_container(container)
 
-    # Scraper facade
-    with contextlib.suppress(Exception):
-        scraper = _di.resolve(ScraperPort)
-        if hasattr(scraper, "aclose"):
-            await scraper.aclose()
-
-    # Phase 3: Google Books HTTP client
-    with contextlib.suppress(Exception):
-        metadata_adapter = _di.resolve(GoogleBooksMetadataAdapter)
-        if hasattr(metadata_adapter, "aclose"):
-            await metadata_adapter.aclose()
-
-    # Phase 4: OpenLibrary HTTP client
-    with contextlib.suppress(Exception):
-        discovery_adapter = _di.resolve(OpenLibraryDiscoveryAdapter)
-        if hasattr(discovery_adapter, "aclose"):
-            await discovery_adapter.aclose()
-
-    # P1-2: Stripe billing HTTP client (Mock adapter has no aclose)
-    with contextlib.suppress(Exception):
-        billing_port = _di.resolve(BillingPort)  # type: ignore[type-abstract]
-        if hasattr(billing_port, "aclose"):
-            await billing_port.aclose()
-
-    # Shared aiohttp session
-    with contextlib.suppress(Exception):
-        import aiohttp
-
-        http_session = _di.resolve(aiohttp.ClientSession)
-        if not http_session.closed:
-            await http_session.close()
-
-    # Redis
-    with contextlib.suppress(Exception):
-        from redis.asyncio import Redis as _RedisType
-
-        redis_client = _di.resolve(_RedisType)
-        await redis_client.aclose()
-
-    # BAYAN AUTH MIGRATION — Phase 11: dispose SQLAlchemy engine
-    try:
-        from infrastructure.database.engine import close_db_engine
-
-        await close_db_engine()
-    except Exception as exc:
-        logger.warning("[Bootstrap] Error disposing SQLAlchemy engine: %s", exc)
-
-    logger.info("[Bootstrap] Worker resources closed.")
+    logger.info(
+        "[Bootstrap] Worker resources closed."
+    )
