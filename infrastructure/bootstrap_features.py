@@ -311,10 +311,9 @@ async def setup_features(
     settings = get_settings()
     result = FeatureResult()
 
-    # ── Scraper Adapters ────────────────────────────────────────────────
+    # ── Scraper Adapters (Book Import subsystem) ───────────────────────
     logger.info("[Bootstrap] Wiring infrastructure adapters …")
 
-    from application.ports.external.scraper_port import ScraperPort
     from application.ports.external.telegram_port import TelegramPort
     from application.use_cases.decorators import (
         set_cache_port as _set_cache_port,
@@ -322,50 +321,64 @@ async def setup_features(
     from application.use_cases.decorators import (
         set_tenant_cache_ttl as _set_tenant_cache_ttl,
     )
-    from infrastructure.adapters.annas_archive_adapter import AnnasArchiveAdapter
-    from infrastructure.adapters.archive_org_adapter import ArchiveOrgAdapter
-    from infrastructure.adapters.arxiv_adapter import ArxivAdapter
-    from infrastructure.adapters.foulabook_adapter import FoulaBookAdapter
-    from infrastructure.adapters.libgen_adapter import LibgenAdapter
-    from infrastructure.adapters.scraper_adapter import ScraperAdapter
     from infrastructure.adapters.telegram_notify_adapter import TelegramNotifyAdapter
 
-    archive_adapter = ArchiveOrgAdapter() if _optional_env("SCRAPER_DISABLE_ARCHIVE", "0") != "1" else None
-    libgen_adapter = LibgenAdapter() if _optional_env("SCRAPER_DISABLE_LIBGEN", "0") != "1" else None
-    annas_adapter = AnnasArchiveAdapter() if _optional_env("SCRAPER_DISABLE_ANNAS", "0") != "1" else None
-    foula_adapter = FoulaBookAdapter() if _optional_env("SCRAPER_DISABLE_FOULABOOK", "0") != "1" else None
-    arxiv_adapter = ArxivAdapter() if _optional_env("SCRAPER_DISABLE_ARXIV", "0") != "1" else None
+    if settings.BOOK_IMPORT_ENABLED:
+        try:
+            from application.ports.external.scraper_port import ScraperPort
+            from infrastructure.adapters.annas_archive_adapter import AnnasArchiveAdapter
+            from infrastructure.adapters.archive_org_adapter import ArchiveOrgAdapter
+            from infrastructure.adapters.arxiv_adapter import ArxivAdapter
+            from infrastructure.adapters.foulabook_adapter import FoulaBookAdapter
+            from infrastructure.adapters.libgen_adapter import LibgenAdapter
+            from infrastructure.adapters.scraper_adapter import ScraperAdapter
 
-    result.scraper = ScraperAdapter(
-        archive_adapter=archive_adapter,
-        libgen_adapter=libgen_adapter,
-        annas_adapter=annas_adapter,
-        foula_adapter=foula_adapter,
-        arxiv_adapter=arxiv_adapter,
-    )
+            archive_adapter = ArchiveOrgAdapter() if _optional_env("SCRAPER_DISABLE_ARCHIVE", "0") != "1" else None
+            libgen_adapter = LibgenAdapter() if _optional_env("SCRAPER_DISABLE_LIBGEN", "0") != "1" else None
+            annas_adapter = AnnasArchiveAdapter() if _optional_env("SCRAPER_DISABLE_ANNAS", "0") != "1" else None
+            foula_adapter = FoulaBookAdapter() if _optional_env("SCRAPER_DISABLE_FOULABOOK", "0") != "1" else None
+            arxiv_adapter = ArxivAdapter() if _optional_env("SCRAPER_DISABLE_ARXIV", "0") != "1" else None
 
-    _active_sources = [
-        name
-        for name, adp in (
-            ("archive_org", archive_adapter),
-            ("libgen", libgen_adapter),
-            ("annas_archive", annas_adapter),
-            ("foulabook", foula_adapter),
-            ("arxiv", arxiv_adapter),
-        )
-        if adp is not None
-    ]
-    if not _active_sources:
-        raise RuntimeError(
-            "All scraper sources are disabled. Unset at least one of "
-            "SCRAPER_DISABLE_ARCHIVE / _LIBGEN / _ANNAS / _FOULABOOK / _ARXIV "
-            "to enable a source."
-        )
-    logger.info(
-        "[Bootstrap] ScraperAdapter wired with %d source(s): %s",
-        len(_active_sources),
-        ", ".join(_active_sources),
-    )
+            result.scraper = ScraperAdapter(
+                archive_adapter=archive_adapter,
+                libgen_adapter=libgen_adapter,
+                annas_adapter=annas_adapter,
+                foula_adapter=foula_adapter,
+                arxiv_adapter=arxiv_adapter,
+            )
+
+            _active_sources = [
+                name
+                for name, adp in (
+                    ("archive_org", archive_adapter),
+                    ("libgen", libgen_adapter),
+                    ("annas_archive", annas_adapter),
+                    ("foulabook", foula_adapter),
+                    ("arxiv", arxiv_adapter),
+                )
+                if adp is not None
+            ]
+            if not _active_sources:
+                logger.warning(
+                    "[Bootstrap] BOOK_IMPORT_ENABLED=true but all scraper sources are disabled; book import has no active sources."
+                )
+            else:
+                logger.info(
+                    "[Bootstrap] ScraperAdapter wired with %d source(s): %s",
+                    len(_active_sources),
+                    ", ".join(_active_sources),
+                )
+        except Exception as exc:
+            # Fault isolation: broken/missing optional import deps must not kill core.
+            result.scraper = None
+            logger.error(
+                "[Bootstrap] Book import adapter wiring failed; core will continue without import: %s",
+                exc,
+                exc_info=True,
+            )
+    else:
+        result.scraper = None
+        logger.info("[Bootstrap] Book import disabled (BOOK_IMPORT_ENABLED=false) — scraper adapters not loaded.")
 
     # ── Object Storage ──────────────────────────────────────────────────
     from application.ports.external.file_storage_port import FileStoragePort
@@ -654,28 +667,33 @@ async def setup_features(
         "OK" if google_books_api_key else "anonymous",
     )
 
-    # ── Daily Discovery ─────────────────────────────────────────────────
-    from application.use_cases.run_daily_discovery_use_case import RunDailyDiscoveryUseCase
-    from infrastructure.adapters.openlibrary_discovery_adapter import OpenLibraryDiscoveryAdapter
+    # ── Daily Discovery (Book Import subsystem) ─────────────────────────
+    if settings.BOOK_IMPORT_ENABLED:
+        from application.use_cases.run_daily_discovery_use_case import RunDailyDiscoveryUseCase
+        from infrastructure.adapters.openlibrary_discovery_adapter import OpenLibraryDiscoveryAdapter
 
-    result.discovery_adapter = OpenLibraryDiscoveryAdapter(
-        timeout_seconds=30.0,
-        rate_limit_retries=3,
-        inter_call_delay_seconds=2.0,
-    )
+        result.discovery_adapter = OpenLibraryDiscoveryAdapter(
+            timeout_seconds=30.0,
+            rate_limit_retries=3,
+            inter_call_delay_seconds=2.0,
+        )
 
-    result.daily_discovery_uc = RunDailyDiscoveryUseCase(
-        tenant_id=DEFAULT_TENANT_ID,
-        discovery=result.discovery_adapter,
-        book_repo=result.book_repo,
-        queue_repo=result.daily_queue_repo,
-        cache=result.cache,
-        queue_maxsize=200,
-        api_concurrency=2,
-        page_size=50,
-        min_score=4.0,
-    )
-    logger.info("[Bootstrap] Daily Discovery use case wired (OpenLibrary).")
+        result.daily_discovery_uc = RunDailyDiscoveryUseCase(
+            tenant_id=DEFAULT_TENANT_ID,
+            discovery=result.discovery_adapter,
+            book_repo=result.book_repo,
+            queue_repo=result.daily_queue_repo,
+            cache=result.cache,
+            queue_maxsize=200,
+            api_concurrency=2,
+            page_size=50,
+            min_score=4.0,
+        )
+        logger.info("[Bootstrap] Daily Discovery use case wired (OpenLibrary).")
+    else:
+        result.discovery_adapter = None
+        result.daily_discovery_uc = None
+        logger.info("[Bootstrap] Book import disabled — daily discovery not wired.")
 
     # ── Notification Dispatcher ─────────────────────────────────────────
     from infrastructure.adapters.redis_stream_dispatcher import RedisStreamNotificationDispatcher
@@ -689,22 +707,27 @@ async def setup_features(
         notification_repo=result.notification_repo,
     )
 
-    # ── Harvest ─────────────────────────────────────────────────────────
-    from application.use_cases.harvest_book_use_case import HarvestBookUseCase
+    # ── Harvest (Book Import subsystem) ─────────────────────────────────
+    if settings.BOOK_IMPORT_ENABLED and result.scraper is not None:
+        from application.use_cases.harvest_book_use_case import HarvestBookUseCase
 
-    result.harvest_uc = HarvestBookUseCase(
-        tenant_id=DEFAULT_TENANT_ID,
-        book_repo=result.book_repo,
-        request_repo=result.request_repo,
-        queue_repo=result.daily_queue_repo,
-        audit_repo=result.audit_repo,
-        scraper=result.scraper,
-        file_storage=result.file_storage,
-        upload_use_case=result.upload_uc,
-        notify_use_case=result.notify_uc,
-        notification_dispatcher=result.notification_dispatcher,
-        categorizer=result.categorization_service,
-    )
+        result.harvest_uc = HarvestBookUseCase(
+            tenant_id=DEFAULT_TENANT_ID,
+            book_repo=result.book_repo,
+            request_repo=result.request_repo,
+            queue_repo=result.daily_queue_repo,
+            audit_repo=result.audit_repo,
+            scraper=result.scraper,
+            file_storage=result.file_storage,
+            upload_use_case=result.upload_uc,
+            notify_use_case=result.notify_uc,
+            notification_dispatcher=result.notification_dispatcher,
+            categorizer=result.categorization_service,
+        )
+        logger.info("[Bootstrap] HarvestBookUseCase wired.")
+    else:
+        result.harvest_uc = None
+        logger.info("[Bootstrap] Book import disabled or scraper unavailable — harvest not wired.")
 
     # ── Admin Use Cases ─────────────────────────────────────────────────
     from application.admin.manage_admin_users_use_case import AdminUserManagementUseCase
@@ -1167,7 +1190,8 @@ async def setup_features(
     _di.register_instance(TranslateTextUseCase, result.translate_uc)
     _di.register_instance(RequestBookUseCase, result.request_uc)
     _di.register_instance(CancelRequestUseCase, result.cancel_request_uc)
-    _di.register_instance(HarvestBookUseCase, result.harvest_uc)
+    if result.harvest_uc is not None:
+        _di.register_instance(HarvestBookUseCase, result.harvest_uc)
     _di.register_instance(UploadBookUseCase, result.upload_uc)
     _di.register_instance(NotifyUsersUseCase, result.notify_uc)
     _di.register_instance(GenerateUploadUrlsUseCase, result.generate_upload_urls_uc)
@@ -1180,7 +1204,8 @@ async def setup_features(
 
     # Channel + Discovery
     _di.register_instance(IndexChannelDocumentUseCase, result.index_channel_uc)
-    _di.register_instance(RunDailyDiscoveryUseCase, result.daily_discovery_uc)
+    if result.daily_discovery_uc is not None:
+        _di.register_instance(RunDailyDiscoveryUseCase, result.daily_discovery_uc)
 
     # Admin
     _di.register_instance(GetSystemStatsUseCase, result.get_stats_uc)

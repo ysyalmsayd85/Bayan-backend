@@ -32,11 +32,9 @@ from application.use_cases.auth.purge_expired_accounts_use_case import (
 from application.use_cases.auth.refresh_provider_data_use_case import (
     RefreshProviderDataUseCase,
 )
-from application.use_cases.harvest_book_use_case import HarvestBookInput, HarvestBookUseCase
 from application.use_cases.monitoring.evaluate_monitoring_rules_use_case import (
     EvaluateMonitoringRulesUseCase,
 )
-from application.use_cases.run_daily_discovery_use_case import RunDailyDiscoveryUseCase
 from domain.entities.book_request import RequestStatus
 from domain.entities.daily_queue_item import DailyQueueItem
 from entrypoints._lifecycle import install_signal_handlers, setup_basic_logging
@@ -90,6 +88,11 @@ _MONITORING_EVALUATOR_ENABLED: bool = os.environ.get("MONITORING_EVALUATOR_ENABL
     "on",
 )
 
+# Book import/harvest is an independent subsystem (see book_import_worker_main.py).
+# Core worker only embeds it when explicitly requested for legacy deployments.
+_BOOK_IMPORT_EMBED_IN_CORE_WORKER: bool = os.environ.get(
+    "BOOK_IMPORT_EMBED_IN_CORE_WORKER", "false"
+).strip().lower() in ("1", "true", "yes", "on")
 _DISCOVERY_ENABLED: bool = os.environ.get("DISCOVERY_ENABLED", "true").strip().lower() in ("1", "true", "yes", "on")
 _DISCOVERY_INTERVAL_HOURS: float = float(os.environ.get("DISCOVERY_INTERVAL_HOURS", "24"))
 _DISCOVERY_INITIAL_DELAY_SECONDS: float = float(os.environ.get("DISCOVERY_INITIAL_DELAY_SECONDS", "60"))
@@ -151,7 +154,7 @@ def _shutdown_is_set() -> bool:
 
 async def _process_one_item(
     item: DailyQueueItem,
-    harvest_uc: HarvestBookUseCase,
+    harvest_uc: object,
     queue_repo: DailyQueueRepo,
     book_repo: BookRepo,
 ) -> None:
@@ -207,6 +210,8 @@ async def _process_one_item(
                     logger.error("[Worker] Could not mark queue_id=%s as FAILED: %s", str(queue_id), exc, exc_info=True)
                 return
 
+        from application.use_cases.harvest_book_use_case import HarvestBookInput
+
         input_dto = HarvestBookInput(
             queue_item=item,
             book_title=title,
@@ -253,7 +258,7 @@ async def _process_one_item(
 
 
 async def _run_worker_loop(
-    harvest_uc: HarvestBookUseCase,
+    harvest_uc: object,
     queue_repo: DailyQueueRepo,
     book_repo: BookRepo,
 ) -> None:
@@ -409,7 +414,7 @@ async def _interruptible_idle_sleep(seconds: float) -> None:
     _queue_notify_event.clear()
 
 
-async def _run_discovery_loop(discovery_uc: RunDailyDiscoveryUseCase) -> None:
+async def _run_discovery_loop(discovery_uc: object) -> None:
     interval_seconds = max(60.0, _DISCOVERY_INTERVAL_HOURS * 3600.0)
     logger.info(
         "[Discovery] Loop started (interval=%.1fh, initial_delay=%.0fs).",
@@ -624,21 +629,27 @@ async def main() -> None:
         logger.critical("[Worker] Dependency wiring failed — cannot start: %s", exc, exc_info=True)
         sys.exit(1)
 
-    harvest_uc: HarvestBookUseCase = container.resolve(HarvestBookUseCase)
     queue_repo: DailyQueueRepo = container.resolve(DailyQueueRepo)  # type: ignore[type-abstract]
     book_repo: BookRepo = container.resolve(BookRepo)  # type: ignore[type-abstract]
 
-    logger.info("[Worker] Dependencies ready: HarvestBookUseCase=%r  DailyQueueRepo=%r", harvest_uc, queue_repo)
-
-    discovery_uc: RunDailyDiscoveryUseCase | None = None
-    if _DISCOVERY_ENABLED:
+    harvest_uc = None
+    discovery_uc = None
+    if _BOOK_IMPORT_EMBED_IN_CORE_WORKER:
         try:
-            discovery_uc = container.resolve(RunDailyDiscoveryUseCase)
+            from application.use_cases.harvest_book_use_case import HarvestBookUseCase
+            from application.use_cases.run_daily_discovery_use_case import RunDailyDiscoveryUseCase
+
+            harvest_uc = container.resolve(HarvestBookUseCase)
+            logger.info("[Worker] Book import embedded mode enabled: HarvestBookUseCase=%r", harvest_uc)
+            if _DISCOVERY_ENABLED:
+                try:
+                    discovery_uc = container.resolve(RunDailyDiscoveryUseCase)
+                except Exception as exc:
+                    logger.error("[Worker] DISCOVERY_ENABLED=true but RunDailyDiscoveryUseCase not wired: %s", exc)
         except Exception as exc:
-            logger.error(
-                "[Worker] DISCOVERY_ENABLED=true but RunDailyDiscoveryUseCase is not wired: %s — continuing harvest-only.",
-                exc,
-            )
+            logger.warning("[Worker] Book import embedded mode requested but unavailable (core continues): %s", exc)
+    else:
+        logger.info("[Worker] Book import runs as independent service (BOOK_IMPORT_EMBED_IN_CORE_WORKER=false).")
 
     purge_uc: PurgeExpiredAccountsUseCase | None = None
     if _AUTH_PURGE_ENABLED:
@@ -667,13 +678,16 @@ async def main() -> None:
         # Each loop is registered as a *factory* so the supervisor can restart
         # it if it dies; a coroutine object can only be awaited once.
         loop_specs: list[tuple[str, Callable[[], Awaitable[None]]]] = [
-            ("harvest", partial(_run_worker_loop, harvest_uc, queue_repo, book_repo)),
             ("queue-notify", partial(_listen_for_queue_notifications, dsn)),
             ("health", partial(_run_health_server, container)),
         ]
 
+        if harvest_uc is not None:
+            logger.info("[Worker] Book import (embedded) ENABLED — scheduling harvest loop.")
+            loop_specs.append(("harvest", partial(_run_worker_loop, harvest_uc, queue_repo, book_repo)))
+
         if discovery_uc is not None:
-            logger.info("[Worker] Daily Discovery ENABLED — scheduling discovery loop.")
+            logger.info("[Worker] Daily Discovery (embedded) ENABLED — scheduling discovery loop.")
             loop_specs.append(("discovery", partial(_run_discovery_loop, discovery_uc)))
 
         if purge_uc is not None:

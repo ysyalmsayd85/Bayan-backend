@@ -70,9 +70,10 @@ else
     echo "[start] Bot health server disabled (BOT_ENABLED=${BOT_ENABLED:-})"
 fi
 
-# Start the background harvest worker (queue polling, daily discovery, auth
-# jobs, scheduled backups). Set WORKER_ENABLED=false or WORKER_ENABLED=0 to
-# disable it.
+# Start the background core worker (auth/session/monitoring/backup jobs).
+# Book import/harvest runs as an independent service (see below) unless
+# BOOK_IMPORT_EMBED_IN_CORE_WORKER=true for legacy mode.
+# Set WORKER_ENABLED=false or WORKER_ENABLED=0 to disable it.
 _WORKER_DISABLED=false
 if [ "${WORKER_ENABLED:-true}" = "false" ] || [ "${WORKER_ENABLED:-1}" = "0" ]; then
     _WORKER_DISABLED=true
@@ -81,9 +82,25 @@ fi
 if [ "$_WORKER_DISABLED" = "false" ]; then
     uv run --no-sync python -m entrypoints.worker_main &
     WORKER_PID=$!
-    echo "[start] Worker started (PID=$WORKER_PID, health port=${WORKER_HEALTH_PORT:-9090})"
+    echo "[start] Core worker started (PID=$WORKER_PID, health port=${WORKER_HEALTH_PORT:-9090})"
 else
-    echo "[start] Worker disabled (WORKER_ENABLED=${WORKER_ENABLED:-})"
+    echo "[start] Core worker disabled (WORKER_ENABLED=${WORKER_ENABLED:-})"
+fi
+
+# Start the independent Book Import / Harvest worker.
+# This is isolated from API/Bot/Core worker; failures here must not stop core.
+# Set BOOK_IMPORT_WORKER_ENABLED=false or BOOK_IMPORT_ENABLED=false to disable.
+_BOOK_IMPORT_WORKER_DISABLED=false
+if [ "${BOOK_IMPORT_WORKER_ENABLED:-false}" = "false" ] || [ "${BOOK_IMPORT_WORKER_ENABLED:-0}" = "0" ] || [ "${BOOK_IMPORT_ENABLED:-true}" = "false" ] || [ "${BOOK_IMPORT_ENABLED:-1}" = "0" ]; then
+    _BOOK_IMPORT_WORKER_DISABLED=true
+fi
+
+if [ "$_BOOK_IMPORT_WORKER_DISABLED" = "false" ]; then
+    uv run --no-sync python -m entrypoints.book_import_worker_main &
+    BOOK_IMPORT_WORKER_PID=$!
+    echo "[start] Book import worker started (PID=$BOOK_IMPORT_WORKER_PID, health port=${BOOK_IMPORT_WORKER_HEALTH_PORT:-9091})"
+else
+    echo "[start] Book import worker disabled (BOOK_IMPORT_WORKER_ENABLED=${BOOK_IMPORT_WORKER_ENABLED:-false}, BOOK_IMPORT_ENABLED=${BOOK_IMPORT_ENABLED:-true})"
 fi
 
 # Start the dedicated library worker (book content extraction only).
@@ -113,6 +130,9 @@ cleanup() {
     if [ "$_WORKER_DISABLED" = "false" ]; then
         kill -TERM "$WORKER_PID" 2>/dev/null || true
     fi
+    if [ "$_BOOK_IMPORT_WORKER_DISABLED" = "false" ]; then
+        kill -TERM "$BOOK_IMPORT_WORKER_PID" 2>/dev/null || true
+    fi
     if [ "$_LIBRARY_WORKER_DISABLED" = "false" ]; then
         kill -TERM "$LIBRARY_WORKER_PID" 2>/dev/null || true
     fi
@@ -122,6 +142,9 @@ cleanup() {
     fi
     if [ "$_WORKER_DISABLED" = "false" ]; then
         wait "$WORKER_PID" 2>/dev/null || true
+    fi
+    if [ "$_BOOK_IMPORT_WORKER_DISABLED" = "false" ]; then
+        wait "$BOOK_IMPORT_WORKER_PID" 2>/dev/null || true
     fi
     if [ "$_LIBRARY_WORKER_DISABLED" = "false" ]; then
         wait "$LIBRARY_WORKER_PID" 2>/dev/null || true
@@ -146,7 +169,12 @@ restart_sidecar() {
         worker)
             uv run --no-sync python -m entrypoints.worker_main &
             WORKER_PID=$!
-            echo "[start] Worker restarted (PID=$WORKER_PID)."
+            echo "[start] Core worker restarted (PID=$WORKER_PID)."
+            ;;
+        book-import-worker)
+            uv run --no-sync python -m entrypoints.book_import_worker_main &
+            BOOK_IMPORT_WORKER_PID=$!
+            echo "[start] Book import worker restarted (PID=$BOOK_IMPORT_WORKER_PID)."
             ;;
         library-worker)
             uv run --no-sync python -m entrypoints.library_worker_main &
@@ -163,6 +191,9 @@ while true; do
     fi
     if [ "$_WORKER_DISABLED" = "false" ]; then
         _pids+=("$WORKER_PID")
+    fi
+    if [ "$_BOOK_IMPORT_WORKER_DISABLED" = "false" ]; then
+        _pids+=("$BOOK_IMPORT_WORKER_PID")
     fi
     if [ "$_LIBRARY_WORKER_DISABLED" = "false" ]; then
         _pids+=("$LIBRARY_WORKER_PID")
@@ -197,9 +228,14 @@ while true; do
         restart_sidecar bot
     fi
     if [ "$_WORKER_DISABLED" = "false" ] && ! kill -0 "$WORKER_PID" 2>/dev/null; then
-        echo "[start] Worker exited (code=$_status) — restarting in 2s." >&2
+        echo "[start] Core worker exited (code=$_status) — restarting in 2s." >&2
         sleep 2
         restart_sidecar worker
+    fi
+    if [ "$_BOOK_IMPORT_WORKER_DISABLED" = "false" ] && ! kill -0 "$BOOK_IMPORT_WORKER_PID" 2>/dev/null; then
+        echo "[start] Book import worker exited (code=$_status) — restarting in 2s." >&2
+        sleep 2
+        restart_sidecar book-import-worker
     fi
     if [ "$_LIBRARY_WORKER_DISABLED" = "false" ] && ! kill -0 "$LIBRARY_WORKER_PID" 2>/dev/null; then
         echo "[start] Library worker exited (code=$_status) — restarting in 2s." >&2

@@ -92,6 +92,8 @@ from typing import Final
 from prometheus_client import Counter, Histogram
 
 from application.ports.external.scraper_port import ScraperPort
+from config.settings import get_settings
+from infrastructure.resilience.circuit_breaker import CircuitBreaker
 from shared.errors import AppError
 from shared.result import Err, Ok, Result
 
@@ -195,30 +197,38 @@ class ScraperAdapter(ScraperPort):
         arxiv_adapter: ArxivAdapter | None = None,
     ) -> None:
         """Initialize the unified scraper facade."""
-        # Default-construct any adapter the caller didn't inject.
-        self._archive = archive_adapter or ArchiveOrgAdapter()
-        self._libgen = libgen_adapter or LibgenAdapter()
-        self._annas = annas_adapter or AnnasArchiveAdapter()
-        self._foula = foula_adapter or FoulaBookAdapter()
-        self._arxiv = arxiv_adapter or ArxivAdapter()
+        # Keep explicit None to allow disabled sources (fault isolation).
+        self._archive = archive_adapter
+        self._libgen = libgen_adapter
+        self._annas = annas_adapter
+        self._foula = foula_adapter
+        self._arxiv = arxiv_adapter
 
         # Source-name → adapter lookup for download routing.
         self._by_source: Mapping[str, ScraperPort] = {
-            _SRC_ARCHIVE: self._archive,
-            _SRC_LIBGEN: self._libgen,
-            _SRC_ANNAS: self._annas,
-            _SRC_FOULA: self._foula,
-            _SRC_ARXIV: self._arxiv,
+            name: adp
+            for name, adp in (
+                (_SRC_ARCHIVE, self._archive),
+                (_SRC_LIBGEN, self._libgen),
+                (_SRC_ANNAS, self._annas),
+                (_SRC_FOULA, self._foula),
+                (_SRC_ARXIV, self._arxiv),
+            )
+            if adp is not None
         }
 
         # Ordered list used for parallel search.
-        self._all_adapters: list[ScraperPort] = [
-            self._archive,
-            self._libgen,
-            self._annas,
-            self._foula,
-            self._arxiv,
-        ]
+        self._all_adapters: list[ScraperPort] = list(self._by_source.values())
+
+        settings = get_settings()
+        self._breakers: dict[str, CircuitBreaker] = {
+            name: CircuitBreaker(
+                name=name,
+                failure_threshold=settings.BOOK_IMPORT_SOURCE_FAILURE_THRESHOLD,
+                recovery_seconds=settings.BOOK_IMPORT_SOURCE_RECOVERY_SECONDS,
+            )
+            for name in self._by_source
+        }
 
     # ══════════════════════════════════════════════════════════════════════
     # Lifecycle
@@ -269,18 +279,47 @@ class ScraperAdapter(ScraperPort):
             language,
         )
 
-        # ── Fire all adapters in parallel ─────────────────────────────────
+        if not self._all_adapters:
+            logger.warning("ScraperAdapter.search_books: no active sources configured")
+            return Err(AppError.UNAVAILABLE)
+
+        # ── Fire all adapters in parallel (per-source isolation) ──────────
         async def _search_with_metrics(
             adapter: ScraperPort, q: str, lang: str
         ) -> Result[list[dict[str, object]], AppError]:
             source = adapter.source_name  # type: ignore[attr-defined]
+            breaker = self._breakers.get(source)
+            if breaker and not breaker.allow():
+                logger.warning("ScraperAdapter: circuit open for %s — skipping search", source)
+                return Err(AppError.UNAVAILABLE)
             start = time.monotonic()
+            timeout_s = float(get_settings().BOOK_IMPORT_OPERATION_TIMEOUT_SECONDS)
             try:
-                return await adapter.search_books(q, lang)
+                result = await asyncio.wait_for(adapter.search_books(q, lang), timeout=timeout_s)
+            except TimeoutError:
+                if breaker:
+                    breaker.record_failure()
+                _SCRAPER_RESULTS.labels(source=source, status="timeout").inc()
+                logger.warning("ScraperAdapter: %s search timed out after %.1fs", source, timeout_s)
+                return Err(AppError.UNAVAILABLE)
+            except Exception as exc:
+                if breaker:
+                    breaker.record_failure()
+                _SCRAPER_RESULTS.labels(source=source, status="exception").inc()
+                logger.warning("ScraperAdapter: %s search exception: %s", source, exc)
+                return Err(AppError.UNAVAILABLE)
             finally:
                 _SCRAPER_DURATION.labels(source=source, operation="search").observe(time.monotonic() - start)
 
-        tasks = [_search_with_metrics(adapter, query, language) for adapter in self._all_adapters]
+            if result.is_ok():
+                if breaker:
+                    breaker.record_success()
+            else:
+                if breaker:
+                    breaker.record_failure()
+            return result
+
+        tasks = [asyncio.create_task(_search_with_metrics(adapter, query, language)) for adapter in self._all_adapters]
         raw_results = await asyncio.gather(*tasks, return_exceptions=True)
 
         # ── Merge with composite-ID rewriting and priority bonus ──────────
@@ -317,6 +356,8 @@ class ScraperAdapter(ScraperPort):
             merged.extend(self._normalise_candidates(adapter_results, source))
 
         # ── Hard-fail only when EVERY adapter failed ──────────────────────
+        if not self._all_adapters:
+            return Err(AppError.UNAVAILABLE)
         if error_count == len(self._all_adapters) and not merged:
             logger.error(
                 "ScraperAdapter: ALL %d adapters failed for query=%r",
@@ -324,6 +365,13 @@ class ScraperAdapter(ScraperPort):
                 query[:60],
             )
             return Err(AppError.UNAVAILABLE)
+        if merged and error_count:
+            logger.warning(
+                "ScraperAdapter: %d/%d sources failed but %d candidate(s) available.",
+                error_count,
+                len(self._all_adapters),
+                len(merged),
+            )
 
         # ── Sort & cap ────────────────────────────────────────────────────
         merged.sort(key=lambda c: c.get("score", 0), reverse=True)
@@ -406,14 +454,35 @@ class ScraperAdapter(ScraperPort):
             )
             return await self._legacy_fallback_download(raw_id)
 
-        logger.info(
-            "ScraperAdapter.download_book: routing %s → %s",
-            ident[:80],
-            source,
-        )
+        breaker = self._breakers.get(source)
+        if breaker and not breaker.allow():
+            logger.warning("ScraperAdapter.download_book: circuit open for %s", source)
+            return Err(AppError.UNAVAILABLE)
+
+        logger.info("ScraperAdapter.download_book: routing %s → %s", ident[:80], source)
         start = time.monotonic()
-        result = await adapter.download_book(raw_id)
-        _SCRAPER_DURATION.labels(source=source, operation="download").observe(time.monotonic() - start)
+        timeout_s = float(get_settings().BOOK_IMPORT_OPERATION_TIMEOUT_SECONDS)
+        try:
+            result = await asyncio.wait_for(adapter.download_book(raw_id), timeout=timeout_s)
+        except TimeoutError:
+            if breaker:
+                breaker.record_failure()
+            logger.warning("ScraperAdapter.download_book: %s timed out after %.1fs", source, timeout_s)
+            return Err(AppError.UNAVAILABLE)
+        except Exception as exc:
+            if breaker:
+                breaker.record_failure()
+            logger.warning("ScraperAdapter.download_book: %s exception: %s", source, exc)
+            return Err(AppError.UNAVAILABLE)
+        finally:
+            _SCRAPER_DURATION.labels(source=source, operation="download").observe(time.monotonic() - start)
+
+        if result.is_ok():
+            if breaker:
+                breaker.record_success()
+        else:
+            if breaker:
+                breaker.record_failure()
         return result
 
     # ──────────────────────────────────────────────────────────────────────
@@ -450,29 +519,35 @@ class ScraperAdapter(ScraperPort):
         self,
         raw_id: str,
     ) -> Result[bytes, AppError]:
-        """Try the legacy MD5-friendly adapters in order until one succeeds.
-
-        This path keeps backwards compatibility with rows in
-        ``daily_download_queue`` written before the composite-ID
-        rollout.  The MD5-based adapters (Libgen / Anna's Archive)
-        share an ID space — feeding a Libgen MD5 to Anna's Archive
-        also works, so this fallback is robust.
-        """
+        """Try the legacy MD5-friendly adapters in order until one succeeds."""
         last_error: AppError = AppError.NOT_FOUND
         for source in _LEGACY_FALLBACK_ORDER:
-            adapter = self._by_source[source]
-            logger.info(
-                "ScraperAdapter.download_book[legacy]: trying %s for raw_id=%s",
-                source,
-                raw_id[:80],
-            )
+            adapter = self._by_source.get(source)
+            if adapter is None:
+                continue
+            breaker = self._breakers.get(source)
+            if breaker and not breaker.allow():
+                continue
+            logger.info("ScraperAdapter.download_book[legacy]: trying %s for raw_id=%s", source, raw_id[:80])
             start = time.monotonic()
-            result = await adapter.download_book(raw_id)
-            _SCRAPER_DURATION.labels(source=source, operation="download").observe(time.monotonic() - start)
+            timeout_s = float(get_settings().BOOK_IMPORT_OPERATION_TIMEOUT_SECONDS)
+            try:
+                result = await asyncio.wait_for(adapter.download_book(raw_id), timeout=timeout_s)
+            except Exception as exc:
+                if breaker:
+                    breaker.record_failure()
+                logger.warning("ScraperAdapter.download_book[legacy]: %s failed: %s", source, exc)
+                last_error = AppError.UNAVAILABLE
+                continue
+            finally:
+                _SCRAPER_DURATION.labels(source=source, operation="download").observe(time.monotonic() - start)
             if result.is_ok():
+                if breaker:
+                    breaker.record_success()
                 return result
             last_error = result.unwrap_err()
-            # FILE_TOO_LARGE / INVALID_ARGUMENT are decisive — don't retry
+            if breaker:
+                breaker.record_failure()
             if last_error in (AppError.FILE_TOO_LARGE, AppError.INVALID_ARGUMENT):
                 return result
 

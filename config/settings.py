@@ -277,6 +277,60 @@ class Settings(BaseSettings):
         ),
     )
 
+    # ── Book Import / Harvest subsystem (independent service) ─
+    BOOK_IMPORT_ENABLED: bool = Field(
+        default=True,
+        description=(
+            "Master switch for the Book Import / Harvest subsystem. "
+            "When false, the import worker does not start and import-only "
+            "dependencies (scrapers/discovery/harvest wiring) are not loaded "
+            "by the import process. Core API/Bot/DB/Redis remain operational."
+        ),
+    )
+    BOOK_IMPORT_EMBED_IN_CORE_WORKER: bool = Field(
+        default=False,
+        description=(
+            "When true, worker_main also runs harvest/discovery loops (legacy mode). "
+            "Default false: use the dedicated book-import worker process for isolation."
+        ),
+    )
+    BOOK_IMPORT_WORKER_HEALTH_PORT: int = Field(
+        default=9091,
+        description="Health server port for the independent book-import worker.",
+    )
+    BOOK_IMPORT_WORKER_HEALTH_HOST: str = Field(
+        default="0.0.0.0",
+        description="Health server host for the independent book-import worker.",
+    )
+    BOOK_IMPORT_SHUTDOWN_TIMEOUT_SECONDS: float = Field(
+        default=30.0,
+        description="Max seconds to wait for in-flight import jobs during graceful shutdown.",
+    )
+    BOOK_IMPORT_MAX_RETRIES: int = Field(
+        default=3,
+        description="Maximum retry attempts per import queue item before terminal failure.",
+    )
+    BOOK_IMPORT_RETRY_BACKOFF_SECONDS: float = Field(
+        default=5.0,
+        description="Base seconds for exponential backoff between import retries.",
+    )
+    BOOK_IMPORT_RETRY_BACKOFF_MAX_SECONDS: float = Field(
+        default=120.0,
+        description="Maximum seconds for exponential backoff between import retries.",
+    )
+    BOOK_IMPORT_SOURCE_FAILURE_THRESHOLD: int = Field(
+        default=5,
+        description="Consecutive failures before a source circuit breaker opens.",
+    )
+    BOOK_IMPORT_SOURCE_RECOVERY_SECONDS: float = Field(
+        default=300.0,
+        description="Seconds an open source circuit breaker stays open before half-open probe.",
+    )
+    BOOK_IMPORT_OPERATION_TIMEOUT_SECONDS: float = Field(
+        default=60.0,
+        description="Default timeout for a single import source operation.",
+    )
+
     # ── Environment ─────────────────────────────────────────
     ENVIRONMENT: str = Field(
         default="development",

@@ -305,8 +305,8 @@ class BaseScraperAdapter:
         timeout: float | None,
     ) -> Result[FetchResult, AppError]:
         if _curl_requests is None:
-            logger.error(
-                "[%s] curl_cffi is NOT installed — Nuclear Mode unavailable. Run: pip install curl-cffi",
+            logger.warning(
+                "[%s] curl_cffi is not installed/available — skipping Nuclear fallback (source remains isolated).",
                 self.source_name,
             )
             return Err(AppError.UNAVAILABLE)
