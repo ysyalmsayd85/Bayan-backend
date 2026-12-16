@@ -75,7 +75,8 @@ See `backend/Bayan-backend-main/.env.example` for all optional variables.
 | Run migrations | `alembic upgrade head` |
 | Run API server | `python start_server.py` |
 | Run bot | `python -m entrypoints.bot_main` |
-| Run worker | `python -m entrypoints.worker_main` |
+| Run core worker | `python -m entrypoints.worker_main` |
+| Run library worker (content extraction only; run **one** instance) | `python -m entrypoints.library_worker_main` |
 | Seed admin | `python scripts/seed_admin.py` |
 
 ### Docker Services

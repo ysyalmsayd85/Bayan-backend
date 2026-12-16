@@ -92,6 +92,31 @@ services:
       retries: 2
       start_period: 15s
 
+  # Dedicated library worker (book content extraction only).
+  # IMPORTANT: run exactly ONE instance. The extraction query has no
+  # row-claim/lease lock; concurrent replicas may duplicate work.
+  bayan-library-worker:
+    build: .
+    command: python -m entrypoints.library_worker_main
+    <<: *common-env
+    restart: on-failure:3
+    environment:
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
+      STORAGE_PATH: ${STORAGE_PATH:-./data/storage}
+    mem_limit: 1024m
+    cpus: 1
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 2
+      start_period: 15s
+
   # F-06: infra services stay on the internal compose network only — no host
   # port bindings, and Redis requires a strong password from the environment.
   redis:

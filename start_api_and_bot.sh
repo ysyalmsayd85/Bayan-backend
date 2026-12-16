@@ -4,13 +4,15 @@ set -euo pipefail
 # ────────────────────────────────────────────────────────────────────────────
 # start_api_and_bot.sh — Railway startup for Bayan Backend
 #
-# Starts three processes in the same container:
+# Starts four processes in the same container:
 #   1. FastAPI API server on Railway's $PORT (public, externally routed),
 #      honouring API_WORKERS (default 2).  Uvicorn's master process shares the
 #      listening socket across workers, so all workers serve $PORT.
 #   2. Telegram bot health server on port 8081 (internal only)
-#   3. Background harvest worker (queue polling + daily discovery + auth jobs)
+#   3. Background core worker (queue polling + daily discovery + auth jobs)
 #      with its own health server on port 9090 (WORKER_HEALTH_PORT).
+#   4. Dedicated library worker (book content extraction only, single instance)
+#      — disable with LIBRARY_WORKER_ENABLED=false.
 #
 # Horizontal-scaling (sticky sessions) notes:
 #   - The per-user download quota is Redis-backed (no sticky sessions needed).
@@ -21,6 +23,7 @@ set -euo pipefail
 #   - Redis-backed rate limiting / quotas remain correct with any worker count.
 #
 # To disable optional sidecars set BOT_ENABLED=false and/or WORKER_ENABLED=false.
+# To disable library extraction sidecar set LIBRARY_WORKER_ENABLED=false.
 #
 # IMPORTANT: Set JWT_SECRET_KEY in Railway environment variables.
 #   If unset, the API generates an ephemeral key on each deploy, which
@@ -83,6 +86,23 @@ else
     echo "[start] Worker disabled (WORKER_ENABLED=${WORKER_ENABLED:-})"
 fi
 
+# Start the dedicated library worker (book content extraction only).
+# IMPORTANT: run exactly ONE instance. The extraction query has no
+# row-claim/lease lock; concurrent replicas may duplicate work.
+# Set LIBRARY_WORKER_ENABLED=false or LIBRARY_WORKER_ENABLED=0 to disable it.
+_LIBRARY_WORKER_DISABLED=false
+if [ "${LIBRARY_WORKER_ENABLED:-true}" = "false" ] || [ "${LIBRARY_WORKER_ENABLED:-1}" = "0" ]; then
+    _LIBRARY_WORKER_DISABLED=true
+fi
+
+if [ "$_LIBRARY_WORKER_DISABLED" = "false" ]; then
+    uv run --no-sync python -m entrypoints.library_worker_main &
+    LIBRARY_WORKER_PID=$!
+    echo "[start] Library worker started (PID=$LIBRARY_WORKER_PID)"
+else
+    echo "[start] Library worker disabled (LIBRARY_WORKER_ENABLED=${LIBRARY_WORKER_ENABLED:-})"
+fi
+
 # Trap SIGTERM/SIGINT and forward to children
 cleanup() {
     echo "[start] Shutting down..."
@@ -93,12 +113,18 @@ cleanup() {
     if [ "$_WORKER_DISABLED" = "false" ]; then
         kill -TERM "$WORKER_PID" 2>/dev/null || true
     fi
+    if [ "$_LIBRARY_WORKER_DISABLED" = "false" ]; then
+        kill -TERM "$LIBRARY_WORKER_PID" 2>/dev/null || true
+    fi
     wait "$API_PID" 2>/dev/null || true
     if [ "$_BOT_DISABLED" = "false" ]; then
         wait "$BOT_PID" 2>/dev/null || true
     fi
     if [ "$_WORKER_DISABLED" = "false" ]; then
         wait "$WORKER_PID" 2>/dev/null || true
+    fi
+    if [ "$_LIBRARY_WORKER_DISABLED" = "false" ]; then
+        wait "$LIBRARY_WORKER_PID" 2>/dev/null || true
     fi
     echo "[start] Shutdown complete."
     exit 0
@@ -122,6 +148,11 @@ restart_sidecar() {
             WORKER_PID=$!
             echo "[start] Worker restarted (PID=$WORKER_PID)."
             ;;
+        library-worker)
+            uv run --no-sync python -m entrypoints.library_worker_main &
+            LIBRARY_WORKER_PID=$!
+            echo "[start] Library worker restarted (PID=$LIBRARY_WORKER_PID)."
+            ;;
     esac
 }
 
@@ -132,6 +163,9 @@ while true; do
     fi
     if [ "$_WORKER_DISABLED" = "false" ]; then
         _pids+=("$WORKER_PID")
+    fi
+    if [ "$_LIBRARY_WORKER_DISABLED" = "false" ]; then
+        _pids+=("$LIBRARY_WORKER_PID")
     fi
 
     _status=0
@@ -166,5 +200,10 @@ while true; do
         echo "[start] Worker exited (code=$_status) — restarting in 2s." >&2
         sleep 2
         restart_sidecar worker
+    fi
+    if [ "$_LIBRARY_WORKER_DISABLED" = "false" ] && ! kill -0 "$LIBRARY_WORKER_PID" 2>/dev/null; then
+        echo "[start] Library worker exited (code=$_status) — restarting in 2s." >&2
+        sleep 2
+        restart_sidecar library-worker
     fi
 done

@@ -18,6 +18,15 @@ storage for book files, GROQ/Gemini for AI features.
 - Tenancy Phase 2 epic (not started): [`archive/plans/active/TENANCY_PHASE_2_PLAN.md`](../../archive/plans/active/TENANCY_PHASE_2_PLAN.md)
 - Fix plan (phased bugfix roadmap): [`archive/plans/active/BAYAN_FIX_PLAN.md`](../../archive/plans/active/BAYAN_FIX_PLAN.md) (Phase 1 R1–R4 closed, code-verified)
 
+## Worker processes
+
+- Core worker (harvest/discovery/auth/monitoring/backup/health): `python -m entrypoints.worker_main`
+- Library worker (book content extraction only): `python -m entrypoints.library_worker_main`
+
+Run **exactly one** library-worker instance. The extraction query selects books with a `file_url` but no `book_contents` row and uses no row claim/lease lock; concurrent replicas can duplicate download/extraction work (upsert is idempotent by PK, but work is duplicated).
+
+Library worker required env: `DATABASE_URL` (and optional `DATABASE_READ_URL`), plus storage config (`STORAGE_BACKEND=local|r2`, `STORAGE_PATH` for local default `./data/storage`, or R2 `R2_*` settings required by `config.settings`). It initializes only DB engine + storage adapter + reader/book repos and exits cleanly on SIGINT/SIGTERM.
+
 ## Settings classes — two sources of truth, do not mix them up
 
 The project deliberately splits environment-driven configuration into **two
