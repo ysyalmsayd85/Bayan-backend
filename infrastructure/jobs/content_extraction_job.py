@@ -11,11 +11,11 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import importlib
 import logging
 import os
 import tempfile
-
-import fitz  # PyMuPDF
+from typing import Any
 
 from application.ports.external.file_storage_port import FileStoragePort
 from application.ports.repositories.book_repo import BookRepo
@@ -38,10 +38,21 @@ _MIN_PARAGRAPH_LENGTH: int = 10
 _ERROR_RESET_AFTER_SUCCESSES: int = 5
 
 
+def _load_fitz() -> Any:
+    """Import PyMuPDF lazily so importing this module does not require it."""
+    try:
+        return importlib.import_module("fitz")
+    except ModuleNotFoundError as exc:
+        raise RuntimeError(
+            "PyMuPDF (package 'pymupdf', module 'fitz') is required for book content extraction"
+        ) from exc
+
+
 def _extract_text_from_pdf(file_path: str) -> tuple[list[str], list[Chapter]]:
     """Extract paragraphs and chapters from a PDF file using PyMuPDF."""
     paragraphs: list[str] = []
     chapters: list[Chapter] = []
+    fitz = _load_fitz()
 
     try:
         doc = fitz.open(file_path)
@@ -107,6 +118,7 @@ def _extract_text_from_epub(file_path: str) -> tuple[list[str], list[Chapter]]:
     """
     paragraphs: list[str] = []
     chapters: list[Chapter] = []
+    fitz = _load_fitz()
 
     try:
         doc = fitz.open(file_path)
@@ -252,6 +264,17 @@ async def _extract_content(
         )
         return True
 
+    except RuntimeError as exc:
+        if "PyMuPDF" in str(exc):
+            logger.error("[ContentExtraction] Missing dependency for book_id=%s: %s", book_id, exc)
+            raise
+        logger.error(
+            "[ContentExtraction] Unexpected error for book_id=%s: %s",
+            book_id,
+            exc,
+            exc_info=True,
+        )
+        return False
     except Exception as exc:
         logger.error(
             "[ContentExtraction] Unexpected error for book_id=%s: %s",
@@ -355,6 +378,8 @@ async def _find_books_needing_extraction(
 
     from infrastructure.database.engine import get_async_session_factory
 
+    del book_repo  # query uses SQL directly; parameter kept for call-chain compatibility
+
     results: list[tuple[str, str]] = []
 
     try:
@@ -379,7 +404,8 @@ async def _find_books_needing_extraction(
             )
             for row in rows:
                 results.append((str(row.id), row.file_url))
-    except Exception as exc:
-        logger.error("[ContentExtraction] Failed to query books: %s", exc)
+    except Exception:
+        logger.exception("[ContentExtraction] Failed to query books needing extraction")
+        raise
 
     return results

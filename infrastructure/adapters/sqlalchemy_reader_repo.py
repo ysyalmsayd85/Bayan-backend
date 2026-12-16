@@ -24,6 +24,18 @@ from shared.errors import AppError
 from shared.ids import UserId
 from shared.result import Err, Ok, Result
 
+
+def _coerce_book_id_int(book_id: object) -> int:
+    if isinstance(book_id, bool) or not isinstance(book_id, int | str):
+        raise ValueError(f"Invalid book_id type: {type(book_id)!r}")
+    value = int(book_id)
+    if isinstance(book_id, str) and not book_id.strip():
+        raise ValueError("book_id must not be empty")
+    if value < 1:
+        raise ValueError("book_id must be positive")
+    return value
+
+
 logger = logging.getLogger(__name__)
 
 
@@ -322,8 +334,13 @@ class SqlalchemyReaderRepo(ReaderRepo):
 
     async def get_book_content(self, book_id: int) -> Result[BookContent | None, AppError]:
         try:
+            normalized_book_id = _coerce_book_id_int(book_id)
+        except ValueError:
+            logger.warning("[ReaderRepo.get_book_content] invalid book_id=%r", book_id)
+            return Err(AppError.INVALID_ARGUMENT)
+        try:
             async with self._session_factory() as session:
-                stmt = select(BookContentModel).where(BookContentModel.book_id == book_id)
+                stmt = select(BookContentModel).where(BookContentModel.book_id == normalized_book_id)
                 result = await session.execute(stmt)
                 model = result.scalar_one_or_none()
             if model is None:
@@ -337,7 +354,7 @@ class SqlalchemyReaderRepo(ReaderRepo):
             ]
             return Ok(
                 BookContent(
-                    book_id=model.book_id,
+                    book_id=str(model.book_id),
                     paragraphs=paragraphs,
                     total_paragraphs=model.total_paragraphs,
                     chapters=chapters,
@@ -350,12 +367,17 @@ class SqlalchemyReaderRepo(ReaderRepo):
 
     async def upsert_book_content(self, content: BookContent) -> Result[None, AppError]:
         try:
+            normalized_book_id = _coerce_book_id_int(content.book_id)
+        except ValueError:
+            logger.warning("[ReaderRepo.upsert_book_content] invalid book_id=%r", content.book_id)
+            return Err(AppError.INVALID_ARGUMENT)
+        try:
             async with self._session_factory() as session:
-                stmt = select(BookContentModel).where(BookContentModel.book_id == content.book_id)
+                stmt = select(BookContentModel).where(BookContentModel.book_id == normalized_book_id)
                 result = await session.execute(stmt)
                 model = result.scalar_one_or_none()
                 if model is None:
-                    model = BookContentModel(book_id=content.book_id)
+                    model = BookContentModel(book_id=normalized_book_id)
                     session.add(model)
                 model.paragraphs = [{"index": p.index, "text": p.text, "page": p.page} for p in content.paragraphs]
                 model.total_paragraphs = content.total_paragraphs
