@@ -25,7 +25,6 @@ from sqlalchemy import text
 
 from application.ports.repositories.book_repo import BookRepo
 from application.ports.repositories.daily_queue_repo import DailyQueueRepo
-from application.ports.repositories.reader_repo import ReaderRepo
 from application.ports.repositories.session_repo import SessionRepo
 from application.use_cases.auth.purge_expired_accounts_use_case import (
     PurgeExpiredAccountsUseCase,
@@ -48,7 +47,6 @@ from infrastructure.bootstrap import (
 )
 from infrastructure.database.engine import get_async_engine
 from infrastructure.jobs.account_purge_job import run_account_purge_loop
-from infrastructure.jobs.content_extraction_job import run_content_extraction_loop
 from infrastructure.jobs.monitoring_evaluator_job import run_monitoring_evaluator_loop
 from infrastructure.jobs.provider_refresh_job import run_provider_refresh_loop
 from infrastructure.jobs.session_cleanup_job import run_session_cleanup_loop
@@ -632,18 +630,6 @@ async def main() -> None:
 
     logger.info("[Worker] Dependencies ready: HarvestBookUseCase=%r  DailyQueueRepo=%r", harvest_uc, queue_repo)
 
-    # Content extraction dependencies (always enabled)
-    reader_repo: ReaderRepo | None = None
-    file_storage = None
-    try:
-        from application.ports.external.file_storage_port import FileStoragePort
-
-        reader_repo = container.resolve(ReaderRepo)  # type: ignore[type-abstract]
-        file_storage = container.resolve(FileStoragePort)  # type: ignore[type-abstract]
-        logger.info("[Worker] Content extraction ENABLED — reader_repo and file_storage resolved.")
-    except Exception as exc:
-        logger.warning("[Worker] Content extraction not available (ReaderRepo/FileStoragePort not wired): %s", exc)
-
     discovery_uc: RunDailyDiscoveryUseCase | None = None
     if _DISCOVERY_ENABLED:
         try:
@@ -722,21 +708,6 @@ async def main() -> None:
             logger.info("[Worker] Monitoring evaluator ENABLED — scheduling monitoring loop.")
             loop_specs.append(
                 ("monitoring", partial(run_monitoring_evaluator_loop, monitoring_uc, shutdown_event=_shutdown_event))
-            )
-
-        if reader_repo is not None and file_storage is not None:
-            logger.info("[Worker] Content extraction ENABLED — scheduling extraction loop.")
-            loop_specs.append(
-                (
-                    "content-extraction",
-                    partial(
-                        run_content_extraction_loop,
-                        book_repo,
-                        reader_repo,
-                        file_storage,
-                        shutdown_event=_shutdown_event,
-                    ),
-                )
             )
 
         if _BACKUP_ENABLED:
