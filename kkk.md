@@ -1,156 +1,200 @@
-BAYAN — Architectural Isolation, Reliability and Fault-Tolerance Engineering
+Bayan Backend — Cross-Site Authentication Cookie Fix
 
-Mission
+You are the backend engineer responsible for fixing the remaining authentication cookie issues in the Bayan project.
 
-Refactor the Bayan application to ensure that the core platform remains fully operational even when the Book Import and Harvest subsystem is unavailable, disabled, or experiencing failures.
+Repositories
 
-The Book Import subsystem must become an independently managed service.
+Backend:
+https://github.com/ysyalmsayd85/Bayan-backend
 
-Primary requirement: Book Import failures must never bring down the core Bayan platform.
+Frontend (reference only, inspect for integration compatibility):
+https://github.com/ysyalmsayd85/Bayan-frontend
 
-Phase 1 — Repository Audit
+Current Status
 
-Before making any changes:
+The frontend API environment variable has already been corrected in Vercel, and part of the authentication issue has been resolved.
 
-1. Inspect the complete project architecture.
-2. Identify API, Telegram Bot, database, Redis, background workers, and import services.
-3. Map all dependencies between core services and Book Import.
-4. Identify startup scripts, shutdown scripts, process managers, and automatic restart mechanisms.
-5. Locate every "curl_cffi" import and usage.
-6. Review existing tests and project configuration.
-7. Identify existing architectural problems and document the root causes.
+Do NOT revisit or rename the frontend API environment variable. Consider that issue resolved.
 
-Do not modify files before completing this audit.
+Your task is to investigate and fix the remaining cross-site cookie and session-refresh problems.
 
-Phase 2 — Isolate Book Import
+1. Confirm the Root Cause
 
-Separate Book Import from the core application.
+Inspect the actual implementation in both repositories, especially:
 
-Requirements:
+Backend:
 
-- Independent startup and shutdown.
-- Independent health checks.
-- Independent configuration.
-- Independent error handling.
-- Independent dependency loading.
-- Independent task execution.
-- No mandatory Book Import dependency during API or Bot startup.
-- Use lazy imports where appropriate.
+- "presentation/api/routers/auth_router.py"
+- "presentation/api/app.py"
+- "config/settings.py"
 
-Disabling Book Import must not affect any core functionality.
+Frontend:
 
-Phase 3 — Dependency Reliability
+- "lib/api/client.ts"
+- "lib/api/constants.ts"
+- The actual Google authentication flow.
+- The refresh and logout request implementations.
 
-Investigate and fix "curl_cffi" compatibility with the actual Python environment and Termux/Android.
+Previously identified issues:
 
-Requirements:
+1. The backend sets the "bayan_refresh" cookie with "SameSite=Strict".
+2. The frontend and backend are hosted on different sites (Vercel frontend and Cloudflare Tunnel backend).
+3. "SameSite=Strict" prevents the browser from sending the refresh cookie in cross-site requests.
+4. The Axios instance in "lib/api/client.ts" uses "withCredentials: false" globally, while the refresh request has a separate credentials configuration.
+5. The backend exposes authentication routes under "/api/v1".
 
-- Do not import optional dependencies at core application startup.
-- Handle missing optional dependencies gracefully.
-- Provide compatible alternatives where technically appropriate.
-- Preserve existing source-specific functionality.
-- Never silently report failed downloads as successful.
+Verify each finding against the current code before changing anything.
 
-Phase 4 — Fault Isolation
+2. Fix Cross-Site Refresh Cookie Configuration
 
-Implement proper fault isolation:
+Inspect "_set_auth_cookies()" in:
 
-- One failed source must not disable other sources.
-- All failed sources must disable only Book Import.
-- Import Worker crashes must not affect API or Telegram Bot.
-- Extraction failures must not terminate unrelated tasks.
-- Background exceptions must be contained and reported.
+"presentation/api/routers/auth_router.py"
 
-Implement:
+For production cross-site authentication, configure the refresh cookie as follows:
 
-- Circuit Breakers.
-- Exponential Backoff.
-- Maximum Retry Limits.
-- Operation Timeouts.
-- Independent service health monitoring.
-
-Phase 5 — Graceful Shutdown
-
-Fix the existing Worker shutdown problem.
+- Name: "bayan_refresh"
+- "HttpOnly=True"
+- "Secure=True"
+- "SameSite=None"
+- "Path=/"
+- Max-Age: 30 days
 
 Requirements:
 
-- Correct SIGTERM and SIGINT handling.
-- Stop accepting new jobs during shutdown.
-- Finish or safely cancel active jobs.
-- Close HTTP sessions and database connections.
-- Properly terminate asynchronous tasks and threads.
-- Enforce a configurable shutdown timeout.
-- Prevent orphaned and duplicate worker processes.
+- Make the SameSite policy configurable through backend settings.
+- Preserve compatibility with local development.
+- Ensure "SameSite=None" can never be used without "Secure=True".
+- Do not set a cookie Domain belonging to Vercel or Cloudflare unless a valid shared parent domain actually exists.
+- Keep the refresh token inaccessible to frontend JavaScript.
 
-Phase 6 — Independent Configuration
+Do not blindly change cookie settings without checking the actual deployment environment.
 
-Implement and document:
+3. Fix Cookie Handling Across Authentication Endpoints
 
-BOOK_IMPORT_ENABLED=false
+Verify that all relevant authentication flows use the same cookie configuration:
 
-When disabled:
+- Google login.
+- Password login.
+- Other supported login providers.
+- Refresh token rotation.
+- Logout.
 
-- Do not start the Import Worker.
-- Do not load unnecessary import dependencies.
-- Do not initialize import-specific services.
-- Keep API, Bot, Redis, and database operations available.
-- Allow independent reactivation without restarting unrelated components.
+Ensure:
 
-Phase 7 — Testing
+- Successful login responses correctly issue the "bayan_refresh" cookie.
+- Refresh requests can read the cookie when no refresh token is supplied in the request body.
+- Refresh rotation replaces the old cookie with the new one.
+- Logout clears the cookie using matching Path and cookie attributes.
+- Authentication responses include "Cache-Control: no-store".
 
-Add and execute tests proving:
+Do not introduce a second refresh-cookie mechanism.
 
-1. API starts without curl_cffi.
-2. Telegram Bot starts with Book Import disabled.
-3. Core services remain operational when every import source fails.
-4. Import Worker crashes do not terminate API.
-5. Import Worker crashes do not terminate Telegram Bot.
-6. Retry loops are bounded.
-7. SIGTERM and SIGINT trigger graceful shutdown.
-8. No orphaned worker processes remain.
-9. Book Import can be independently enabled and disabled.
-10. Existing application tests continue to pass.
+4. Fix CORS and Credentialed Requests
 
-Test the actual Termux environment wherever possible.
+Inspect:
 
-Phase 8 — Deployment and Documentation
+- "presentation/api/app.py"
+- "config/settings.py"
 
-Update relevant startup scripts and operational documentation.
+Ensure the backend CORS configuration supports credentialed cross-origin requests:
 
-Provide separate commands for:
+- "allow_credentials=True"
+- Explicit frontend origin only.
+- No wildcard origins.
+- Allow required methods, including POST and OPTIONS.
+- Allow required headers, including Authorization and Content-Type.
+- Include any CSRF header introduced by your implementation.
 
-- Starting core services.
-- Starting Book Import.
-- Stopping Book Import.
-- Checking individual service health.
-- Restarting Book Import independently.
+Ensure OPTIONS preflight requests succeed for the actual frontend origin.
 
-Strict Safety Requirements
+Do not weaken the existing trusted-host configuration.
 
-- Preserve all existing user data.
-- Never delete the database or book files.
-- Never expose secrets or credentials.
-- Do not modify .env without explicit necessity.
-- Do not perform arbitrary dependency upgrades.
-- Create backups before sensitive modifications.
-- Preserve existing functionality.
-- Do not claim tests passed unless they were actually executed.
-- Do not push changes to GitHub without explicit authorization.
+5. CSRF Protection Is Mandatory
 
-Final Deliverables
+Changing the cookie to "SameSite=None" increases the importance of CSRF protection.
 
-Provide:
+Review all endpoints that rely on the refresh cookie, particularly:
 
-1. Root-cause analysis.
-2. Architectural changes.
-3. Complete list of modified files.
-4. Dependency compatibility report.
-5. Test results.
-6. Termux compatibility report.
-7. Startup and shutdown instructions.
-8. Remaining issues and limitations.
+- "POST /api/v1/auth/refresh"
+- "POST /api/v1/auth/logout"
 
-Definition of Done
+Implement strict Origin validation against the configured trusted frontend origins for cookie-authenticated requests.
 
-Bayan must continue operating normally with Book Import completely disabled, even when curl_cffi is missing and all book sources are unavailable.
+If a CSRF token or custom CSRF header is needed, implement it consistently on the backend and specify the exact frontend changes required.
+
+Important:
+
+- CORS alone is not sufficient CSRF protection.
+- Do not accept arbitrary Origin values.
+- Do not disable CSRF protections to make authentication work.
+- Do not store refresh tokens in LocalStorage or SessionStorage.
+
+6. Verify Frontend Compatibility
+
+Inspect the frontend implementation, but do not modify the frontend repository unless explicitly authorized.
+
+Verify that:
+
+1. The Google login request allows the browser to accept the "Set-Cookie" response.
+2. The refresh request sends credentials.
+3. The logout request sends credentials.
+4. Requests use the correct "/api/v1" API prefix.
+5. The refresh flow does not depend on JavaScript reading the HttpOnly cookie.
+
+If frontend modifications are required, provide the exact file paths and code changes in your final report.
+
+The frontend API environment variable has already been corrected. Do not spend time changing it again.
+
+7. Required Regression Tests
+
+Add or update tests covering:
+
+1. Google login issues the correct refresh cookie.
+2. Production cookie includes "HttpOnly", "Secure", "SameSite=None", and "Path=/".
+3. Development cookie configuration remains compatible with localhost.
+4. Refresh reads the cookie when the request body has no refresh token.
+5. Refresh rotation issues a replacement cookie.
+6. Logout clears the cookie correctly.
+7. Untrusted Origin values are rejected for cookie-authenticated requests.
+8. Trusted frontend Origin is accepted.
+9. CORS supports credentials without wildcard origins.
+10. Authentication responses use "Cache-Control: no-store".
+11. Refresh tokens are never written to logs.
+12. Existing token rotation, reuse detection, and rate limiting remain functional.
+
+Run the relevant existing backend test suite and report actual results.
+
+8. Security and Scope Restrictions
+
+Do NOT:
+
+- Change JWT signing secrets.
+- Change DATABASE_URL.
+- Modify database schemas or migrations unless absolutely necessary.
+- Remove HttpOnly.
+- Store refresh tokens in browser storage.
+- Allow wildcard CORS origins.
+- Disable CSRF protections.
+- Add duplicate authentication routes to hide routing problems.
+- Rewrite Google ID token verification without evidence of a separate defect.
+- Expose environment secrets in logs or reports.
+
+Preserve the existing authentication architecture and security controls.
+
+9. Final Report
+
+When finished, provide:
+
+1. The confirmed root cause of the remaining cookie issue.
+2. Every backend file modified.
+3. A precise explanation of each change.
+4. Tests executed and their actual pass/fail results.
+5. Required backend environment variables and their expected values, without revealing secrets.
+6. Any frontend changes still required, with exact file paths and code.
+7. Deployment and verification instructions.
+8. Any unresolved limitations.
+
+Do not claim the issue is fixed unless the implementation and regression tests verify the complete login → cookie issuance → refresh → cookie rotation → logout lifecycle.
+
+Prioritize a secure, production-ready fix rather than a temporary workaround.
