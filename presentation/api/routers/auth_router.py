@@ -136,8 +136,23 @@ def _device_fingerprint(request: Request) -> str:
     return hashlib.sha256(request.headers.get("user-agent", "").encode("utf-8")).hexdigest()[:16]
 
 
+def _no_store(response: Response) -> None:
+    response.headers["Cache-Control"] = "no-store"
+
+
+def _auth_cookie_settings() -> tuple[bool, str]:
+    from config.settings import get_settings
+
+    settings = get_settings()
+    secure = bool(settings.COOKIE_SECURE)
+    samesite = settings.AUTH_COOKIE_SAMESITE
+    if samesite == "none" and not secure:
+        raise http_error(AppError.INTERNAL, detail="Invalid auth cookie configuration.")
+    return secure, samesite
+
+
 def _set_auth_cookies(response: Response, access_token: str, refresh_token: str) -> None:
-    """Set the httpOnly Secure SameSite refresh-token cookie.
+    """Set the httpOnly refresh-token cookie.
 
     Only the refresh token is delivered as a server-set httpOnly cookie
     (V-001 / 5.6). The access token travels in the response body and lives
@@ -152,21 +167,41 @@ def _set_auth_cookies(response: Response, access_token: str, refresh_token: str)
     in-memory bearer token and the middleware gates on the long-lived
     ``bayan_refresh`` cookie (Path=/, 30 days) instead.
 
-    R8: the ``Secure`` flag is derived from ``settings.COOKIE_SECURE`` so that
-    cookie-mode refresh works over plain http://localhost in development.
+    Cookie security is settings-driven to support cross-site deployments
+    (SameSite=None + Secure) while preserving local-dev compatibility.
     """
-    from config.settings import get_settings
-
-    _secure = get_settings().COOKIE_SECURE
+    secure, samesite = _auth_cookie_settings()
     response.set_cookie(
         key="bayan_refresh",
         value=refresh_token,
         max_age=30 * 86400,  # 30 days
         httponly=True,
-        samesite="strict",
-        secure=_secure,
+        samesite=samesite,
+        secure=secure,
         path="/",
     )
+
+
+def _clear_auth_cookies(response: Response) -> None:
+    secure, samesite = _auth_cookie_settings()
+    # Clear legacy and current cookie scopes/attributes.
+    response.delete_cookie("bayan_session", path="/")
+    response.delete_cookie("bayan_refresh", path="/", httponly=True, samesite=samesite, secure=secure)
+    response.delete_cookie("bayan_refresh", path="/auth/refresh", httponly=True, samesite=samesite, secure=secure)
+
+
+def _enforce_trusted_origin_for_cookie_auth(request: Request) -> None:
+    """Reject cookie-authenticated auth requests from untrusted origins (CSRF)."""
+    if request.cookies.get("bayan_refresh") is None:
+        return
+    origin = (request.headers.get("origin") or "").strip().rstrip("/")
+    if not origin:
+        raise http_error(AppError.PERMISSION_DENIED, detail="Origin is required.")
+    from config.settings import get_settings
+
+    allowed = {o.strip().rstrip("/") for o in get_settings().cors_origins if o and o != "*"}
+    if origin not in allowed:
+        raise http_error(AppError.PERMISSION_DENIED, detail="Untrusted origin.")
 
 
 @router.post("/telegram", response_model=TokenOut)
@@ -189,6 +224,7 @@ async def login_telegram(
         raise http_error(result.unwrap_err())
     output = result.unwrap()
     _set_auth_cookies(response, output.access_token, output.refresh_token)
+    _no_store(response)
     return TokenOut(
         access_token=output.access_token,
         refresh_token=output.refresh_token,
@@ -221,6 +257,7 @@ async def login_google(
         raise http_error(result.unwrap_err())
     output = result.unwrap()
     _set_auth_cookies(response, output.access_token, output.refresh_token)
+    _no_store(response)
     return TokenOut(
         access_token=output.access_token,
         refresh_token=output.refresh_token,
@@ -244,11 +281,10 @@ async def refresh_token(
     the use case verifies) with a lenient budget (F6).
 
     V-001 / 5.6: the refresh token may arrive either in the request body
-    (legacy/interim clients) or in the ``bayan_refresh`` httpOnly cookie
-    (SameSite=Strict, Path=/auth/refresh). The cookie takes precedence when
-    the body carries no token — the browser attaches it automatically, so the
-    client never touches the raw token.
+    (legacy/interim clients) or in the ``bayan_refresh`` httpOnly cookie.
+    Cookie takes precedence when the body carries no token.
     """
+    _enforce_trusted_origin_for_cookie_auth(request)
     refresh_token = body.refresh_token or request.cookies.get("bayan_refresh") or ""
     if not refresh_token:
         raise http_error(AppError.TOKEN_INVALID, detail="Invalid or expired refresh token.")
@@ -274,6 +310,7 @@ async def refresh_token(
     AUTH_REFRESH_TOTAL.labels(result="success").inc()
     output = result.unwrap()
     _set_auth_cookies(response, output.access_token, output.refresh_token)
+    _no_store(response)
     return TokenOut(
         access_token=output.access_token,
         refresh_token=output.refresh_token,
@@ -293,17 +330,18 @@ async def logout(
     current_user: UserId = Depends(get_current_user),
 ) -> LogoutOut:
     """Revoke an active session."""
+    if request is None or response is None:
+        raise http_error(AppError.INVALID_INPUT)
+    _enforce_trusted_origin_for_cookie_auth(request)
     # H-001: Extract access token from Authorization header for blacklisting
     access_token = None
-    auth_header = request.headers.get("authorization", "") if request is not None else ""
+    auth_header = request.headers.get("authorization", "")
     if auth_header.lower().startswith("bearer "):
         access_token = auth_header[7:]
 
     # V-001 / 5.6: the refresh token may arrive in the httpOnly cookie
     # (now path-scoped to ``/`` so it is also delivered to ``/auth/logout``).
-    refresh_token = (body.refresh_token if body else None) or (
-        request.cookies.get("bayan_refresh") if request is not None else None
-    )
+    refresh_token = (body.refresh_token if body else None) or request.cookies.get("bayan_refresh")
 
     result = await logout_uc(
         LogoutInput(
@@ -315,13 +353,8 @@ async def logout(
     if result.is_err():
         raise http_error(result.unwrap_err())
 
-    # Clear auth cookies on logout. bayan_session is a legacy cleanup for the
-    # pre-R7 httpOnly access-token cookie (no longer set, but a stale one may
-    # linger in a browser) — clearing it is harmless. bayan_refresh is cleared
-    # on both the current Path=/ and the legacy 5.6 Path=/auth/refresh scope.
-    response.delete_cookie("bayan_session", path="/")
-    response.delete_cookie("bayan_refresh", path="/")
-    response.delete_cookie("bayan_refresh", path="/auth/refresh")
+    # Clear auth cookies on logout (legacy + current scope/attributes).
+    _clear_auth_cookies(response)
 
     # F-15: evict this user's idempotency-cache entries so an old
     # Idempotency-Key cannot replay a cached response post-logout.
@@ -335,6 +368,7 @@ async def logout(
             str(getattr(request.state, "tenant_id", "default")),
         )
 
+    _no_store(response)
     return LogoutOut(was_revoked=result.unwrap().was_revoked)
 
 
@@ -362,6 +396,7 @@ async def login_password(
         # shape as the 2FA challenge, so an attacker cannot learn whether an
         # account exists or whether 2FA is enabled from this response alone.
         if err == AppError.UNAUTHENTICATED:
+            _no_store(response)
             return {"requires_2fa": False, "challenge_token": ""}
         raise http_error(err)
     output = result.unwrap()
@@ -369,12 +404,14 @@ async def login_password(
     # C-001: Return 2FA challenge if 2FA is enabled.
     # The challenge body deliberately omits user_id (F-001 / 5.6.2).
     if output.requires_2fa:
+        _no_store(response)
         return {
             "requires_2fa": True,
             "challenge_token": output.challenge_token,
         }
 
     _set_auth_cookies(response, output.access_token, output.refresh_token)
+    _no_store(response)
     return TokenOut(
         access_token=output.access_token,
         refresh_token=output.refresh_token,
@@ -620,6 +657,7 @@ async def auth_2fa(
         raise http_error(result.unwrap_err())
     output = result.unwrap()
     _set_auth_cookies(response, output.access_token, output.refresh_token)
+    _no_store(response)
     return Auth2faOut(
         access_token=output.access_token,
         refresh_token=output.refresh_token,
@@ -709,6 +747,7 @@ async def verify_otp(
         raise http_error(result.unwrap_err())
     output = result.unwrap()
     _set_auth_cookies(response, output.access_token, output.refresh_token)
+    _no_store(response)
     return VerifyOtpOut(
         access_token=output.access_token,
         refresh_token=output.refresh_token,

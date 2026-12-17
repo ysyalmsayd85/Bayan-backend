@@ -86,6 +86,16 @@ def jwt_port() -> AsyncMock:
     return port
 
 
+@pytest.fixture(autouse=True)
+def _cors_origin(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CORS_ORIGINS", "https://app.example.com")
+    from config.settings import get_settings
+
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
+
+
 def _build_app(
     session_repo: AsyncMock,
     jwt_port: AsyncMock,
@@ -133,7 +143,10 @@ class TestCookieModeLogout:
 
         logout = client.post(
             "/auth/logout",
-            headers={"Authorization": "Bearer access.jwt.token"},
+            headers={
+                "Authorization": "Bearer access.jwt.token",
+                "Origin": "https://app.example.com",
+            },
         )
         assert logout.status_code == 200
         body = logout.json()
@@ -169,7 +182,10 @@ class TestCookieModeLogout:
 
         logout = client.post(
             "/auth/logout",
-            headers={"Authorization": "Bearer access.jwt.token"},
+            headers={
+                "Authorization": "Bearer access.jwt.token",
+                "Origin": "https://app.example.com",
+            },
         )
         assert logout.status_code == 200
         body = logout.json()

@@ -527,6 +527,22 @@ class Settings(BaseSettings):
             "to override; a boot-time warning is emitted when False in production."
         ),
     )
+    AUTH_COOKIE_SAMESITE: str = Field(
+        default="lax",
+        description=(
+            "SameSite policy for the bayan_refresh auth cookie. "
+            "Use 'none' for cross-site frontend/backend deployments (requires Secure). "
+            "Defaults to 'lax' for local/dev compatibility."
+        ),
+    )
+
+    @field_validator("AUTH_COOKIE_SAMESITE")
+    @classmethod
+    def auth_cookie_samesite_valid(cls, v: str) -> str:
+        value = v.strip().lower()
+        if value not in {"lax", "strict", "none"}:
+            raise ValueError("AUTH_COOKIE_SAMESITE must be one of: lax, strict, none.")
+        return value
 
     @model_validator(mode="after")
     def cookie_secure_resolve(self) -> Settings:
@@ -541,6 +557,8 @@ class Settings(BaseSettings):
                 "have the Secure flag. This is insecure and should only be "
                 "used for local development."
             )
+        if self.AUTH_COOKIE_SAMESITE == "none" and not self.COOKIE_SECURE:
+            raise ValueError("AUTH_COOKIE_SAMESITE='none' requires COOKIE_SECURE=true.")
         return self
 
     # ── Security ─────────────────────────────────────────────
