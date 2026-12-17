@@ -19,6 +19,7 @@ import os
 import sys
 from collections.abc import Awaitable, Callable
 from functools import partial
+from typing import Any
 
 import aiohttp.web
 from sqlalchemy import text
@@ -154,7 +155,7 @@ def _shutdown_is_set() -> bool:
 
 async def _process_one_item(
     item: DailyQueueItem,
-    harvest_uc: object,
+    harvest_uc: Callable[..., Awaitable[Any]],
     queue_repo: DailyQueueRepo,
     book_repo: BookRepo,
 ) -> None:
@@ -258,7 +259,7 @@ async def _process_one_item(
 
 
 async def _run_worker_loop(
-    harvest_uc: object,
+    harvest_uc: Callable[..., Awaitable[Any]],
     queue_repo: DailyQueueRepo,
     book_repo: BookRepo,
 ) -> None:
@@ -414,7 +415,7 @@ async def _interruptible_idle_sleep(seconds: float) -> None:
     _queue_notify_event.clear()
 
 
-async def _run_discovery_loop(discovery_uc: object) -> None:
+async def _run_discovery_loop(discovery_uc: Callable[..., Awaitable[Any]]) -> None:
     interval_seconds = max(60.0, _DISCOVERY_INTERVAL_HOURS * 3600.0)
     logger.info(
         "[Discovery] Loop started (interval=%.1fh, initial_delay=%.0fs).",

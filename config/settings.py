@@ -386,12 +386,19 @@ class Settings(BaseSettings):
                 )
         return cleaned
 
-    # ── Railway frontend URL (optional) ───────────────────────
+    # ── Frontend URL (optional) ──────────────────────────────
     RAILWAY_FRONTEND_URL: str | None = Field(
         default=None,
         description=(
             "Your Railway frontend domain (e.g. https://bayan-frontend-xxx.up.railway.app). "
             "When set, this origin is automatically added to CORS allowed origins in production."
+        ),
+    )
+    FRONTEND_URL: str | None = Field(
+        default=None,
+        description=(
+            "Canonical frontend origin (e.g. https://bayan-frontend-od5v.vercel.app). "
+            "Added to CORS allowed origins when CORS_ORIGINS is not explicitly set."
         ),
     )
 
@@ -401,17 +408,20 @@ class Settings(BaseSettings):
 
         Priority (first non-empty wins):
           1. Explicit CORS_ORIGINS env var
-          2. RAILWAY_FRONTEND_URL + dev fallbacks
+          2. FRONTEND_URL / RAILWAY_FRONTEND_URL + dev fallbacks
           3. Development: localhost:3000 + 127.0.0.1:3000
           4. Production: denied (empty list)
         """
         if self.CORS_ORIGINS:
             return self.CORS_ORIGINS
         origins: list[str] = []
-        if self.RAILWAY_FRONTEND_URL:
-            # A trailing slash (or path) would never byte-match the browser's
-            # ``Origin`` header, silently breaking CORS — normalise it away.
-            origins.append(self.RAILWAY_FRONTEND_URL.strip().rstrip("/"))
+        for candidate in (self.FRONTEND_URL, self.RAILWAY_FRONTEND_URL):
+            if candidate:
+                # A trailing slash (or path) would never byte-match the browser's
+                # ``Origin`` header, silently breaking CORS — normalise it away.
+                normalized = candidate.strip().rstrip("/")
+                if normalized and normalized not in origins:
+                    origins.append(normalized)
         if self.ENVIRONMENT == "development":
             origins.extend(["http://localhost:3000", "http://127.0.0.1:3000"])
         return origins

@@ -17,6 +17,7 @@ import os
 import sys
 from collections.abc import Awaitable, Callable
 from functools import partial
+from typing import Any
 
 import aiohttp.web
 from sqlalchemy import text
@@ -112,7 +113,7 @@ async def _listen_for_queue_notifications(dsn: str) -> None:
 
 
 async def _process_one_item(
-    item: DailyQueueItem, harvest_uc: object, queue_repo: DailyQueueRepo, book_repo: BookRepo
+    item: DailyQueueItem, harvest_uc: Callable[..., Awaitable[Any]], queue_repo: DailyQueueRepo, book_repo: BookRepo
 ) -> None:
     # Lazy import keeps module import safe when harvest deps missing.
     from application.use_cases.harvest_book_use_case import HarvestBookInput
@@ -146,7 +147,7 @@ async def _process_one_item(
                 return
 
         try:
-            result = await harvest_uc(HarvestBookInput(queue_item=item, book_title=title, book_author=author))  # type: ignore[misc]
+            result = await harvest_uc(HarvestBookInput(queue_item=item, book_title=title, book_author=author))
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -163,7 +164,9 @@ async def _process_one_item(
         s.set_attribute("harvest.status", "success")
 
 
-async def _run_harvest_loop(harvest_uc: object, queue_repo: DailyQueueRepo, book_repo: BookRepo) -> None:
+async def _run_harvest_loop(
+    harvest_uc: Callable[..., Awaitable[Any]], queue_repo: DailyQueueRepo, book_repo: BookRepo
+) -> None:
     logger.info(
         "[BookImport] Harvest loop started (idle=%.0fs error=%.0fs batch=%d).", _IDLE_SLEEP, _ERROR_SLEEP, _BATCH_SIZE
     )
@@ -209,12 +212,12 @@ async def _run_harvest_loop(harvest_uc: object, queue_repo: DailyQueueRepo, book
     logger.info("[BookImport] Harvest loop exited.")
 
 
-async def _run_discovery_loop(discovery_uc: object) -> None:
+async def _run_discovery_loop(discovery_uc: Callable[..., Awaitable[Any]]) -> None:
     interval_seconds = max(60.0, _DISCOVERY_INTERVAL_HOURS * 3600.0)
     await _interruptible_sleep(_DISCOVERY_INITIAL_DELAY_SECONDS)
     while not _shutdown_is_set():
         try:
-            result = await discovery_uc()  # type: ignore[misc]
+            result = await discovery_uc()
             if isinstance(result, Ok):
                 report = result.unwrap()
                 logger.info(

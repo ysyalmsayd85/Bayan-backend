@@ -100,7 +100,7 @@ async def setup_core(
     read_url_raw = os.environ.get("DATABASE_READ_URL", "")
     read_dsn = to_async_dsn(read_url_raw) if read_url_raw else None
 
-        try:
+    try:
         init_db_engine(async_dsn, echo=False, read_url=read_dsn)
 
         assert_pool_budget(

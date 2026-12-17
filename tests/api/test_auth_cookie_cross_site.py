@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.testclient import TestClient
 
 from config.settings import get_settings
@@ -204,3 +205,40 @@ def test_password_login_sets_no_store() -> None:
     assert resp.status_code == 200
     assert resp.headers["cache-control"] == "no-store"
     assert "bayan_refresh=" in _cookie_header(resp)
+
+
+def test_refresh_rejects_missing_cookie_and_body() -> None:
+    uc = AsyncMock()
+    client = TestClient(_build_app({auth_router_module.get_refresh_session_use_case: lambda: uc}))
+    resp = client.post(
+        "/auth/refresh",
+        json={},
+        headers={"Origin": "https://frontend.example.com"},
+    )
+    assert resp.status_code == 401
+    uc.assert_not_awaited()
+
+
+def test_cors_preflight_allows_exact_origin_with_credentials() -> None:
+    app = _build_app({})
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=get_settings().cors_origins,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+        allow_headers=["Accept", "Authorization", "Content-Type"],
+    )
+    client = TestClient(app)
+    resp = client.options(
+        "/auth/refresh",
+        headers={
+            "Origin": "https://frontend.example.com",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type,authorization",
+        },
+    )
+    assert resp.status_code == 200
+    assert resp.headers["access-control-allow-origin"] == "https://frontend.example.com"
+    assert resp.headers["access-control-allow-credentials"] == "true"
+    assert "POST" in resp.headers["access-control-allow-methods"]
+    assert resp.headers["access-control-allow-origin"] != "*"

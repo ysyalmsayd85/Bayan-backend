@@ -1,4 +1,3 @@
-
 """infrastructure/bootstrap.py.
 
 ──────────────────────────────────────────────────────────────────────────────
@@ -161,9 +160,7 @@ class FakeBot:
         try:
             return self._di_container.resolve(key)
         except KeyError:
-            raise KeyError(
-                f"[FakeBot] DI key {key!r} not registered in punq container."
-            ) from None
+            raise KeyError(f"[FakeBot] DI key {key!r} not registered in punq container.") from None
 
     async def delete_webhook(self, **kwargs: object) -> None:
         """Drop the webhook (no-op for fake bot)."""
@@ -214,9 +211,7 @@ async def _create_redis_client():
         try:
             await client.aclose()
         except Exception:
-            logger.exception(
-                "[Bootstrap] Failed to close Redis after ping failure."
-            )
+            logger.exception("[Bootstrap] Failed to close Redis after ping failure.")
         raise
 
     logger.info("[Bootstrap] Redis connection established.")
@@ -228,9 +223,7 @@ async def _create_http_session() -> aiohttp.ClientSession:
     try:
         import aiodns  # noqa: F401
 
-        resolver = aiohttp.AsyncResolver(
-            nameservers=["8.8.8.8", "1.1.1.1"]
-        )
+        resolver = aiohttp.AsyncResolver(nameservers=["8.8.8.8", "1.1.1.1"])
         connector = aiohttp.TCPConnector(
             limit=20,
             ttl_dns_cache=300,
@@ -240,9 +233,7 @@ async def _create_http_session() -> aiohttp.ClientSession:
         logger.info("[Bootstrap] Custom DNS Resolver configured.")
 
     except ImportError:
-        logger.warning(
-            "[Bootstrap] aiodns not found; using default DNS."
-        )
+        logger.warning("[Bootstrap] aiodns not found; using default DNS.")
         connector = aiohttp.TCPConnector(
             limit=20,
             ttl_dns_cache=300,
@@ -299,9 +290,7 @@ async def setup_dependencies(bot: Any) -> None:
         )
         return
 
-    logger.info(
-        "[Bootstrap] ── Starting dependency wiring ──────────────────"
-    )
+    logger.info("[Bootstrap] ── Starting dependency wiring ──────────────────")
 
     if not hasattr(bot, "_di_container"):
         bot._di_container = DiContainer()
@@ -356,9 +345,7 @@ async def setup_dependencies(bot: Any) -> None:
         )
 
         bot._di_wired = True
-        logger.info(
-            "[Bootstrap] ── Dependency wiring complete ──"
-        )
+        logger.info("[Bootstrap] ── Dependency wiring complete ──")
 
     except BaseException:
         logger.critical(
@@ -372,9 +359,7 @@ async def setup_dependencies(bot: Any) -> None:
 
             await close_db_engine()
         except Exception:
-            logger.exception(
-                "[Bootstrap] Database rollback failed."
-            )
+            logger.exception("[Bootstrap] Database rollback failed.")
 
         # The decorator must not retain a cache adapter backed by closed Redis.
         try:
@@ -382,9 +367,7 @@ async def setup_dependencies(bot: Any) -> None:
 
             set_cache_port(None)
         except Exception:
-            logger.exception(
-                "[Bootstrap] Cache-port reset failed."
-            )
+            logger.exception("[Bootstrap] Cache-port reset failed.")
 
         # Close only bootstrap-owned resources, in reverse creation order.
         for resource in reversed(_io_resources):
@@ -398,9 +381,7 @@ async def setup_dependencies(bot: Any) -> None:
                     if inspect.isawaitable(result):
                         await result
             except Exception:
-                logger.exception(
-                    "[Bootstrap] Resource rollback failed."
-                )
+                logger.exception("[Bootstrap] Resource rollback failed.")
 
         # Discard all partially registered dependencies.
         bot._di_container = DiContainer()
@@ -443,9 +424,7 @@ async def _teardown_container(container: Any) -> None:
     di = getattr(container, "_di_container", None)
 
     if di is None:
-        logger.warning(
-            "[Bootstrap] No DI container found."
-        )
+        logger.warning("[Bootstrap] No DI container found.")
         return
 
     # Adapters/features are created after core resources.
@@ -475,9 +454,7 @@ async def _teardown_container(container: Any) -> None:
         await close_db_engine()
 
     except Exception:
-        logger.exception(
-            "[Bootstrap] Database teardown failed."
-        )
+        logger.exception("[Bootstrap] Database teardown failed.")
 
     # HTTP and Redis are bootstrap-owned shared resources.
     try:
@@ -487,9 +464,7 @@ async def _teardown_container(container: Any) -> None:
         )
 
     except Exception:
-        logger.exception(
-            "[Bootstrap] HTTP session teardown failed."
-        )
+        logger.exception("[Bootstrap] HTTP session teardown failed.")
 
     try:
         from redis.asyncio import Redis as RedisType
@@ -500,9 +475,7 @@ async def _teardown_container(container: Any) -> None:
         )
 
     except Exception:
-        logger.exception(
-            "[Bootstrap] Redis teardown failed."
-        )
+        logger.exception("[Bootstrap] Redis teardown failed.")
 
     # Remove the module-level cache reference before discarding the container.
     try:
@@ -511,9 +484,7 @@ async def _teardown_container(container: Any) -> None:
         set_cache_port(None)
 
     except Exception:
-        logger.exception(
-            "[Bootstrap] Cache-port reset failed."
-        )
+        logger.exception("[Bootstrap] Cache-port reset failed.")
 
     # A fresh container is required for a subsequent setup_dependencies call.
     container._di_container = DiContainer()
@@ -522,21 +493,15 @@ async def _teardown_container(container: Any) -> None:
 
 async def teardown_dependencies(bot: DepsBot) -> None:
     """Close every long-lived resource owned by the live bot DI graph."""
-    logger.info(
-        "[Bootstrap] ── Tearing down dependencies ──"
-    )
+    logger.info("[Bootstrap] ── Tearing down dependencies ──")
 
     await _teardown_container(bot)
 
-    logger.info(
-        "[Bootstrap] ── Teardown complete ──"
-    )
+    logger.info("[Bootstrap] ── Teardown complete ──")
 
 
 async def teardown_worker_dependencies(container: object) -> None:
     """Close worker-owned resources."""
     await _teardown_container(container)
 
-    logger.info(
-        "[Bootstrap] Worker resources closed."
-    )
+    logger.info("[Bootstrap] Worker resources closed.")

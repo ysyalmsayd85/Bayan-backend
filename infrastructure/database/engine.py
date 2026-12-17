@@ -262,9 +262,7 @@ async def close_db_engine() -> None:
             logger.exception("[DB Engine] Failed to dispose %s engine.", label)
 
     if errors:
-        raise RuntimeError(
-            f"Failed to dispose {len(errors)} database engine(s)."
-        ) from errors[0]
+        raise RuntimeError(f"Failed to dispose {len(errors)} database engine(s).") from errors[0]
 
 
 def get_async_engine():
