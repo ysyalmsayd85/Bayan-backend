@@ -151,3 +151,83 @@
 - Untracked log file will be included in the backend commit so results are preserved.
 - No secrets or refresh-token material found in diffs.
 
+
+## Step 8 - Commits
+- Backend commit: `99b2c57` — "fix(auth): support canonical frontend origin and restore CI gates"
+- Frontend commit: `d0a1697` — "fix(auth): use same-origin API proxy for cross-origin sessions"
+- Next: push both commits to their `main` branches.
+
+
+## Step 9 - Push attempts / results
+- Backend push: `git push origin main` -> SUCCESS: `11d18e8..99b2c57 main -> main`.
+- Frontend push: `git push origin main` -> FAILED: "Permission to ysyalmsayd85/Bayan-frontend.git denied to ysyalmsayd85" (HTTP 403), even though `gh auth status` shows login ysyalmsayd85 and `gh api repos/.../Bayan-frontend` reports push permission true.
+- Additional frontend push attempts:
+  - `gh auth setup-git` then `git push origin main` -> FAILED (403).
+  - `git -c credential.helper='!gh auth git-credential' push origin main` -> FAILED (403).
+  - `git push origin HEAD:refs/heads/fix-auth-cross-origin-session` -> FAILED (403).
+  - Git Data API write probe `POST /repos/.../git/blobs` via `gh api` -> FAILED: "Resource not accessible by integration" (403).
+- Conclusion: frontend commit `d0a1697` exists locally on `main` but cannot be pushed with the available GitHub credentials. Manual push required using a credential authorized for write access to `ysyalmsayd85/Bayan-frontend`.
+
+
+## Final status / report
+
+### Confirmed root cause
+- The backend issues the refresh token only as an httpOnly `bayan_refresh` cookie on the BACKEND origin. The frontend middleware/server gate checked for that same cookie on the FRONTEND origin, which is impossible for unrelated cross-origin deployments (Vercel frontend vs Cloudflare Tunnel backend). After Google login the client obtained a valid access token in memory, but route middleware/guards saw no first-party refresh cookie and redirected the user to /auth. In addition, legacy cross-origin cookie transport needed `SameSite=None; Secure` plus exact-origin CORS credentials; default `AUTH_COOKIE_SAMESITE=lax` cannot be relied on cross-site.
+
+### Implemented architecture
+- Preferred same-origin BFF proxy: frontend calls `/api/v1/*`; Next.js rewrites forward to `BACKEND_ORIGIN`. Browser sees one origin, backend-issued `bayan_refresh` becomes first-party, middleware can safely gate on it, and backend still validates all tokens.
+- Cross-origin mode remains supported as fallback: middleware/server cookie gate auto-disables for absolute API base; backend CORS/config supports canonical `FRONTEND_URL`.
+- Refresh single-flight, token rotation/revocation, HttpOnly refresh protection, and backend authorization were preserved (verified in current code; no weakening made).
+
+### Files modified
+Backend:
+- `.env.example`
+- `config/settings.py`
+- `entrypoints/book_import_worker_main.py`
+- `entrypoints/worker_main.py`
+- `infrastructure/bootstrap.py`
+- `infrastructure/bootstrap_core.py`
+- `infrastructure/database/engine.py`
+- `tests/api/test_auth_cookie_cross_site.py`
+- `zzz_execution_log.md`
+
+Frontend:
+- `.env.example`
+- `app/auth/page.client.tsx`
+- `lib/api/constants.ts`
+- `lib/api/websocket.ts`
+- `lib/auth/server.ts`
+- `middleware.ts`
+- `next.config.mjs`
+- `tests/api/websocket.test.ts`
+- `tests/unit/constants.test.ts`
+- `tests/middleware/auth-gate.test.ts` (new)
+
+### Security implications / mitigations
+- No refresh tokens in localStorage/sessionStorage in cookie mode; no refresh token exposure in logs.
+- No wildcard origin with credentials.
+- No auth middleware/backend authorization bypass; server-side cookie gate only disabled where the cookie cannot be first-party and the backend remains authoritative.
+- Same-origin proxy keeps refresh cookie first-party; exact-origin CORS configured via `CORS_ORIGINS` or `FRONTEND_URL`.
+- CSRF origin checks for cookie-auth refresh/logout preserved and tested.
+- Pre-existing syntax/type/format issues repaired only to restore CI gates.
+
+### Tests
+- Frontend full suite: 270 files / 2569 tests passed.
+- Frontend TypeScript: passed. Frontend lint: passed.
+- Backend full non-integration suite: 2387 passed, 94 skipped, 75 deselected, 7 warnings, exit 0.
+- Backend lint/format/type gates: all passed.
+- Focused auth/cookie/CORS tests: 12 passed.
+- Browser-level end-to-end Google auth NOT verified (no live frontend/backend/browser stack available).
+
+### Commits / deployment
+- Backend commit: `99b2c5778323f9f26d109f5d7e201e651881130e` (pushed to main).
+- Frontend commit: `d0a16971696e6efba93c0a35df3062e15a72a4f6` (local only; push failed with 403).
+- Required Vercel env: `NEXT_PUBLIC_API_BASE_URL=/api/v1`, `BACKEND_ORIGIN=https://<backend>`, `NEXT_PUBLIC_BACKEND_ORIGIN=https://<backend>` (WebSocket), leave `AUTH_MIDDLEWARE_COOKIE_GATE` unset.
+- Required backend env: `ENVIRONMENT=production`, `COOKIE_SECURE=true`, `AUTH_COOKIE_SAMESITE=lax` for proxy mode (use `none` only for legacy direct cross-origin mode), `CORS_ORIGINS=https://bayan-frontend-od5v.vercel.app` or `FRONTEND_URL=...`, `TRUSTED_HOSTS` includes backend host.
+
+### Remaining manual verification
+- Push frontend commit with an authorized GitHub credential.
+- Redeploy frontend and backend with env vars above.
+- Verify in a real browser: Google login -> profile load -> redirect -> protected API calls -> reload -> silent refresh -> logout/revocation.
+- If using legacy cross-origin mode instead of proxy, verify `SameSite=None; Secure`, exact CORS origin, and third-party-cookie policy in browser.
+
