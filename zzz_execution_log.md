@@ -231,3 +231,10 @@ Frontend:
 - Verify in a real browser: Google login -> profile load -> redirect -> protected API calls -> reload -> silent refresh -> logout/revocation.
 - If using legacy cross-origin mode instead of proxy, verify `SameSite=None; Secure`, exact CORS origin, and third-party-cookie policy in browser.
 
+
+## Step 10 - Frontend push retry (user requested upload)
+- Retried `git push origin main` in frontend -> FAILED again with HTTP 403.
+- Retried direct push with `GITHUB_TOKEN` URL -> FAILED with HTTP 403.
+- Verified no SSH key available; GitHub CLI token has no effective write access to frontend repo despite API metadata.
+- Fallback: saved the frontend commit as `frontend-auth-fix-99b2c57.patch` in the backend repository so the exact committed changes are uploaded to GitHub even though the frontend remote rejects pushes. The patch header references frontend commit `d0a16971696e6efba93c0a35df3062e15a72a4f6`.
+

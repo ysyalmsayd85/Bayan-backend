@@ -1,0 +1,344 @@
+From d0a16971696e6efba93c0a35df3062e15a72a4f6 Mon Sep 17 00:00:00 2001
+From: ysyalmsayd85 <ysyalmsayd85@gmail.com>
+Date: Thu, 17 Dec 2026 20:18:20 +0000
+Subject: [PATCH] fix(auth): use same-origin API proxy for cross-origin
+ sessions
+
+---
+ .env.example                       | 33 ++++++++++++++++-------
+ app/auth/page.client.tsx           |  2 +-
+ lib/api/constants.ts               | 23 +++++++++++++---
+ lib/api/websocket.ts               |  7 +++--
+ lib/auth/server.ts                 | 13 +++++++++
+ middleware.ts                      | 32 ++++++++++++++++++++++-
+ next.config.mjs                    | 19 ++++++++++++++
+ tests/api/websocket.test.ts        |  1 +
+ tests/middleware/auth-gate.test.ts | 42 ++++++++++++++++++++++++++++++
+ tests/unit/constants.test.ts       |  2 +-
+ 10 files changed, 156 insertions(+), 18 deletions(-)
+ create mode 100644 tests/middleware/auth-gate.test.ts
+
+diff --git a/.env.example b/.env.example
+index 13ce87c..ed6a2c6 100644
+--- a/.env.example
++++ b/.env.example
+@@ -2,13 +2,19 @@
+ # Copy this file to .env.local and fill in the values.
+ #   cp .env.example .env.local
+ 
+-# Backend API URL (default: local development)
+-# NOTE: when NEXT_PUBLIC_ENV=production, an empty or localhost URL makes the
+-# app fail fast at boot (see validateApiBaseUrl in lib/api/constants.ts).
++# Backend API URL.
++# RECOMMENDED (production, Vercel + separate backend): use same-origin proxy.
++#   NEXT_PUBLIC_API_BASE_URL=/api/v1
++#   BACKEND_ORIGIN=https://<your-backend-tunnel-or-domain>
++# This makes the httpOnly refresh cookie first-party and avoids cross-site cookie issues.
++#
++# Local development (direct backend):
+ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
++# BACKEND_ORIGIN=http://localhost:8000
+ 
+-# For production, set to your deployed backend URL
+-# NEXT_PUBLIC_API_BASE_URL=https://your-app.up.railway.app/api/v1
++# Legacy cross-origin mode (not recommended): point directly at backend.
++# Requires backend COOKIE_SECURE=true, AUTH_COOKIE_SAMESITE=none, and CORS allowlist.
++# NEXT_PUBLIC_API_BASE_URL=https://your-backend.example.com/api/v1
+ 
+ # Environment: "development" or "production"
+ NEXT_PUBLIC_ENV=development
+@@ -58,10 +64,17 @@ NEXT_PUBLIC_FEATURE_AUTH_MAGIC_LINK=true
+ NEXT_PUBLIC_FEATURE_FAV_CATEGORIES=true
+ NEXT_PUBLIC_FEATURE_PRIVACY_SETTINGS=true
+ NEXT_PUBLIC_FEATURE_READING_HISTORY=true
+-# Refresh-token-in-httpOnly-cookie mode (T4.1 / V-001 / 5.6): the backend now
+-# issues the refresh token as an httpOnly SameSite=strict cookie scoped to
+-# path=/auth/refresh, accepts cookie-based POST /auth/refresh (empty body,
+-# withCredentials) and clears the cookie on POST /auth/logout. Default ON.
+-# Set to false ONLY for deployments that cannot rely on same-site cookies.
++# Refresh-token-in-httpOnly-cookie mode (T4.1 / V-001 / 5.6): backend issues
++# the refresh token as an httpOnly cookie (Path=/, scoped by SameSite/Secure).
++# Default ON. Set to false ONLY for deployments that cannot rely on cookies.
+ NEXT_PUBLIC_AUTH_REFRESH_COOKIE=true
++
++# Server-side middleware cookie gate. Leave unset (recommended): auto-enabled
++# only when NEXT_PUBLIC_API_BASE_URL is same-origin ('/api/v1' BFF proxy mode).
++# Set AUTH_MIDDLEWARE_COOKIE_GATE=false to force-disable.
++# AUTH_MIDDLEWARE_COOKIE_GATE=
++
++# Backend origin used by Next.js rewrites (BFF proxy) and as WS fallback.
++# Required in production same-origin proxy mode.
++# BACKEND_ORIGIN=https://<your-backend>
+ NEXT_PUBLIC_FEATURE_SELF_PUBLISHING=true
+diff --git a/app/auth/page.client.tsx b/app/auth/page.client.tsx
+index b99407b..75168e8 100644
+--- a/app/auth/page.client.tsx
++++ b/app/auth/page.client.tsx
+@@ -100,7 +100,7 @@ function AuthPageContent({ googleClientId, redirect }: { googleClientId?: string
+           toast.error(t('auth.google_verification_failed'))
+           return
+         }
+-        googleLogin(idToken)
++        googleLogin(idToken, redirectTo)
+       }
+     }
+   }, [googleLogin, googleClientId, t])
+diff --git a/lib/api/constants.ts b/lib/api/constants.ts
+index 33c1acd..448f78a 100644
+--- a/lib/api/constants.ts
++++ b/lib/api/constants.ts
+@@ -1,5 +1,20 @@
+-export const API_BASE_URL =
+-  process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1'
++// HTTP API base.
++// - Recommended (production / cross-origin deployments): set
++//   NEXT_PUBLIC_API_BASE_URL=/api/v1 and configure the Next.js rewrite proxy
++//   (BACKEND_ORIGIN) so auth cookies become first-party (BFF).
++// - Legacy cross-origin mode: set an absolute backend URL (requires
++//   SameSite=None + Secure cookies and CORS allowlist on the backend).
++// - Local dev default: http://localhost:8000/api/v1 (direct to backend).
++const _rawApiBase = (process.env.NEXT_PUBLIC_API_BASE_URL || '').trim()
++const _defaultApiBase = process.env.NODE_ENV === 'production' ? '/api/v1' : 'http://localhost:8000/api/v1'
++export const API_BASE_URL = _rawApiBase || _defaultApiBase
++
++// Absolute backend origin for non-proxy channels (WebSocket). Falls back to the
++// API base when it is absolute.
++export const BACKEND_ORIGIN = (
++  process.env.NEXT_PUBLIC_BACKEND_ORIGIN ||
++  (_rawApiBase.startsWith('http://') || _rawApiBase.startsWith('https://') ? _rawApiBase : '')
++).trim().replace(/\/$/, '')
+ 
+ // Stage 5.4: VAPID public key the browser uses to create a Web Push
+ // subscription. Pair it with the backend's VAPID_PRIVATE_KEY. Empty by
+@@ -13,6 +28,8 @@ export const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || ''
+ export function validateApiBaseUrl(url: string): string | null {
+   const u = (url || '').trim()
+   if (!u) return 'NEXT_PUBLIC_API_BASE_URL is empty'
++  // Same-origin proxy mode is the preferred production configuration.
++  if (u.startsWith('/')) return null
+   if (/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?/i.test(u)) {
+     return `NEXT_PUBLIC_API_BASE_URL points at localhost (${u})`
+   }
+@@ -23,7 +40,7 @@ if (process.env.NEXT_PUBLIC_ENV === 'production') {
+   const problem = validateApiBaseUrl(API_BASE_URL)
+   if (problem) {
+     throw new Error(
+-      `[bayan] ${problem}. Set NEXT_PUBLIC_API_BASE_URL to the deployed backend URL before building for production.`,
++      `[bayan] ${problem}. Set NEXT_PUBLIC_API_BASE_URL to '/api/v1' (recommended same-origin proxy) or a deployed https backend URL before building for production.`,
+     )
+   }
+ }
+diff --git a/lib/api/websocket.ts b/lib/api/websocket.ts
+index 6110994..1943275 100644
+--- a/lib/api/websocket.ts
++++ b/lib/api/websocket.ts
+@@ -1,6 +1,6 @@
+ 'use client'
+ 
+-import { API_BASE_URL } from './constants'
++import { API_BASE_URL, BACKEND_ORIGIN } from './constants'
+ import { getAccessToken } from './client'
+ 
+ type MessageHandler = (data: Record<string, unknown>) => void
+@@ -27,7 +27,10 @@ class BayanWebSocket {
+     this.intentionalClose = false
+     this.notifyStatus('connecting')
+ 
+-    const parsed = new URL(API_BASE_URL)
++    // Prefer explicit backend origin for WS (works in same-origin API proxy mode).
++    // Fallback: derive from absolute API_BASE_URL, else use current origin.
++    const wsOriginSource = BACKEND_ORIGIN || (API_BASE_URL.startsWith('http') ? API_BASE_URL : window.location.origin)
++    const parsed = new URL(wsOriginSource)
+     parsed.protocol = parsed.protocol === 'https:' ? 'wss:' : 'ws:'
+     // R11 [BE contract]: the access token must NOT appear in the handshake URL
+     // (proxy/access-log leakage). The server instead requires the FIRST frame
+diff --git a/lib/auth/server.ts b/lib/auth/server.ts
+index 2647c95..94cccc0 100644
+--- a/lib/auth/server.ts
++++ b/lib/auth/server.ts
+@@ -15,6 +15,19 @@ import { REFRESH_COOKIE } from '@/lib/api/constants'
+  * token itself lives in the client's memory, so it can never be read here (R7).
+  */
+ export async function isServerAuthenticated(): Promise<boolean> {
++  // Server-side cookie gating is only meaningful when the refresh cookie is
++  // first-party (same-origin / BFF proxy mode). In cross-origin deployments
++  // the cookie belongs to the backend origin and is invisible here; the
++  // client-side auth store and backend authorization are authoritative.
++  const explicit = process.env.AUTH_MIDDLEWARE_COOKIE_GATE
++  const gateEnabled = explicit === 'true' || (
++    explicit !== 'false' && (
++      !(process.env.NEXT_PUBLIC_API_BASE_URL || '').trim()
++      || (process.env.NEXT_PUBLIC_API_BASE_URL || '').trim().startsWith('/')
++    )
++  )
++  if (!gateEnabled) return true
++
+   const store = await cookies()
+   return store.has(REFRESH_COOKIE)
+ }
+diff --git a/middleware.ts b/middleware.ts
+index 7c99af5..b51ee3e 100644
+--- a/middleware.ts
++++ b/middleware.ts
+@@ -8,6 +8,22 @@ import { detectLanguageFromAcceptLanguage } from '@/lib/i18n/detect-language'
+ // flag and is reached from the reader's "Start Review" flow, both authenticated.
+ const protectedRoutes = ['/', '/explore', '/billing', '/library', '/profile', '/requests', '/reviews', '/vocabulary', '/admin']
+ 
++// Cross-origin deployments (frontend on Vercel, backend on a different origin)
++// cannot share the backend's httpOnly refresh cookie with the frontend domain,
++// so middleware cannot observe it. In that case the frontend relies on the
++// client-side auth store (Bearer access token in memory + silent refresh) and
++// the backend's own authorization. Opt into server-side cookie gating ONLY when
++// the refresh cookie is first-party (same-origin / BFF proxy mode).
++function isMiddlewareCookieAuthEnabled(): boolean {
++  // Explicit override wins.
++  const explicit = process.env.AUTH_MIDDLEWARE_COOKIE_GATE
++  if (explicit === 'true') return true
++  if (explicit === 'false') return false
++  // Default: enable only when the browser talks to a same-origin API (proxy/BFF).
++  const raw = (process.env.NEXT_PUBLIC_API_BASE_URL || '').trim()
++  return raw === '' || raw.startsWith('/')
++}
++
+ const publicRoutes = ['/auth', '/bayan', '/discover', '/design-system', '/publish']
+ 
+ const LANGUAGE_COOKIE = 'bayan_language'
+@@ -87,7 +103,14 @@ export function middleware(request: NextRequest) {
+   // the Arabic UI by default. The layout reads the same cookie (or falls back
+   // to the identical header detection), keeping SSR and hydration consistent.
+   let response: NextResponse
+-  if (!isProtectedRoute(pathname) || request.cookies.get(REFRESH_COOKIE)?.value) {
++  // C-009 / R7: When cookie-gating is enabled (same-origin/BFF mode), gate on
++  // the long-lived httpOnly bayan_refresh cookie (Path=/, 30 days). In
++  // cross-origin deployments the backend cookie is on a different domain and is
++  // invisible to frontend middleware, so cookie-gating is disabled and the
++  // client-side auth store + backend authorization are authoritative.
++  const cookieGate = isMiddlewareCookieAuthEnabled()
++  const hasRefreshCookie = !!request.cookies.get(REFRESH_COOKIE)?.value
++  if (!isProtectedRoute(pathname) || (cookieGate && hasRefreshCookie) || !cookieGate) {
+     response = NextResponse.next()
+   } else {
+     const authUrl = new URL('/auth', request.url)
+@@ -98,6 +121,13 @@ export function middleware(request: NextRequest) {
+     response = NextResponse.redirect(authUrl)
+   }
+ 
++  // If the user is already authenticated (has refresh cookie) do not show /auth.
++  if (cookieGate && hasRefreshCookie && pathname.startsWith('/auth')) {
++    const redirect = request.nextUrl.searchParams.get('redirect')
++    const safe = redirect && redirect.startsWith('/') && !redirect.startsWith('//') ? redirect : '/'
++    response = NextResponse.redirect(new URL(safe, request.url))
++  }
++
+   // ── H-3: nonce-based CSP ─────────────────────────────────────────────────
+   const nonce = Buffer.from(crypto.randomUUID()).toString('base64')
+   const csp = buildCspHeader(nonce)
+diff --git a/next.config.mjs b/next.config.mjs
+index 6346991..e3b4219 100644
+--- a/next.config.mjs
++++ b/next.config.mjs
+@@ -6,9 +6,28 @@ const withBundleAnalyzer = createBundleAnalyzer({
+   enabled: process.env.ANALYZE === 'true',
+ })
+ 
++const backendOrigin = (process.env.BACKEND_ORIGIN || process.env.API_PROXY_TARGET || '').replace(/\/$/, '')
++
+ /** @type {import('next').NextConfig} */
+ const nextConfig = {
+   reactStrictMode: true,
++  async rewrites() {
++    if (!backendOrigin) return []
++    return [
++      {
++        source: '/api/v1/:path*',
++        destination: `${backendOrigin}/api/v1/:path*`,
++      },
++      {
++        source: '/health/:path*',
++        destination: `${backendOrigin}/health/:path*`,
++      },
++      {
++        source: '/health',
++        destination: `${backendOrigin}/health`,
++      },
++    ]
++  },
+   images: {
+     unoptimized: false,
+     formats: ['image/avif', 'image/webp'],
+diff --git a/tests/api/websocket.test.ts b/tests/api/websocket.test.ts
+index 2046f83..701b75d 100644
+--- a/tests/api/websocket.test.ts
++++ b/tests/api/websocket.test.ts
+@@ -32,6 +32,7 @@ vi.mock('@/lib/api/client', () => ({
+ 
+ vi.mock('@/lib/api/constants', () => ({
+   API_BASE_URL: 'http://localhost:8000/api/v1',
++  BACKEND_ORIGIN: '',
+ }))
+ 
+ import { getAccessToken } from '@/lib/api/client'
+diff --git a/tests/middleware/auth-gate.test.ts b/tests/middleware/auth-gate.test.ts
+new file mode 100644
+index 0000000..ee7bfc2
+--- /dev/null
++++ b/tests/middleware/auth-gate.test.ts
+@@ -0,0 +1,42 @@
++import { describe, it, expect, afterEach } from 'vitest'
++import { NextRequest } from 'next/server'
++import { middleware } from '@/middleware'
++
++describe('middleware auth gate (cross-origin refresh architecture)', () => {
++  afterEach(() => {
++    delete process.env.NEXT_PUBLIC_API_BASE_URL
++    delete process.env.AUTH_MIDDLEWARE_COOKIE_GATE
++  })
++
++  it('does not redirect when refresh cookie is absent in cross-origin mode', () => {
++    process.env.NEXT_PUBLIC_API_BASE_URL = 'https://api.example.com/api/v1'
++    const request = new NextRequest('https://bayan.example.com/library')
++    const response = middleware(request)
++    expect(response.status).toBe(200)
++    expect(response.headers.get('location')).toBeNull()
++  })
++
++  it('redirects when refresh cookie is absent in same-origin proxy mode', () => {
++    process.env.NEXT_PUBLIC_API_BASE_URL = '/api/v1'
++    const request = new NextRequest('https://bayan.example.com/library')
++    const response = middleware(request)
++    expect(response.status).toBe(307)
++    expect(response.headers.get('location')).toContain('/auth?redirect=%2Flibrary')
++  })
++
++  it('allows protected route when refresh cookie exists in same-origin proxy mode', () => {
++    process.env.NEXT_PUBLIC_API_BASE_URL = '/api/v1'
++    const request = new NextRequest('https://bayan.example.com/library')
++    request.cookies.set('bayan_refresh', 'opaque')
++    const response = middleware(request)
++    expect(response.status).toBe(200)
++  })
++
++  it('explicit override disables cookie gate even with same-origin API base', () => {
++    process.env.NEXT_PUBLIC_API_BASE_URL = '/api/v1'
++    process.env.AUTH_MIDDLEWARE_COOKIE_GATE = 'false'
++    const request = new NextRequest('https://bayan.example.com/library')
++    const response = middleware(request)
++    expect(response.status).toBe(200)
++  })
++})
+diff --git a/tests/unit/constants.test.ts b/tests/unit/constants.test.ts
+index 86088ed..75bcb89 100644
+--- a/tests/unit/constants.test.ts
++++ b/tests/unit/constants.test.ts
+@@ -7,7 +7,7 @@ import {
+ 
+ describe('lib/api/constants', () => {
+   it('exposes a base URL', () => {
+-    expect(API_BASE_URL).toMatch(/^https?:\/\//)
++    expect(API_BASE_URL).toMatch(/^(\/api\/v1|https?:\/\/)/)
+   })
+ 
+   it('flags an empty base URL', () => {
+-- 
+2.56.0
+
