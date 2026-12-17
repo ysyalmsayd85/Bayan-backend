@@ -24,6 +24,8 @@ def _token_out(**overrides):
         expires_in=900,
         tenant_id="tenant-1",
         is_new_user=False,
+        requires_2fa=False,
+        challenge_token="",
     )
     base.update(overrides)
     return SimpleNamespace(**base)
@@ -62,7 +64,7 @@ def test_google_login_issues_cross_site_refresh_cookie() -> None:
     assert "bayan_refresh=refresh.jwt" in cookies
     assert "HttpOnly" in cookies
     assert "Secure" in cookies
-    assert "SameSite=none" in cookies.lower()
+    assert "samesite=none" in cookies.lower()
     assert "Path=/" in cookies
     assert "Max-Age=2592000" in cookies
     assert resp.headers["cache-control"] == "no-store"

@@ -196,12 +196,12 @@ def _enforce_trusted_origin_for_cookie_auth(request: Request) -> None:
         return
     origin = (request.headers.get("origin") or "").strip().rstrip("/")
     if not origin:
-        raise http_error(AppError.PERMISSION_DENIED, detail="Origin is required.")
+        raise http_error(AppError.FORBIDDEN, detail="Origin is required.")
     from config.settings import get_settings
 
     allowed = {o.strip().rstrip("/") for o in get_settings().cors_origins if o and o != "*"}
     if origin not in allowed:
-        raise http_error(AppError.PERMISSION_DENIED, detail="Untrusted origin.")
+        raise http_error(AppError.FORBIDDEN, detail="Untrusted origin.")
 
 
 @router.post("/telegram", response_model=TokenOut)

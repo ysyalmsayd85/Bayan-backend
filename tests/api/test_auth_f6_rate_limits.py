@@ -142,12 +142,22 @@ def _build_app(overrides: dict[object, object], container: _FakeContainer | None
     return app
 
 
-def _issue(client: TestClient, url: str, json: dict[str, object] | None = None) -> int:
-    return client.post(url, json=json or {}).status_code
+def _issue(
+    client: TestClient,
+    url: str,
+    json: dict[str, object] | None = None,
+    headers: dict[str, str] | None = None,
+) -> int:
+    return client.post(url, json=json or {}, headers=headers).status_code
 
 
-def _assert_429(client: TestClient, url: str, json: dict[str, object] | None = None) -> None:
-    resp = client.post(url, json=json or {})
+def _assert_429(
+    client: TestClient,
+    url: str,
+    json: dict[str, object] | None = None,
+    headers: dict[str, str] | None = None,
+) -> None:
+    resp = client.post(url, json=json or {}, headers=headers)
     assert resp.status_code == 429, resp.text
     assert resp.headers.get("retry-after") is not None
 
@@ -221,15 +231,16 @@ class TestRefreshBucket:
         client = TestClient(app)
 
         token_a = _jwt({"sid": "sess-a"})
+        headers = {"Origin": "http://localhost:3000"}
         for _ in range(60):
-            assert _issue(client, "/auth/refresh", {"refresh_token": token_a}) == 200
+            assert _issue(client, "/auth/refresh", {"refresh_token": token_a}, headers=headers) == 200
 
-        _assert_429(client, "/auth/refresh", {"refresh_token": token_a})
+        _assert_429(client, "/auth/refresh", {"refresh_token": token_a}, headers=headers)
         assert refresh_uc.await_count == 60  # rate limited before the use case
 
         # A different session (fresh subject + fresh IP) is unaffected.
         client_ip.current = "10.0.0.2"
-        assert _issue(client, "/auth/refresh", {"refresh_token": _jwt({"sid": "sess-b"})}) == 200
+        assert _issue(client, "/auth/refresh", {"refresh_token": _jwt({"sid": "sess-b"})}, headers=headers) == 200
 
     def test_malformed_token_still_limited_by_ip(self, container: _FakeContainer) -> None:
         refresh_uc = AsyncMock()
@@ -246,10 +257,11 @@ class TestRefreshBucket:
             _build_app({auth_router_module.get_refresh_session_use_case: lambda: refresh_uc}, container)
         )
 
+        headers = {"Origin": "http://localhost:3000"}
         for _ in range(60):
-            assert _issue(client, "/auth/refresh", {"refresh_token": "garbage"}) == 200
+            assert _issue(client, "/auth/refresh", {"refresh_token": "garbage"}, headers=headers) == 200
 
-        _assert_429(client, "/auth/refresh", {"refresh_token": "garbage"})
+        _assert_429(client, "/auth/refresh", {"refresh_token": "garbage"}, headers=headers)
 
 
 class TestResendVerificationBucket:
