@@ -48,9 +48,14 @@ def _load_fitz() -> Any:
         ) from exc
 
 
-def _extract_text_from_pdf(file_path: str) -> tuple[list[str], list[Chapter]]:
-    """Extract paragraphs and chapters from a PDF file using PyMuPDF."""
-    paragraphs: list[str] = []
+def _extract_text_from_pdf(file_path: str) -> tuple[list[Paragraph], list[Chapter]]:
+    """Extract paragraphs and chapters from a PDF file using PyMuPDF.
+
+    Page numbers are the actual 1-based PDF source page numbers (page_num + 1),
+    not synthetic estimates. This preserves reader progress/bookmark semantics
+    that reference real PDF pages.
+    """
+    paragraphs: list[Paragraph] = []
     chapters: list[Chapter] = []
     fitz = _load_fitz()
 
@@ -62,6 +67,7 @@ def _extract_text_from_pdf(file_path: str) -> tuple[list[str], list[Chapter]]:
             if not text or not text.strip():
                 continue
 
+            source_page = page_num + 1
             # Split page text into paragraphs
             lines = text.split("\n")
             current_paragraph = ""
@@ -70,7 +76,7 @@ def _extract_text_from_pdf(file_path: str) -> tuple[list[str], list[Chapter]]:
                 line = line.strip()
                 if not line:
                     if current_paragraph and len(current_paragraph) >= _MIN_PARAGRAPH_LENGTH:
-                        paragraphs.append(current_paragraph)
+                        paragraphs.append(Paragraph(index=len(paragraphs), text=current_paragraph, page=source_page))
                         current_paragraph = ""
                     continue
 
@@ -83,7 +89,7 @@ def _extract_text_from_pdf(file_path: str) -> tuple[list[str], list[Chapter]]:
                     and any(c.isalpha() for c in line)
                 ):
                     if current_paragraph and len(current_paragraph) >= _MIN_PARAGRAPH_LENGTH:
-                        paragraphs.append(current_paragraph)
+                        paragraphs.append(Paragraph(index=len(paragraphs), text=current_paragraph, page=source_page))
                     chapters.append(
                         Chapter(
                             title=line,
@@ -100,7 +106,7 @@ def _extract_text_from_pdf(file_path: str) -> tuple[list[str], list[Chapter]]:
 
             # Flush remaining paragraph
             if current_paragraph and len(current_paragraph) >= _MIN_PARAGRAPH_LENGTH:
-                paragraphs.append(current_paragraph)
+                paragraphs.append(Paragraph(index=len(paragraphs), text=current_paragraph, page=source_page))
 
         doc.close()
     except Exception as exc:
@@ -109,14 +115,17 @@ def _extract_text_from_pdf(file_path: str) -> tuple[list[str], list[Chapter]]:
     return paragraphs, chapters
 
 
-def _extract_text_from_epub(file_path: str) -> tuple[list[str], list[Chapter]]:
+def _extract_text_from_epub(file_path: str) -> tuple[list[Paragraph], list[Chapter]]:
     """Extract paragraphs and chapters from an EPUB file using PyMuPDF.
 
     B-8: The EPUB track previously produced text but no chapter structure.
     It now runs the same chapter-heading heuristic as the PDF track so the
     reader can present a table of contents for EPUB books too.
+
+    EPUBs do not expose stable print/PDF page numbers, so we assign a
+    deterministic synthetic page (index-based) to keep anchors/progress usable.
     """
-    paragraphs: list[str] = []
+    paragraphs: list[Paragraph] = []
     chapters: list[Chapter] = []
     fitz = _load_fitz()
 
@@ -135,7 +144,13 @@ def _extract_text_from_epub(file_path: str) -> tuple[list[str], list[Chapter]]:
                 line = line.strip()
                 if not line:
                     if current_paragraph and len(current_paragraph) >= _MIN_PARAGRAPH_LENGTH:
-                        paragraphs.append(current_paragraph)
+                        paragraphs.append(
+                            Paragraph(
+                                index=len(paragraphs),
+                                text=current_paragraph,
+                                page=(len(paragraphs) // _PARAGRAPHS_PER_PAGE) + 1,
+                            )
+                        )
                         current_paragraph = ""
                     continue
 
@@ -148,7 +163,13 @@ def _extract_text_from_epub(file_path: str) -> tuple[list[str], list[Chapter]]:
                     and any(c.isalpha() for c in line)
                 ):
                     if current_paragraph and len(current_paragraph) >= _MIN_PARAGRAPH_LENGTH:
-                        paragraphs.append(current_paragraph)
+                        paragraphs.append(
+                            Paragraph(
+                                index=len(paragraphs),
+                                text=current_paragraph,
+                                page=(len(paragraphs) // _PARAGRAPHS_PER_PAGE) + 1,
+                            )
+                        )
                     chapters.append(
                         Chapter(
                             title=line,
@@ -164,7 +185,13 @@ def _extract_text_from_epub(file_path: str) -> tuple[list[str], list[Chapter]]:
                     current_paragraph = line
 
             if current_paragraph and len(current_paragraph) >= _MIN_PARAGRAPH_LENGTH:
-                paragraphs.append(current_paragraph)
+                paragraphs.append(
+                    Paragraph(
+                        index=len(paragraphs),
+                        text=current_paragraph,
+                        page=(len(paragraphs) // _PARAGRAPHS_PER_PAGE) + 1,
+                    )
+                )
 
         doc.close()
     except Exception as exc:
@@ -238,9 +265,7 @@ async def _extract_content(
         # Build BookContent entity
         content = BookContent(
             book_id=book_id,
-            paragraphs=[
-                Paragraph(index=i, text=text, page=(i // _PARAGRAPHS_PER_PAGE) + 1) for i, text in enumerate(paragraphs)
-            ],
+            paragraphs=paragraphs,
             total_paragraphs=len(paragraphs),
             chapters=chapters,
             extracted_at=utc_now(),

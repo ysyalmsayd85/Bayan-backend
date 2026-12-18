@@ -37,7 +37,9 @@ class TestExtractTextFromEpub:
         assert chapters[0].title == "Chapter One"
         assert isinstance(chapters[0], Chapter)
         # Chapter headings are not also recorded as body paragraphs.
-        assert not any(p.startswith("Chapter") for p in paragraphs)
+        assert not any(p.text.startswith("Chapter") for p in paragraphs)
+        # EPUB uses deterministic synthetic pages (paragraph-order based)
+        assert all(p.page >= 1 for p in paragraphs)
 
     def test_paragraphs_accumulate(self, tmp_path: Path) -> None:
         page = MagicMock()
@@ -55,7 +57,55 @@ class TestExtractTextFromEpub:
         with patch.object(job, "_load_fitz", return_value=fake_fitz):
             paragraphs, chapters = job._extract_text_from_epub(str(tmp_path / "fake.epub"))
         assert len(paragraphs) == 2
+        assert [p.text for p in paragraphs] == [
+            "First sentence here continues into a body paragraph of adequate length.",
+            "Second paragraph and it is definitely long enough to be kept.",
+        ]
         assert not chapters
+
+
+class TestExtractTextFromPdf:
+    """PDF extraction must preserve actual source page numbers (1-based)."""
+
+    def test_preserves_actual_pdf_page_numbers(self, tmp_path: Path) -> None:
+        page1 = MagicMock()
+        page1.get_text.return_value = "This is a sufficiently long paragraph on the first PDF page."
+        page2 = MagicMock()
+        page2.get_text.return_value = ""  # blank page should be skipped without shifting pages
+        page3 = MagicMock()
+        page3.get_text.return_value = "This paragraph lives on the third PDF page and should keep that page."
+        doc = MagicMock()
+        doc.__len__.return_value = 3
+        doc.load_page.side_effect = [page1, page2, page3]
+        fake_fitz = MagicMock()
+        fake_fitz.open.return_value = doc
+
+        with patch.object(job, "_load_fitz", return_value=fake_fitz):
+            paragraphs, chapters = job._extract_text_from_pdf(str(tmp_path / "fake.pdf"))
+
+        assert [p.page for p in paragraphs] == [1, 3]
+        assert [p.index for p in paragraphs] == [0, 1]
+        assert paragraphs[0].text.startswith("This is a sufficiently long paragraph")
+        assert paragraphs[1].text.startswith("This paragraph lives on the third")
+        assert chapters == []
+
+    def test_chapter_heading_uses_source_page(self, tmp_path: Path) -> None:
+        page1 = MagicMock()
+        page1.get_text.return_value = ""
+        page2 = MagicMock()
+        page2.get_text.return_value = "Chapter Two\nBody text that is definitely long enough to become a paragraph."
+        doc = MagicMock()
+        doc.__len__.return_value = 2
+        doc.load_page.side_effect = [page1, page2]
+        fake_fitz = MagicMock()
+        fake_fitz.open.return_value = doc
+
+        with patch.object(job, "_load_fitz", return_value=fake_fitz):
+            paragraphs, chapters = job._extract_text_from_pdf(str(tmp_path / "fake.pdf"))
+
+        assert chapters == [Chapter(title="Chapter Two", start_index=0)]
+        assert len(paragraphs) == 1
+        assert paragraphs[0].page == 2
 
 
 class TestExtractContentExtension:
@@ -70,7 +120,7 @@ class TestExtractContentExtension:
         with patch.object(
             job,
             "_extract_text_from_epub",
-            return_value=(["Some long body paragraph that qualifies."], []),
+            return_value=([job.Paragraph(index=0, text="Some long body paragraph that qualifies.", page=1)], []),
         ):
             ok = await job._extract_content(
                 "1",
@@ -103,7 +153,7 @@ class TestExtractContentExtension:
         with patch.object(
             job,
             "_extract_text_from_pdf",
-            return_value=(["Some long body paragraph that qualifies."], []),
+            return_value=([job.Paragraph(index=0, text="Some long body paragraph that qualifies.", page=1)], []),
         ):
             ok = await job._extract_content(
                 "1",
