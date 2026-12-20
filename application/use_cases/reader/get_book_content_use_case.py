@@ -34,6 +34,10 @@ class GetBookContentOutput:
     paragraphs: list[ParagraphOut] = field(default_factory=list)
     total_paragraphs: int = 0
     chapters: list[ChapterOut] = field(default_factory=list)
+    range_start: int | None = None
+    range_end: int | None = None
+    returned_count: int = 0
+    has_more: bool = False
 
 
 class GetBookContentUseCase:
@@ -81,10 +85,19 @@ class GetBookContentUseCase:
         else:
             chapters = [ChapterOut(title=c.title, start_index=c.start_index) for c in content.chapters]
 
+        returned_count = len(paragraphs)
+        range_start = start if returned_count > 0 else None
+        range_end = (start + returned_count - 1) if returned_count > 0 else None
+        has_more = bool(range_end is not None and range_end < (total - 1))
+
         return Ok(
             GetBookContentOutput(
                 paragraphs=[ParagraphOut(index=p.index, text=p.text, page=p.page) for p in paragraphs],
                 total_paragraphs=total,
                 chapters=[ChapterOut(title=c.title, start_index=c.start_index) for c in chapters],
+                range_start=range_start,
+                range_end=range_end,
+                returned_count=returned_count,
+                has_more=has_more,
             )
         )

@@ -142,6 +142,7 @@ class SqlalchemyIngestionJobRepo(IngestionJobRepo):
         category_id: int | None = None,
         classification_confidence: float | None = None,
         error_detail: str | None = None,
+        expected_status: str | None = None,
     ) -> Result[None, AppError]:
         try:
             async with self._session_factory() as session:
@@ -162,9 +163,14 @@ class SqlalchemyIngestionJobRepo(IngestionJobRepo):
                 if error_detail is not None:
                     values["error_detail"] = error_detail
 
-                stmt = update(BookIngestionJobModel).where(BookIngestionJobModel.id == job_id).values(**values)
-                await session.execute(stmt)
+                stmt = update(BookIngestionJobModel).where(BookIngestionJobModel.id == job_id)
+                if expected_status is not None:
+                    stmt = stmt.where(BookIngestionJobModel.status == expected_status)
+                stmt = stmt.values(**values)
+                result = await session.execute(stmt)
                 await session.commit()
+                if expected_status is not None and (result.rowcount or 0) == 0:
+                    return Err(AppError.CONFLICT)
             return Ok(None)
         except (SQLAlchemyError, ConnectionError, TimeoutError) as exc:
             logger.error(
@@ -186,26 +192,7 @@ class SqlalchemyIngestionJobRepo(IngestionJobRepo):
                 model = result.scalar_one_or_none()
             if model is None:
                 return Ok(None)
-            return Ok(
-                {
-                    "id": model.id,
-                    "object_key": model.object_key,
-                    "original_filename": model.original_filename,
-                    "size_bytes": model.size_bytes,
-                    "status": model.status,
-                    "kind": model.kind,
-                    "parent_job_id": model.parent_job_id,
-                    "classification_hint": model.classification_hint,
-                    "extracted_title": model.extracted_title,
-                    "extracted_author": model.extracted_author,
-                    "category_id": model.category_id,
-                    "classification_confidence": model.classification_confidence,
-                    "book_id": model.book_id,
-                    "error_detail": model.error_detail,
-                    "created_at": model.created_at,
-                    "updated_at": model.updated_at,
-                }
-            )
+            return Ok(self._to_dict(model))
         except (SQLAlchemyError, ConnectionError, TimeoutError) as exc:
             logger.error("[IngestionJobRepo.get_by_id] job=%s: %s", job_id, exc, exc_info=True)
             return Err(AppError.INTERNAL)

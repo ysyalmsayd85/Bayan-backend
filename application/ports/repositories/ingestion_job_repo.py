@@ -63,6 +63,7 @@ class IngestionJobRepo(Protocol):
         category_id: int | None = None,
         classification_confidence: float | None = None,
         error_detail: str | None = None,
+        expected_status: str | None = None,
     ) -> Result[None, AppError]:
         """Atomically update a job's status and optional result fields.
 

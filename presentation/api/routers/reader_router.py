@@ -351,6 +351,10 @@ async def get_content(
         paragraphs=[ParagraphOut(index=p.index, text=p.text, page=p.page) for p in content.paragraphs],
         total_paragraphs=content.total_paragraphs,
         chapters=[ChapterOut(title=c.title, start_index=c.start_index) for c in content.chapters],
+        range_start=content.range_start,
+        range_end=content.range_end,
+        returned_count=content.returned_count,
+        has_more=content.has_more,
     )
 
 

@@ -99,6 +99,10 @@ class BookContentOut(BaseModel):
     total_paragraphs: int = 0
     chapters: list[ChapterOut] = []
     extraction: ExtractionOut | None = None
+    range_start: int | None = None
+    range_end: int | None = None
+    returned_count: int = 0
+    has_more: bool = False
 
 
 class BookContentExtracting(BaseModel):

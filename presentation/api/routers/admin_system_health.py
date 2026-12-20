@@ -103,7 +103,9 @@ async def system_health(request: Request) -> SystemHealthOut:
     )
 
 
-@router.get("/metrics", response_model=SystemMetricsOut)
+from presentation.api.auth import require_admin_permission
+
+@router.get("/metrics", response_model=SystemMetricsOut, dependencies=[Depends(require_admin_permission("admin.system.read"))])
 async def system_metrics(request: Request) -> SystemMetricsOut:
     """System resource metrics — CPU, memory, disk, Redis, process."""
     redis = getattr(request.app.state, "redis", None)
@@ -194,7 +196,7 @@ async def system_metrics(request: Request) -> SystemMetricsOut:
 # ── Config & Cache ────────────────────────────────────────────────────────
 
 
-@router.get("/config", response_model=SystemConfigOut)
+@router.get("/config", response_model=SystemConfigOut, dependencies=[Depends(require_admin_permission("admin.system.read"))])
 async def system_config() -> SystemConfigOut:
     """Return sanitized system configuration."""
     from config.settings import get_settings
@@ -215,7 +217,7 @@ async def system_config() -> SystemConfigOut:
     )
 
 
-@router.get("/cache", response_model=CacheInfoOut)
+@router.get("/cache", response_model=CacheInfoOut, dependencies=[Depends(require_admin_permission("admin.system.read"))])
 async def cache_info(request: Request) -> CacheInfoOut:
     """Return Redis cache information."""
     redis = getattr(request.app.state, "redis", None)

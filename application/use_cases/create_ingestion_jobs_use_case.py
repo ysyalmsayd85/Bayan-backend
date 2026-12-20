@@ -6,8 +6,10 @@ from dataclasses import dataclass
 
 from application.ports.external.file_storage_port import FileStoragePort
 from application.ports.repositories.ingestion_job_repo import IngestionJobRepo
+from shared.constants import DEFAULT_TENANT_ID
 from shared.errors import AppError
 from shared.result import Ok, Result
+from shared.tenant_context import TenantContext
 
 logger = logging.getLogger(__name__)
 
@@ -106,6 +108,7 @@ class CreateIngestionJobsUseCase:
             jobs.append(
                 {
                     "id": uuid.uuid4().hex,
+                    "tenant_id": str(TenantContext.get() or DEFAULT_TENANT_ID),
                     "object_key": item.object_key,
                     "original_filename": item.filename,
                     "size_bytes": size_bytes,

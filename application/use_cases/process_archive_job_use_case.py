@@ -334,6 +334,7 @@ class ProcessArchiveJobUseCase:
                 child_jobs.append(
                     {
                         "id": uuid.uuid4().hex,
+                        "tenant_id": job.get("tenant_id"),
                         "object_key": entry_object_key,
                         "original_filename": basename,
                         "size_bytes": info.file_size,
@@ -471,6 +472,7 @@ class ProcessArchiveJobUseCase:
                 child_jobs.append(
                     {
                         "id": uuid.uuid4().hex,
+                        "tenant_id": job.get("tenant_id"),
                         "object_key": entry_object_key,
                         "original_filename": basename,
                         "size_bytes": member.size,

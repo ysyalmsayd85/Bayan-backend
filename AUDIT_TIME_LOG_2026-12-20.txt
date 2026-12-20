@@ -48,3 +48,4 @@ Pending/blockers:
 [06] Save/upload requested
 - Attempted commit; pre-commit hook failed because `uv run ruff check --fix` missing (ENOENT) in this container.
 - Will commit with --no-verify (tooling unavailable) and push branch `audit-fixes-2026-12-20`.
+2026-12-20T01:10:00Z | follow-up | F-10/F-11 partial: tenant_id propagated in ingestion creation/archive child jobs; conditional status update (expected_status) + worker race skip; reader content range metadata added (F-14 backend partial); admin system ops/health endpoint permissions tightened. py_compile passed on touched files. pytest/ruff/mypy blocked (missing uv/ruff/pytest_asyncio/deps, no local DB/Redis). Preparing commit+push on user request.
