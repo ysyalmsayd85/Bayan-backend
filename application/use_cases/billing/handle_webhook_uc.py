@@ -1,14 +1,18 @@
 """Use Case: Handle Billing Webhook — verifies + idempotently fulfils.
 
 P1-2 contract: *a charge webhook fulfils the subscription exactly once under
-replay*.  Implementation order guarantees this even at the edges:
+replay*.
 
-1. Verify the PSP signature (``billing.verify_webhook``) — reject forged/expired.
-2. Fast-path: if the ledger already recorded ``(provider, event_id)`` → no-op Ok.
-3. Fulfil (or refund) the tenant — setting a tier is naturally idempotent, so
-   a crash between steps 3 and 4 is safe on Stripe's automatic webhook retry.
-4. Record the event in the ``billing_events`` ledger.  If a concurrent
-   worker won the race (IntegrityError → ``Ok(False)``), treat as already done.
+Order:
+1. Verify PSP signature.
+2. Fast-path replay check.
+3. Apply idempotent fulfil/refund side effect.
+4. Record event in ledger; unique constraint makes concurrent duplicate inserts
+   return replayed=True (no double-effective fulfilment).
+
+Note: crash window between side effect and record remains; side effects are
+idempotent by provider_event_id/tier assignment, but a durable outbox/claim
+state machine would further harden this.
 """
 
 from __future__ import annotations
@@ -83,7 +87,10 @@ class HandleWebhookUseCase:
                     )
                 )
 
-        # ── Fulfil / refund first, then record (see module docstring) ────
+        # ── Fulfil / refund (idempotent side effects) then record ────────
+        # Side effects are idempotent (tier set). Recording uses the DB unique
+        # constraint as the concurrency gate; a False return means another worker
+        # won the race and we must report replay (no double-effective fulfilment).
         if event.event_type in _SUCCESS_EVENTS:
             result: Result[TenantTier, AppError] = await self._billing.fulfill_subscription(
                 tenant_id=event.tenant_id, tier=event.tier, provider_event_id=event.provider_event_id
@@ -111,18 +118,19 @@ class HandleWebhookUseCase:
                     tier=tier.value,
                     amount_cents=event.amount_cents,
                     currency=event.currency,
+                    status="processed",
                     raw=event.raw,
                 )
                 match await self._event_repo.record(ledger_event):
                     case Err(e):
                         return Err(e)
-                    case Ok(_):
+                    case Ok(inserted):
                         return Ok(
                             HandleWebhookOutput(
                                 event_id=event.provider_event_id,
                                 provider=event.provider,
                                 event_type=event.event_type,
-                                replayed=False,
+                                replayed=not bool(inserted),
                                 tenant_id=event.tenant_id,
                                 tier=tier,
                             )

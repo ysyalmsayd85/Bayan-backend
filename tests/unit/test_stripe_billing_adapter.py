@@ -110,6 +110,15 @@ class TestWebhookSignatureVerification:
         assert result.error.name == "INVALID_INPUT"
 
     @pytest.mark.asyncio
+    async def test_replay_window_rejects_future_timestamp(self, adapter: StripeBillingAdapter) -> None:
+        payload = _checkout_event()
+        future = int(time.time()) + 3600  # 1 hour ahead — outside the 300s tolerance
+        result = await adapter.verify_webhook(payload, _sign(payload, timestamp=future))
+
+        assert isinstance(result, Err)
+        assert result.error.name == "INVALID_INPUT"
+
+    @pytest.mark.asyncio
     async def test_unknown_event_type_rejected(self, adapter: StripeBillingAdapter) -> None:
         payload = b'{"id": "evt_x", "type": "piggybank.bankrupted"}'
         result = await adapter.verify_webhook(payload, _sign(payload))

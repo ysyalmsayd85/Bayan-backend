@@ -52,10 +52,17 @@ class ProcessIngestionJobsUseCase:
         This method never raises — individual job errors are captured
         in the job record's ``error_detail``.
         """
-        fetch_result = await self._ingestion_job_repo.fetch_pending(limit=limit)
-        if fetch_result.is_err():
-            logger.error("[ProcessIngestionJobs] fetch_pending failed: %s", fetch_result.unwrap_err())
-            return Result.err(None)
+        claim = getattr(self._ingestion_job_repo, "claim_pending", None)
+        if claim is not None:
+            fetch_result = await claim(limit=limit)
+            if fetch_result.is_err():
+                logger.error("[ProcessIngestionJobs] claim_pending failed: %s", fetch_result.unwrap_err())
+                return Result.err(None)
+        else:
+            fetch_result = await self._ingestion_job_repo.fetch_pending(limit=limit)
+            if fetch_result.is_err():
+                logger.error("[ProcessIngestionJobs] fetch_pending failed: %s", fetch_result.unwrap_err())
+                return Result.err(None)
 
         jobs = fetch_result.unwrap()
         if not jobs:

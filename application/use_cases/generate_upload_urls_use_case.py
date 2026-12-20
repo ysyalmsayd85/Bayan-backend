@@ -166,7 +166,7 @@ class GenerateUploadUrlsUseCase:
             result = await self._file_storage.generate_presigned_upload_url(
                 object_key=object_key,
                 content_type=mime or "application/octet-stream",
-                max_size=file_item.size_bytes,
+                max_size=max_size,
             )
 
             if result.is_err():

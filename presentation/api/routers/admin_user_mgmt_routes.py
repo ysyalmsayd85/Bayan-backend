@@ -25,7 +25,7 @@ from application.use_cases.auth.revoke_role_use_case import (
     RevokeRoleUseCase,
 )
 from infrastructure.database.engine import get_async_session_factory
-from presentation.api.auth import require_admin_any
+from presentation.api.auth import require_admin_permission
 from presentation.api.dependencies import (
     get_assign_role_use_case,
     get_revoke_role_use_case,
@@ -48,7 +48,7 @@ logger = logging.getLogger("bayan.api.admin_user_mgmt")
 
 router = APIRouter(
     tags=["admin-system"],
-    dependencies=[Depends(require_admin_any)],
+    dependencies=[Depends(require_admin_permission("admin.users", "admin.system", "role.manage"))],
 )
 
 

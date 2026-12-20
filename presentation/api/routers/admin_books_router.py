@@ -152,6 +152,7 @@ async def generate_upload_urls(
 @router.post("/ingest", response_model=IngestJobsOut)
 async def create_ingestion_jobs(
     body: IngestItemsIn,
+    _admin: None = Depends(require_admin_permission("admin.books", "book.upload")),
     uc: CreateIngestionJobsUseCase = Depends(get_create_ingestion_jobs_uc),
     process_uc: ProcessIngestionJobsUseCase = Depends(get_process_ingestion_jobs_uc),
     archive_uc: ProcessArchiveJobUseCase = Depends(get_process_archive_job_uc),

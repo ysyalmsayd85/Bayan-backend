@@ -108,67 +108,66 @@ async def get_current_user(
     return current_user
 
 
+def _presented_admin_key(x_admin_key: str | None, authorization: str | None) -> str | None:
+    presented = x_admin_key
+    if presented is None and authorization:
+        scheme, _, token = authorization.partition(" ")
+        if scheme.lower() == "bearer" and token:
+            presented = token.strip()
+    return presented
+
+
+def _has_valid_admin_api_key(x_admin_key: str | None, authorization: str | None) -> bool:
+    expected = _expected_admin_key()
+    if expected is None:
+        return False
+    presented = _presented_admin_key(x_admin_key, authorization)
+    return bool(presented and hmac.compare_digest(presented, expected))
+
+
+async def _jwt_has_any_permission(request: Request, authorization: str | None, permission_codes: tuple[str, ...]) -> bool:
+    if not authorization:
+        return False
+    scheme, _, token = authorization.partition(" ")
+    if scheme.lower() != "bearer" or not token:
+        return False
+
+    from presentation.api.dependencies import get_container, resolve_dep
+    from application.ports.external.jwt_port import JwtPort
+    from application.use_cases.auth.check_permission_use_case import (
+        CheckPermissionInput,
+        CheckPermissionUseCase,
+    )
+    from shared.ids import UserId
+
+    container = get_container(request)
+    jwt_port = resolve_dep(container, JwtPort, "JwtPort")  # type: ignore[type-abstract]
+    try:
+        claims = await jwt_port.verify_access_token(token.strip())
+    except (TokenExpiredError, TokenInvalidError):
+        return False
+
+    check_uc = resolve_dep(container, CheckPermissionUseCase, "CheckPermissionUseCase")
+    user_id = UserId(str(claims.sub))
+    for code in permission_codes:
+        result = await check_uc(CheckPermissionInput(user_id=user_id, permission_code=code))
+        if result.is_ok() and result.unwrap().has_permission:
+            return True
+    return False
+
+
 async def _is_admin_any(
     request: Request,
     x_admin_key: str | None,
     authorization: str | None,
 ) -> bool:
-    """Return ``True`` when the caller presents a valid admin credential.
+    """Return ``True`` when caller has legacy admin key or admin.stats permission.
 
-    Mirrors the previous ``require_admin_any`` logic exactly, but instead of
-    raising it reports the decision so callers (e.g. ``require_tenant_access``)
-    can branch on *admin-or-not* without aborting the request.
-
-    Accepts either:
-      • ``X-Admin-Key: <key>`` (legacy admin API key)
-      • ``Authorization: Bearer <jwt>`` where the JWT user holds a role
-        with the ``admin`` permission via ``CheckPermissionUseCase``.
+    Kept for backward-compatible call sites (e.g. tenant override checks).
     """
-    # ── 1. Try admin API key first (short-circuit) ──────────────────────────
-    expected = _expected_admin_key()
-    if expected is not None:
-        presented = x_admin_key
-        if presented is None and authorization:
-            scheme, _, token = authorization.partition(" ")
-            if scheme.lower() == "bearer" and token:
-                presented = token.strip()
-        if presented and hmac.compare_digest(presented, expected):
-            return True
-
-    # ── 2. Fall back to JWT with admin permission ──────────────────────────
-    from presentation.api.dependencies import get_container, resolve_dep
-
-    container = get_container(request)
-
-    from application.ports.external.jwt_port import JwtPort
-
-    jwt_port = resolve_dep(container, JwtPort, "JwtPort")  # type: ignore[type-abstract]
-
-    if authorization:
-        scheme, _, token = authorization.partition(" ")
-        if scheme.lower() == "bearer" and token:
-            try:
-                claims = await jwt_port.verify_access_token(token.strip())
-            except (TokenExpiredError, TokenInvalidError):
-                return False
-
-            from application.use_cases.auth.check_permission_use_case import (
-                CheckPermissionInput,
-                CheckPermissionUseCase,
-            )
-            from shared.ids import UserId
-
-            check_uc = resolve_dep(container, CheckPermissionUseCase, "CheckPermissionUseCase")
-            result = await check_uc(
-                CheckPermissionInput(
-                    user_id=UserId(str(claims.sub)),
-                    permission_code="admin.stats",
-                )
-            )
-            if result.is_ok() and result.unwrap().has_permission:
-                return True
-
-    return False
+    if _has_valid_admin_api_key(x_admin_key, authorization):
+        return True
+    return await _jwt_has_any_permission(request, authorization, ("admin.stats",))
 
 
 async def check_admin_any(request: Request) -> bool:
@@ -184,22 +183,35 @@ async def check_admin_any(request: Request) -> bool:
     )
 
 
+def require_admin_permission(*permission_codes: str):
+    """Require admin API key OR a JWT holding any of the given permissions."""
+    required = tuple(permission_codes)
+
+    async def _dep(
+        request: Request,
+        x_admin_key: str | None = Header(default=None, alias="X-Admin-Key"),
+        authorization: str | None = Header(default=None, alias="Authorization"),
+    ) -> None:
+        if _has_valid_admin_api_key(x_admin_key, authorization):
+            return
+        if required and await _jwt_has_any_permission(request, authorization, required):
+            return
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail={"detail": "Admin credentials required.", "code": "UNAUTHENTICATED"},
+        )
+
+    return _dep
+
+
 async def require_admin_any(
     request: Request,
     x_admin_key: str | None = Header(default=None, alias="X-Admin-Key"),
     authorization: str | None = Header(default=None, alias="Authorization"),
 ) -> None:
-    """Router-level dependency: Admin API Key OR JWT with ``admin`` permission.
+    """Backward-compat broad admin gate.
 
-    Accepts either:
-      • ``X-Admin-Key: <key>`` (legacy admin API key)
-      • ``Authorization: Bearer <jwt>`` where the JWT user holds a role
-        with the ``admin`` permission via ``CheckPermissionUseCase``.
-
-    Raises
-    ------
-    401 — when neither credential is valid.
-    503 — when ADMIN_API_KEY is not configured (fail-closed for key path).
+    Prefer ``require_admin_permission(...)`` for endpoint-specific least privilege.
     """
     if not await _is_admin_any(request, x_admin_key, authorization):
         raise HTTPException(

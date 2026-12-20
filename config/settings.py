@@ -545,6 +545,14 @@ class Settings(BaseSettings):
             "Defaults to 'lax' for local/dev compatibility."
         ),
     )
+    AUTH_EXPOSE_REFRESH_TOKEN_IN_BODY: bool = Field(
+        default=False,
+        description=(
+            "When False (default), refresh_token is delivered only via httpOnly "
+            "cookie and omitted from JSON auth responses. Set True only for "
+            "explicit legacy non-browser clients and test this mode separately."
+        ),
+    )
 
     @field_validator("AUTH_COOKIE_SAMESITE")
     @classmethod

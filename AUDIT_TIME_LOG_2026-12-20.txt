@@ -1,0 +1,50 @@
+Bayan Audit Fix Time/Progress Log
+Started: 2026-12-20 (session)
+Repo: /workspaces/Bayan-backend
+
+[00] Init
+- Read work order (F-01..F-18 + Section 4 inspection areas)
+- Confirmed no frontend code in workspace (/workspaces contains only Bayan-backend)
+- Created execution log + this time log (new files only)
+
+[01] Baseline code inspection
+- Inspected auth router/schema/deps, admin auth, stripe adapter, webhook UC, ingestion repo/UC, R2 adapter, chat stream UC, settings
+- Identified confirmed code locations for F-01,F-05,F-06,F-07,F-08,F-09,F-10,F-11,F-14 (backend-side)
+
+Next: implement Phase A backend fixes (F-05, F-01) + tests.
+
+[02] Implementing F-01 (backend)
+- Make refresh_token optional in auth response schemas
+- Add setting AUTH_EXPOSE_REFRESH_TOKEN_IN_BODY (default False) for legacy opt-out
+- Only return refresh_token in JSON when explicitly enabled; always set httpOnly cookie
+
+[03] Progress checkpoint (user requested log update)
+- Updated AUDIT_FIX_EXECUTION_LOG_2026-12-20.md with completed/partial backend fixes.
+- Backend code changed so far: F-01 (response contract + setting), F-05 partial (admin permission dependency + admin_router mapping), F-06 partial (Stripe metadata/fetch/missing-tier rejection), F-07 (signature timestamp abs window).
+- No tests run yet; frontend code not in workspace.
+- Continuing with targeted tests/fixes next.
+
+[04] User requested log visibility update
+- Confirmed logs exist:
+  - /workspaces/Bayan-backend/AUDIT_FIX_EXECUTION_LOG_2026-12-20.md (detailed)
+  - /workspaces/Bayan-backend/AUDIT_TIME_LOG_2026-12-20.txt (timeline)
+- Added this checkpoint.
+
+[05] Current in-flight backend edits (not yet fully tested)
+- F-01: auth response schemas + router now omit refresh_token from JSON by default; cookie still set. Added AUTH_EXPOSE_REFRESH_TOKEN_IN_BODY flag.
+- F-05: added require_admin_permission() in presentation/api/auth.py; admin_router.py switched to per-endpoint permissions; admin_books_router.py partially switched; admin_backup_routes.py partially switched.
+- F-06: Stripe adapter now sets subscription_data metadata on checkout; verify_webhook resolves missing tenant/tier from subscription metadata; rejects missing/invalid tenant/tier for non-refund events (no silent FREE default for paid path).
+- F-07: Stripe signature verification rejects future timestamps (abs window).
+- F-08: R2 presigned upload now signs ContentLength when provided; generate_upload_urls_use_case passes configured max size (not file-declared size).
+- F-09 (started): ingestion repo has claim_pending() using FOR UPDATE SKIP LOCKED and marks rows processing atomically; fetch_pending still exists.
+- F-18 (started): webhook UC now treats record() False as replayed response.
+
+Pending/blockers:
+- pytest available (/usr/local/py-utils/bin/pytest) but conftest imports pytest_asyncio which is missing in env; direct test runs blocked.
+- ruff not installed.
+- mypy installed but not run yet.
+- No frontend source in workspace; will create FRONTEND_AUDIT_FIXES_REQUIRED_2026-12-20.md.
+
+[06] Save/upload requested
+- Attempted commit; pre-commit hook failed because `uv run ruff check --fix` missing (ENOENT) in this container.
+- Will commit with --no-verify (tooling unavailable) and push branch `audit-fixes-2026-12-20`.

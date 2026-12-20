@@ -40,6 +40,8 @@ from shared.errors import AppError
 from shared.ids import TenantId
 from shared.result import Err, Ok, Result
 
+_REFUND_EVENTS_FOR_TIER_DEFAULT = {"charge.refunded", "customer.subscription.deleted"}
+
 logger = logging.getLogger(__name__)
 
 _STRIPE_API_BASE = "https://api.stripe.com"
@@ -137,6 +139,8 @@ class StripeBillingAdapter(BillingPort):
             "cancel_url": self._settings.cancel_url,
             "metadata[tier]": tier.value,
             "metadata[tenant_id]": str(tenant_id),
+            "subscription_data[metadata][tenant_id]": str(tenant_id),
+            "subscription_data[metadata][tier]": tier.value,
             "line_items[0][price]": price_id,
             "line_items[0][quantity]": "1",
         }
@@ -185,8 +189,10 @@ class StripeBillingAdapter(BillingPort):
         signature = parts.get("v1")
         if not timestamp or not signature:
             raise _StripeSignatureError("missing timestamp or signature")
-        if int(timestamp) < datetime.now(tz=UTC).timestamp() - self._settings.webhook_tolerance_seconds:
-            raise _StripeSignatureError("signature timestamp too old")
+        now_ts = int(datetime.now(tz=UTC).timestamp())
+        ts = int(timestamp)
+        if abs(now_ts - ts) > self._settings.webhook_tolerance_seconds:
+            raise _StripeSignatureError("signature timestamp outside tolerance window")
         signed_payload = f"{timestamp}.{payload.decode('utf-8')}"
         expected = hmac.new(
             secret.encode("utf-8"),
@@ -196,6 +202,39 @@ class StripeBillingAdapter(BillingPort):
         if not hmac.compare_digest(expected, signature):
             raise _StripeSignatureError("signature mismatch")
         return timestamp
+
+    async def _fetch_subscription(self, subscription_id: str) -> dict | None:
+        if not subscription_id:
+            return None
+        try:
+            resp = await self._http.get(
+                f"/v1/subscriptions/{subscription_id}",
+                headers={"Authorization": f"Bearer {self._settings.secret_key}"},
+            )
+            if resp.status_code >= 400:
+                logger.warning("[Stripe.verify_webhook] subscription lookup failed id=%s status=%s", subscription_id, resp.status_code)
+                return None
+            body = resp.json()
+            return body if isinstance(body, dict) else None
+        except (httpx.HTTPError, ValueError) as exc:
+            logger.warning("[Stripe.verify_webhook] subscription lookup error id=%s: %s", subscription_id, exc)
+            return None
+
+    @staticmethod
+    def _extract_subscription_id(data_obj: dict) -> str:
+        sub = data_obj.get("subscription")
+        if isinstance(sub, str):
+            return sub
+        if isinstance(sub, dict):
+            sid = sub.get("id")
+            return sid if isinstance(sid, str) else ""
+        parent = data_obj.get("parent")
+        if isinstance(parent, dict):
+            sub_details = parent.get("subscription_details")
+            if isinstance(sub_details, dict):
+                sid = sub_details.get("subscription")
+                return sid if isinstance(sid, str) else ""
+        return ""
 
     async def verify_webhook(self, payload: bytes, signature: str) -> Result[WebhookEvent, AppError]:
         try:
@@ -220,21 +259,54 @@ class StripeBillingAdapter(BillingPort):
             return Err(AppError.INVALID_INPUT)
 
         data_obj = event.get("data", {}).get("object", {}) or {}
-        tenant_raw = data_obj.get("client_reference_id") or data_obj.get("metadata", {}).get("tenant_id") or ""
-        tier_raw = data_obj.get("metadata", {}).get("tier") or "FREE"
+        metadata = data_obj.get("metadata", {}) or {}
+        if not isinstance(metadata, dict):
+            metadata = {}
+
+        tenant_raw = data_obj.get("client_reference_id") or metadata.get("tenant_id") or ""
+        tier_raw = metadata.get("tier")
+
+        subscription_id = self._extract_subscription_id(data_obj)
+        subscription_obj: dict | None = None
+        if (not tenant_raw or (tier_raw is None and event_type not in _REFUND_EVENTS_FOR_TIER_DEFAULT)) and subscription_id:
+            # For invoice/refund events, resolve subscription metadata when missing.
+            # (We avoid network when metadata is already complete.)
+            subscription_obj = await self._fetch_subscription(subscription_id)
+
+        if not tenant_raw and subscription_obj:
+            sub_meta = subscription_obj.get("metadata", {}) or {}
+            if isinstance(sub_meta, dict):
+                tenant_raw = sub_meta.get("tenant_id") or ""
+        if tier_raw is None and subscription_obj:
+            sub_meta = subscription_obj.get("metadata", {}) or {}
+            if isinstance(sub_meta, dict) and sub_meta.get("tier") is not None:
+                tier_raw = sub_meta.get("tier")
+
         try:
-            tenant_id = TenantId(tenant_raw)
+            tenant_id = TenantId(str(tenant_raw))
         except ValueError:
+            logger.warning("[Stripe.verify_webhook] missing/invalid tenant for event=%s type=%s", event.get("id"), event_type)
             return Err(AppError.INVALID_INPUT)
 
         refunded = event_type == "charge.refunded" or bool(data_obj.get("refunded"))
-        if event_type == "customer.subscription.deleted" or refunded:
+        is_refund_or_cancel = event_type == "customer.subscription.deleted" or refunded
+        if is_refund_or_cancel:
             tier = TenantTier.FREE
         else:
-            try:
-                tier = TenantTier(tier_raw)
-            except ValueError:
-                tier = TenantTier.FREE
+            if tier_raw is None or str(tier_raw).strip() == "":
+                # Failure events are recorded but do not mutate tier; missing tier is tolerable.
+                if event_type in {"invoice.payment_failed", "charge.failed"}:
+                    tier = TenantTier.FREE
+                else:
+                    # Never silently downgrade a paid/success event tier to FREE.
+                    logger.warning("[Stripe.verify_webhook] missing tier metadata for event=%s type=%s tenant=%s", event.get("id"), event_type, tenant_id)
+                    return Err(AppError.INVALID_INPUT)
+            else:
+                try:
+                    tier = TenantTier(str(tier_raw))
+                except ValueError:
+                    logger.warning("[Stripe.verify_webhook] invalid tier metadata for event=%s type=%s tier=%s", event.get("id"), event_type, tier_raw)
+                    return Err(AppError.INVALID_INPUT)
 
         return Ok(
             WebhookEvent(
@@ -243,7 +315,7 @@ class StripeBillingAdapter(BillingPort):
                 provider_event_id=event.get("id", ""),
                 tenant_id=tenant_id,
                 tier=tier,
-                amount_cents=int(data_obj.get("amount_total") or data_obj.get("amount_paid") or 0),
+                amount_cents=int(data_obj.get("amount_total") or data_obj.get("amount_paid") or data_obj.get("amount") or 0),
                 currency=data_obj.get("currency", "usd"),
                 raw=event,
             )
