@@ -155,6 +155,7 @@ class ProcessArchiveJobUseCase:
                     max_entries,
                     max_compression_ratio,
                     max_entry_bytes,
+                    tenant_id=job.get("tenant_id"),
                 )
             else:
                 result = await self._process_tar(
@@ -167,6 +168,7 @@ class ProcessArchiveJobUseCase:
                     max_entries,
                     compressed_size,
                     max_entry_bytes,
+                    tenant_id=job.get("tenant_id"),
                 )
             if result.is_err():
                 return result  # type: ignore[return-value]
@@ -227,6 +229,7 @@ class ProcessArchiveJobUseCase:
         max_entries: int,
         max_compression_ratio: int,
         max_entry_bytes: int,
+        tenant_id: str | None = None,
     ) -> Result[None, str]:
         with zipfile.ZipFile(tmp_path, "r") as zf:
             all_infos = zf.infolist()
@@ -334,6 +337,7 @@ class ProcessArchiveJobUseCase:
                 child_jobs.append(
                     {
                         "id": uuid.uuid4().hex,
+                        "tenant_id": tenant_id,
                         "object_key": entry_object_key,
                         "original_filename": basename,
                         "size_bytes": info.file_size,
@@ -358,6 +362,7 @@ class ProcessArchiveJobUseCase:
         max_entries: int,
         compressed_size: int,
         max_entry_bytes: int,
+        tenant_id: str | None = None,
     ) -> Result[None, str]:
         try:
             tf = tarfile.open(tmp_path, "r:*")
@@ -471,6 +476,7 @@ class ProcessArchiveJobUseCase:
                 child_jobs.append(
                     {
                         "id": uuid.uuid4().hex,
+                        "tenant_id": tenant_id,
                         "object_key": entry_object_key,
                         "original_filename": basename,
                         "size_bytes": member.size,

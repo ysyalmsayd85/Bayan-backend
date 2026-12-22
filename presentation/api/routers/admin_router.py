@@ -27,7 +27,7 @@ from domain.entities.book_request import RequestStatus
 from domain.entities.user import User
 from domain.value_objects.user_status import UserStatus
 from presentation.api.admin_rate_limiter import check_admin_rate_limit
-from presentation.api.auth import require_admin_any
+from presentation.api.auth import require_admin_permission
 from presentation.api.auth_deps import get_current_user
 from presentation.api.auth_rate_limiter import check_auth_rate_limit
 from presentation.api.dependencies import (
@@ -60,7 +60,6 @@ router = APIRouter(
     prefix="/admin",
     tags=["admin"],
     dependencies=[
-        Depends(require_admin_any),
         Depends(check_admin_rate_limit),
     ],
 )
@@ -120,6 +119,7 @@ def get_admin_user_mgmt_uc(
 
 @router.get("/stats", response_model=StatsOut)
 async def system_stats(
+    _admin: None = Depends(require_admin_permission("admin.stats")),
     stats_uc: GetSystemStatsUseCase = Depends(get_stats_use_case),
 ) -> StatsOut:
     """Return a snapshot of key platform metrics for the admin dashboard."""
@@ -135,6 +135,7 @@ async def system_stats(
 @router.get("/audit-log", response_model=AuditLogOut)
 async def audit_log(
     limit: int = 100,
+    _admin: None = Depends(require_admin_permission("admin.audit", "admin.users")),
     audit_repo: AuditRepo = Depends(get_audit_repo),
 ) -> AuditLogOut:
     """Return recent audit log entries (newest-first, max 1000)."""
@@ -154,6 +155,7 @@ _ADMIN_ROLE_SLUG = "admin"
 async def admin_list_users(
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
+    _admin: None = Depends(require_admin_permission("admin.users", "user.manage")),
     user_repo: UserRepo = Depends(get_user_repo),
     admin_repo: AdminRepo = Depends(get_admin_repo),
     role_repo: RoleRepo = Depends(get_role_repo),
@@ -193,6 +195,7 @@ async def admin_list_users(
 async def admin_toggle_user_status(
     user_id: str,
     request: Request,
+    _admin: None = Depends(require_admin_permission("admin.users", "user.manage")),
     user_repo: UserRepo = Depends(get_user_repo),
 ) -> StatusOut:
     """Toggle a user between active and banned status."""
@@ -222,6 +225,7 @@ async def admin_toggle_user_admin(
     user_id: str,
     request: Request,
     current_user: UserId = Depends(get_current_user),
+    _admin: None = Depends(require_admin_permission("role.manage", "admin.users")),
     assign_role_uc: AssignRoleUseCase = Depends(get_assign_role_uc),
     revoke_role_uc: RevokeRoleUseCase = Depends(get_revoke_role_uc),
     role_repo: RoleRepo = Depends(get_role_repo),
@@ -268,6 +272,7 @@ async def admin_toggle_user_admin(
 
 @router.get("/admin-users", response_model=AdminUsersListOut2)
 async def admin_list_admin_users(
+    _admin: None = Depends(require_admin_permission("admin.users", "role.manage")),
     admin_user_mgmt_uc: AdminUserManagementUseCase = Depends(get_admin_user_mgmt_uc),
 ) -> AdminUsersListOut2:
     """Return all users with the super_admin role (from user_roles RBAC table)."""
@@ -295,6 +300,7 @@ async def admin_list_admin_users(
 async def admin_grant_admin_user(
     body: AdminGrantIn,
     current_user: UserId = Depends(get_current_user),
+    _admin: None = Depends(require_admin_permission("role.manage", "admin.users")),
     admin_user_mgmt_uc: AdminUserManagementUseCase = Depends(get_admin_user_mgmt_uc),
 ) -> StatusOut:
     """Grant the super_admin role to a user by user_id."""
@@ -312,6 +318,7 @@ async def admin_grant_admin_user(
 async def admin_revoke_admin_user(
     body: AdminRevokeIn,
     current_user: UserId = Depends(get_current_user),
+    _admin: None = Depends(require_admin_permission("role.manage", "admin.users")),
     admin_user_mgmt_uc: AdminUserManagementUseCase = Depends(get_admin_user_mgmt_uc),
 ) -> StatusOut:
     """Revoke the super_admin role from a user by user_id."""
@@ -333,6 +340,7 @@ async def admin_list_requests(
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
     status: str | None = Query(default=None),
+    _admin: None = Depends(require_admin_permission("admin.requests", "book.fulfill")),
     request_repo: BookRequestRepo = Depends(get_book_request_repo),
 ) -> AdminRequestsListOut:
     """Return a paginated list of all book requests (admin view)."""
@@ -356,6 +364,7 @@ async def admin_list_requests(
 async def admin_update_request_status(
     request_id: str,
     body: AdminRequestUpdateIn,
+    _admin: None = Depends(require_admin_permission("admin.requests", "book.fulfill")),
     request_repo: BookRequestRepo = Depends(get_book_request_repo),
 ) -> AdminRequestOut:
     """Update the status of a book request."""

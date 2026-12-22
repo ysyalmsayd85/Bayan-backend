@@ -19,9 +19,8 @@ from domain.entities.book import Book as BookEntity
 from domain.services.book_hash import generate_book_hash
 from domain.services.filename_parser import ParsedFilename, parse_filename
 from shared.constants import DEFAULT_TENANT_ID
-from shared.ids import BookId
+from shared.ids import BookId, TenantId
 from shared.result import Err, Ok, Result
-from shared.tenant_context import TenantContext
 from shared.time_utils import utc_now
 
 logger = logging.getLogger(__name__)
@@ -52,10 +51,17 @@ class ProcessIngestionJobsUseCase:
         This method never raises — individual job errors are captured
         in the job record's ``error_detail``.
         """
-        fetch_result = await self._ingestion_job_repo.fetch_pending(limit=limit)
-        if fetch_result.is_err():
-            logger.error("[ProcessIngestionJobs] fetch_pending failed: %s", fetch_result.unwrap_err())
-            return Result.err(None)
+        claim = getattr(self._ingestion_job_repo, "claim_pending", None)
+        if claim is not None:
+            fetch_result = await claim(limit=limit)
+            if fetch_result.is_err():
+                logger.error("[ProcessIngestionJobs] claim_pending failed: %s", fetch_result.unwrap_err())
+                return Result.err(None)
+        else:
+            fetch_result = await self._ingestion_job_repo.fetch_pending(limit=limit)
+            if fetch_result.is_err():
+                logger.error("[ProcessIngestionJobs] fetch_pending failed: %s", fetch_result.unwrap_err())
+                return Result.err(None)
 
         jobs = fetch_result.unwrap()
         if not jobs:
@@ -63,7 +69,11 @@ class ProcessIngestionJobsUseCase:
 
         processed = 0
         for job in jobs:
-            await self._process_one(job)
+            self._current_job = job
+            try:
+                await self._process_one(job)
+            finally:
+                self._current_job = None
             processed += 1
 
         return Result.ok(processed)
@@ -75,10 +85,16 @@ class ProcessIngestionJobsUseCase:
         size_bytes: int = job["size_bytes"]
 
         try:
-            await self._ingestion_job_repo.update_status(
-                job_id,
-                status="processing",
-            )
+            # If claim_pending() was used, job is already marked processing atomically.
+            if str(job.get("status")) != "processing":
+                mark = await self._ingestion_job_repo.update_status(
+                    job_id,
+                    status="processing",
+                    expected_status="pending",
+                )
+                if mark.is_err():
+                    # Another worker claimed/changed it; skip safely.
+                    return
 
             parsed = parse_filename(filename)
             if not parsed.title:
@@ -188,8 +204,11 @@ class ProcessIngestionJobsUseCase:
 
         file_url = file_url_result.unwrap()
 
+        tenant_id = (self._current_job or {}).get("tenant_id") if hasattr(self, "_current_job") else None
+        # Prefer explicit job tenant (F-10). Fall back to default tenant, never ambient request context.
+        resolved_tenant = str(tenant_id) if tenant_id else str(DEFAULT_TENANT_ID)
         book = BookEntity(
-            tenant_id=TenantContext.get() or DEFAULT_TENANT_ID,
+            tenant_id=TenantId(resolved_tenant),
             id=BookId(0),
             title=parsed.title,
             author=parsed.author,

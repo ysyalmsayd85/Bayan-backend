@@ -8,6 +8,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from presentation.api.auth import override_admin_permissions
 from presentation.api.routers.admin_system_ops import router
 
 
@@ -15,6 +16,7 @@ from presentation.api.routers.admin_system_ops import router
 def app() -> FastAPI:
     app = FastAPI()
     app.include_router(router)
+    override_admin_permissions(app, lambda: None)
     return app
 
 
@@ -27,6 +29,7 @@ class TestServicesList:
     def test_services_list_no_redis(self) -> None:
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
         app.state = MagicMock()
         app.state.redis = None
 
@@ -42,6 +45,7 @@ class TestServicesList:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
         app.state.redis = mock_redis
 
         client = TestClient(app)
@@ -63,6 +67,7 @@ class TestToggleService:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
         app.state.redis = mock_redis
 
         client = TestClient(app)
@@ -76,6 +81,7 @@ class TestToggleService:
     def test_toggle_service_no_redis(self) -> None:
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
         app.state = MagicMock()
         app.state.redis = None
 
@@ -88,6 +94,7 @@ class TestStorageInfo:
     def test_storage_info(self) -> None:
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
 
         client = TestClient(app)
         resp = client.get("/storage")
@@ -116,6 +123,7 @@ class TestJobStats:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
 
         client = TestClient(app)
         resp = client.get("/jobs")
@@ -134,6 +142,7 @@ class TestJobStats:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
 
         client = TestClient(app)
         resp = client.get("/jobs")
@@ -165,6 +174,7 @@ class TestAuditStats:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
 
         client = TestClient(app)
         resp = client.get("/audit-stats")
@@ -190,6 +200,7 @@ class TestIngestionStats:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
 
         client = TestClient(app)
         resp = client.get("/ingestion-stats")
@@ -214,6 +225,7 @@ class TestMaintenance:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
 
         client = TestClient(app)
         resp = client.post("/maintenance/purge-failed-jobs")
@@ -235,6 +247,7 @@ class TestMaintenance:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
 
         client = TestClient(app)
         resp = client.post("/maintenance/cleanup-sessions")
@@ -253,6 +266,7 @@ class TestMaintenance:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
 
         client = TestClient(app)
         resp = client.post("/maintenance/vacuum-db")
@@ -270,6 +284,7 @@ class TestMaintenance:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
 
         client = TestClient(app)
         resp = client.post("/maintenance/rebuild-search-index")
@@ -297,6 +312,7 @@ class TestStatsOverview:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
 
         client = TestClient(app)
         resp = client.get("/stats-overview")

@@ -182,6 +182,18 @@ def _set_auth_cookies(response: Response, access_token: str, refresh_token: str)
     )
 
 
+def _refresh_token_for_body(refresh_token: str) -> str | None:
+    """Return refresh token for JSON body only when explicitly enabled.
+
+    Default (cookie mode): omit from JSON to prevent JS-readable token leakage.
+    """
+    from config.settings import get_settings
+
+    if get_settings().AUTH_EXPOSE_REFRESH_TOKEN_IN_BODY:
+        return refresh_token
+    return None
+
+
 def _clear_auth_cookies(response: Response) -> None:
     secure, samesite = _auth_cookie_settings()
     # Clear legacy and current cookie scopes/attributes.
@@ -204,7 +216,7 @@ def _enforce_trusted_origin_for_cookie_auth(request: Request) -> None:
         raise http_error(AppError.FORBIDDEN, detail="Untrusted origin.")
 
 
-@router.post("/telegram", response_model=TokenOut)
+@router.post("/telegram", response_model=TokenOut, response_model_exclude_none=True)
 async def login_telegram(
     body: LoginTelegramIn,
     request: Request,
@@ -227,7 +239,7 @@ async def login_telegram(
     _no_store(response)
     return TokenOut(
         access_token=output.access_token,
-        refresh_token=output.refresh_token,
+        refresh_token=_refresh_token_for_body(output.refresh_token),
         user_id=str(output.user_id),
         expires_in=output.expires_in,
         tenant_id=output.tenant_id or "",
@@ -235,7 +247,7 @@ async def login_telegram(
     )
 
 
-@router.post("/google", response_model=TokenOut)
+@router.post("/google", response_model=TokenOut, response_model_exclude_none=True)
 async def login_google(
     body: LoginGoogleIn,
     request: Request,
@@ -260,7 +272,7 @@ async def login_google(
     _no_store(response)
     return TokenOut(
         access_token=output.access_token,
-        refresh_token=output.refresh_token,
+        refresh_token=_refresh_token_for_body(output.refresh_token),
         user_id=str(output.user_id),
         expires_in=output.expires_in,
         tenant_id=output.tenant_id or "",
@@ -268,7 +280,7 @@ async def login_google(
     )
 
 
-@router.post("/refresh", response_model=TokenOut)
+@router.post("/refresh", response_model=TokenOut, response_model_exclude_none=True)
 async def refresh_token(
     body: RefreshTokenIn,
     response: Response,
@@ -313,7 +325,7 @@ async def refresh_token(
     _no_store(response)
     return TokenOut(
         access_token=output.access_token,
-        refresh_token=output.refresh_token,
+        refresh_token=_refresh_token_for_body(output.refresh_token),
         user_id=str(output.user_id),
         expires_in=output.expires_in,
         tenant_id=output.tenant_id,
@@ -372,7 +384,7 @@ async def logout(
     return LogoutOut(was_revoked=result.unwrap().was_revoked)
 
 
-@router.post("/login")
+@router.post("/login", response_model=TokenOut, response_model_exclude_none=True)
 async def login_password(
     body: LoginPasswordIn,
     request: Request,
@@ -414,7 +426,7 @@ async def login_password(
     _no_store(response)
     return TokenOut(
         access_token=output.access_token,
-        refresh_token=output.refresh_token,
+        refresh_token=_refresh_token_for_body(output.refresh_token),
         user_id=str(output.user_id),
         expires_in=output.expires_in,
         tenant_id=output.tenant_id or "",
@@ -624,7 +636,7 @@ async def reset_password(
 # ── Phase 3.3: 2FA Auth Challenge ───────────────────────────────────────────
 
 
-@router.post("/2fa", response_model=Auth2faOut)
+@router.post("/2fa", response_model=Auth2faOut, response_model_exclude_none=True)
 async def auth_2fa(
     body: Auth2faIn,
     request: Request,
@@ -660,7 +672,7 @@ async def auth_2fa(
     _no_store(response)
     return Auth2faOut(
         access_token=output.access_token,
-        refresh_token=output.refresh_token,
+        refresh_token=_refresh_token_for_body(output.refresh_token),
         user_id=str(output.user_id),
         expires_in=output.expires_in,
         tenant_id=output.tenant_id,
@@ -714,7 +726,7 @@ async def send_otp(
     )
 
 
-@router.post("/otp/verify", response_model=VerifyOtpOut)
+@router.post("/otp/verify", response_model=VerifyOtpOut, response_model_exclude_none=True)
 async def verify_otp(
     body: VerifyOtpIn,
     request: Request,
@@ -750,7 +762,7 @@ async def verify_otp(
     _no_store(response)
     return VerifyOtpOut(
         access_token=output.access_token,
-        refresh_token=output.refresh_token,
+        refresh_token=_refresh_token_for_body(output.refresh_token),
         user_id=str(output.user_id),
         expires_in=output.expires_in,
         tenant_id=output.tenant_id,

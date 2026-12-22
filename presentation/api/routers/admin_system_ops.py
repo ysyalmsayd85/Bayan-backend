@@ -13,12 +13,13 @@ import shutil
 import time
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from redis.exceptions import RedisError, ResponseError
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError, ProgrammingError
 
 from infrastructure.database.engine import get_async_session_factory
+from presentation.api.auth import require_admin_permission
 from presentation.api.schemas.admin_system import (
     AuditStatsOut,
     IngestionStatsOut,
@@ -41,7 +42,11 @@ _MODULE_START_TIME: float = time.monotonic()
 # ── Jobs & Audit ──────────────────────────────────────────────────────────
 
 
-@router.get("/jobs", response_model=JobStatsOut)
+@router.get(
+    "/jobs",
+    response_model=JobStatsOut,
+    dependencies=[Depends(require_admin_permission("admin.system", "admin.monitoring"))],
+)
 async def job_stats() -> JobStatsOut:
     """Ingestion job statistics."""
     try:
@@ -68,7 +73,11 @@ async def job_stats() -> JobStatsOut:
         return JobStatsOut(total=0, pending=0, running=0, completed=0, failed=0, by_status={})
 
 
-@router.get("/audit-stats", response_model=AuditStatsOut)
+@router.get(
+    "/audit-stats",
+    response_model=AuditStatsOut,
+    dependencies=[Depends(require_admin_permission("admin.audit", "admin.users"))],
+)
 async def audit_stats() -> AuditStatsOut:
     """Audit log statistics."""
     try:
@@ -122,7 +131,11 @@ async def audit_stats() -> AuditStatsOut:
 # ── Ingestion Stats ───────────────────────────────────────────────────────
 
 
-@router.get("/ingestion-stats", response_model=IngestionStatsOut)
+@router.get(
+    "/ingestion-stats",
+    response_model=IngestionStatsOut,
+    dependencies=[Depends(require_admin_permission("admin.stats"))],
+)
 async def ingestion_stats() -> IngestionStatsOut:
     """Ingestion pipeline statistics."""
     try:
@@ -152,7 +165,11 @@ async def ingestion_stats() -> IngestionStatsOut:
 # ── Maintenance ───────────────────────────────────────────────────────────
 
 
-@router.post("/maintenance/purge-failed-jobs", response_model=MaintenanceResultOut)
+@router.post(
+    "/maintenance/purge-failed-jobs",
+    response_model=MaintenanceResultOut,
+    dependencies=[Depends(require_admin_permission("admin.maintenance", "admin.system"))],
+)
 async def purge_failed_jobs() -> MaintenanceResultOut:
     """Purge failed ingestion jobs."""
     try:
@@ -170,7 +187,11 @@ async def purge_failed_jobs() -> MaintenanceResultOut:
         return MaintenanceResultOut(success=False, message=f"Purge failed: {exc}", details={})
 
 
-@router.post("/maintenance/cleanup-sessions", response_model=MaintenanceResultOut)
+@router.post(
+    "/maintenance/cleanup-sessions",
+    response_model=MaintenanceResultOut,
+    dependencies=[Depends(require_admin_permission("admin.system", "admin.maintenance"))],
+)
 async def cleanup_sessions() -> MaintenanceResultOut:
     """Clean up expired sessions."""
     try:
@@ -190,7 +211,11 @@ async def cleanup_sessions() -> MaintenanceResultOut:
         return MaintenanceResultOut(success=False, message=f"Cleanup failed: {exc}", details={})
 
 
-@router.post("/maintenance/vacuum-db", response_model=MaintenanceResultOut)
+@router.post(
+    "/maintenance/vacuum-db",
+    response_model=MaintenanceResultOut,
+    dependencies=[Depends(require_admin_permission("admin.system", "admin.maintenance"))],
+)
 async def vacuum_db() -> MaintenanceResultOut:
     """Run VACUUM on the database."""
     try:
@@ -204,7 +229,11 @@ async def vacuum_db() -> MaintenanceResultOut:
         return MaintenanceResultOut(success=False, message=f"VACUUM failed: {exc}", details={})
 
 
-@router.post("/maintenance/rebuild-search-index", response_model=MaintenanceResultOut)
+@router.post(
+    "/maintenance/rebuild-search-index",
+    response_model=MaintenanceResultOut,
+    dependencies=[Depends(require_admin_permission("admin.system", "admin.maintenance"))],
+)
 async def rebuild_search_index() -> MaintenanceResultOut:
     """Rebuild the search index."""
     try:
@@ -221,7 +250,7 @@ async def rebuild_search_index() -> MaintenanceResultOut:
 # ── Storage ───────────────────────────────────────────────────────────────
 
 
-@router.get("/storage")
+@router.get("/storage", dependencies=[Depends(require_admin_permission("admin.stats"))])
 async def storage_info(request: Request) -> dict[str, object]:
     """Return disk storage information."""
     try:
@@ -240,7 +269,11 @@ async def storage_info(request: Request) -> dict[str, object]:
 # ── Services ──────────────────────────────────────────────────────────────
 
 
-@router.get("/services", response_model=ServiceStatusListOut)
+@router.get(
+    "/services",
+    response_model=ServiceStatusListOut,
+    dependencies=[Depends(require_admin_permission("admin.system", "admin.maintenance"))],
+)
 async def list_service_toggles(request: Request) -> ServiceStatusListOut:
     """List service toggle states from Redis."""
     redis = getattr(request.app.state, "redis", None)
@@ -262,7 +295,11 @@ async def list_service_toggles(request: Request) -> ServiceStatusListOut:
         return ServiceStatusListOut(services=[])
 
 
-@router.post("/services/{service_name}/toggle", response_model=ServiceToggleOut)
+@router.post(
+    "/services/{service_name}/toggle",
+    response_model=ServiceToggleOut,
+    dependencies=[Depends(require_admin_permission("admin.system", "admin.maintenance"))],
+)
 async def toggle_service(
     service_name: str,
     request: Request,
@@ -305,7 +342,11 @@ async def toggle_service(
 # ── Stats Overview ────────────────────────────────────────────────────────
 
 
-@router.get("/stats-overview", response_model=SystemStatsOverviewOut)
+@router.get(
+    "/stats-overview",
+    response_model=SystemStatsOverviewOut,
+    dependencies=[Depends(require_admin_permission("admin.stats"))],
+)
 async def system_stats_overview() -> SystemStatsOverviewOut:
     """Comprehensive system statistics aggregated from multiple tables."""
     try:

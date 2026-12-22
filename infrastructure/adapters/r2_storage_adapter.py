@@ -505,14 +505,20 @@ class R2StorageAdapter(FileStoragePort):
             return Result.err(AppError.INVALID_ARGUMENT)
 
         try:
+            params: dict[str, object] = {
+                "Bucket": self._bucket,
+                "Key": object_key,
+                "ContentType": content_type,
+            }
+            # Best-effort size constraint for presigned PUT. S3 SigV4 signs the
+            # exact Content-Length when provided; clients must match it. We also
+            # enforce actual size server-side after upload (CreateIngestionJobsUseCase).
+            if max_size and max_size > 0:
+                params["ContentLength"] = int(max_size)
             url: str = await asyncio.to_thread(
                 self._client.generate_presigned_url,
                 "put_object",
-                Params={
-                    "Bucket": self._bucket,
-                    "Key": object_key,
-                    "ContentType": content_type,
-                },
+                Params=params,
                 ExpiresIn=self._presign_expiry,
             )
         except EndpointConnectionError as exc:

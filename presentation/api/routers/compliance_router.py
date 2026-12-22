@@ -49,7 +49,7 @@ from application.use_cases.generate_upload_urls_use_case import (
 )
 from config.settings import get_settings
 from presentation.api.admin_rate_limiter import check_admin_rate_limit
-from presentation.api.auth import require_admin_any
+from presentation.api.auth import require_admin_permission
 from presentation.api.auth_deps import get_current_user
 from presentation.api.dependencies import (
     get_generate_upload_urls_uc,
@@ -333,7 +333,7 @@ admin_report_router = APIRouter(
 async def list_content_reports(
     limit: int = 50,
     offset: int = 0,
-    _admin: UserId = Depends(require_admin_any),
+    _admin: None = Depends(require_admin_permission("admin.requests", "book.fulfill")),
     uc: ListContentReportsUseCase = Depends(get_list_content_reports_uc),
 ) -> ListContentReportsOut:
     result = await uc(ListContentReportsInput(limit=clamp_limit(limit), offset=clamp_offset(offset)))
@@ -362,7 +362,7 @@ async def list_content_reports(
 async def resolve_content_report(
     report_id: str,
     body: ResolveReportIn,
-    _admin: UserId = Depends(require_admin_any),
+    _admin: None = Depends(require_admin_permission("admin.requests", "book.fulfill")),
     uc: ResolveContentReportUseCase = Depends(get_resolve_content_report_uc),
 ) -> ContentReportOut:
     result = await uc(
@@ -402,7 +402,7 @@ admin_selfpub_router = APIRouter(
 async def list_pending_submissions(
     limit: int = 50,
     offset: int = 0,
-    _admin: UserId = Depends(require_admin_any),
+    _admin: None = Depends(require_admin_permission("admin.requests", "book.fulfill")),
     uc: ListPendingSubmissionsUseCase = Depends(get_list_pending_submissions_uc),
 ) -> ListSubmissionsOut:
     result = await uc(ListPendingSubmissionsInput(limit=clamp_limit(limit), offset=clamp_offset(offset)))
@@ -430,7 +430,7 @@ async def list_pending_submissions(
 async def review_submission(
     submission_id: str,
     body: ReviewSubmissionIn,
-    _admin: UserId = Depends(require_admin_any),
+    _admin: None = Depends(require_admin_permission("admin.requests", "book.fulfill")),
     uc: ReviewSubmissionUseCase = Depends(get_review_submission_uc),
 ) -> SelfPubSubmissionOut:
     result = await uc(

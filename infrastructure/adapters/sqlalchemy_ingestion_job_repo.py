@@ -30,6 +30,7 @@ class SqlalchemyIngestionJobRepo(IngestionJobRepo):
                 for job in jobs:
                     model = BookIngestionJobModel(
                         id=job["id"],
+                        tenant_id=str(job.get("tenant_id") or "00000000000000000000000000000000"),
                         object_key=job["object_key"],
                         original_filename=job["original_filename"],
                         size_bytes=job["size_bytes"],
@@ -45,22 +46,7 @@ class SqlalchemyIngestionJobRepo(IngestionJobRepo):
                     models.append(model)
                 await session.commit()
 
-                result = [
-                    {
-                        "id": m.id,
-                        "object_key": m.object_key,
-                        "original_filename": m.original_filename,
-                        "size_bytes": m.size_bytes,
-                        "status": m.status,
-                        "kind": m.kind,
-                        "parent_job_id": m.parent_job_id,
-                        "classification_hint": m.classification_hint,
-                        "error_detail": m.error_detail,
-                        "created_at": m.created_at,
-                        "updated_at": m.updated_at,
-                    }
-                    for m in models
-                ]
+                result = [self._to_dict(m) for m in models]
             return Ok(result)
         except (SQLAlchemyError, ConnectionError, TimeoutError) as exc:
             logger.error("[IngestionJobRepo.save_batch] %s", exc, exc_info=True)
@@ -82,31 +68,68 @@ class SqlalchemyIngestionJobRepo(IngestionJobRepo):
                 )
                 result = await session.execute(stmt)
                 models = result.scalars().all()
-            records = [
-                {
-                    "id": m.id,
-                    "object_key": m.object_key,
-                    "original_filename": m.original_filename,
-                    "size_bytes": m.size_bytes,
-                    "status": m.status,
-                    "kind": m.kind,
-                    "parent_job_id": m.parent_job_id,
-                    "classification_hint": m.classification_hint,
-                    "extracted_title": m.extracted_title,
-                    "extracted_author": m.extracted_author,
-                    "category_id": m.category_id,
-                    "classification_confidence": m.classification_confidence,
-                    "book_id": m.book_id,
-                    "error_detail": m.error_detail,
-                    "created_at": m.created_at,
-                    "updated_at": m.updated_at,
-                }
-                for m in models
-            ]
+            records = [self._to_dict(m) for m in models]
             return Ok(records)
         except (SQLAlchemyError, ConnectionError, TimeoutError) as exc:
             logger.error("[IngestionJobRepo.fetch_pending] %s", exc, exc_info=True)
             return Err(AppError.INTERNAL)
+
+    async def claim_pending(
+        self,
+        limit: int = 10,
+        kind: str = "file",
+    ) -> Result[list[dict], AppError]:
+        """Atomically claim pending jobs by marking them processing.
+
+        Uses SELECT ... FOR UPDATE SKIP LOCKED so concurrent workers cannot
+        claim the same rows.
+        """
+        try:
+            async with self._session_factory() as session:
+                stmt = (
+                    select(BookIngestionJobModel)
+                    .where(BookIngestionJobModel.status == "pending")
+                    .where(BookIngestionJobModel.kind == kind)
+                    .order_by(BookIngestionJobModel.created_at.asc())
+                    .limit(limit)
+                    .with_for_update(skip_locked=True)
+                )
+                result = await session.execute(stmt)
+                models = list(result.scalars().all())
+                now = datetime.now(UTC)
+                for m in models:
+                    m.status = "processing"
+                    m.error_detail = None
+                    m.updated_at = now
+                await session.commit()
+                for m in models:
+                    await session.refresh(m)
+            return Ok([self._to_dict(m) for m in models])
+        except (SQLAlchemyError, ConnectionError, TimeoutError) as exc:
+            logger.error("[IngestionJobRepo.claim_pending] %s", exc, exc_info=True)
+            return Err(AppError.INTERNAL)
+
+    @staticmethod
+    def _to_dict(m: BookIngestionJobModel) -> dict:
+        return {
+            "id": m.id,
+            "object_key": m.object_key,
+            "original_filename": m.original_filename,
+            "size_bytes": m.size_bytes,
+            "status": m.status,
+            "kind": m.kind,
+            "parent_job_id": m.parent_job_id,
+            "classification_hint": m.classification_hint,
+            "extracted_title": m.extracted_title,
+            "extracted_author": m.extracted_author,
+            "category_id": m.category_id,
+            "classification_confidence": m.classification_confidence,
+            "book_id": m.book_id,
+            "error_detail": m.error_detail,
+            "created_at": m.created_at,
+            "updated_at": m.updated_at,
+            "tenant_id": m.tenant_id,
+        }
 
     async def update_status(
         self,
@@ -119,6 +142,7 @@ class SqlalchemyIngestionJobRepo(IngestionJobRepo):
         category_id: int | None = None,
         classification_confidence: float | None = None,
         error_detail: str | None = None,
+        expected_status: str | None = None,
     ) -> Result[None, AppError]:
         try:
             async with self._session_factory() as session:
@@ -139,9 +163,14 @@ class SqlalchemyIngestionJobRepo(IngestionJobRepo):
                 if error_detail is not None:
                     values["error_detail"] = error_detail
 
-                stmt = update(BookIngestionJobModel).where(BookIngestionJobModel.id == job_id).values(**values)
-                await session.execute(stmt)
+                stmt = update(BookIngestionJobModel).where(BookIngestionJobModel.id == job_id)
+                if expected_status is not None:
+                    stmt = stmt.where(BookIngestionJobModel.status == expected_status)
+                stmt = stmt.values(**values)
+                result = await session.execute(stmt)
                 await session.commit()
+                if expected_status is not None and (getattr(result, "rowcount", 0) or 0) == 0:
+                    return Err(AppError.CONFLICT)
             return Ok(None)
         except (SQLAlchemyError, ConnectionError, TimeoutError) as exc:
             logger.error(
@@ -163,26 +192,7 @@ class SqlalchemyIngestionJobRepo(IngestionJobRepo):
                 model = result.scalar_one_or_none()
             if model is None:
                 return Ok(None)
-            return Ok(
-                {
-                    "id": model.id,
-                    "object_key": model.object_key,
-                    "original_filename": model.original_filename,
-                    "size_bytes": model.size_bytes,
-                    "status": model.status,
-                    "kind": model.kind,
-                    "parent_job_id": model.parent_job_id,
-                    "classification_hint": model.classification_hint,
-                    "extracted_title": model.extracted_title,
-                    "extracted_author": model.extracted_author,
-                    "category_id": model.category_id,
-                    "classification_confidence": model.classification_confidence,
-                    "book_id": model.book_id,
-                    "error_detail": model.error_detail,
-                    "created_at": model.created_at,
-                    "updated_at": model.updated_at,
-                }
-            )
+            return Ok(self._to_dict(model))
         except (SQLAlchemyError, ConnectionError, TimeoutError) as exc:
             logger.error("[IngestionJobRepo.get_by_id] job=%s: %s", job_id, exc, exc_info=True)
             return Err(AppError.INTERNAL)

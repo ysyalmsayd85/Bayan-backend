@@ -9,6 +9,7 @@ import pytest
 from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
 
+from presentation.api.auth import override_admin_permissions
 from presentation.api.routers.admin_system_health import router
 
 
@@ -16,6 +17,7 @@ from presentation.api.routers.admin_system_health import router
 def app() -> FastAPI:
     app = FastAPI()
     app.include_router(router)
+    override_admin_permissions(app, lambda: None)
     return app
 
 
@@ -62,6 +64,7 @@ class TestSystemHealth:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
         app.state.redis = mock_redis
 
         req = _make_request(app)
@@ -87,6 +90,7 @@ class TestSystemHealth:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
         app.state.redis = AsyncMock(ping=AsyncMock())
 
         client = TestClient(app)
@@ -106,6 +110,7 @@ class TestSystemHealth:
         with patch("presentation.api.routers.admin_system_health.get_async_session_factory", mock_factory):
             app = FastAPI()
             app.include_router(router)
+            override_admin_permissions(app, lambda: None)
             app.state = MagicMock()
             app.state.redis = None
 
@@ -126,6 +131,7 @@ class TestSystemMetrics:
     def test_metrics_succeeds_without_psutil(self) -> None:
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
         app.state.redis = None
 
         real_import = __builtins__["__import__"] if isinstance(__builtins__, dict) else __builtins__.__import__
@@ -151,6 +157,7 @@ class TestSystemMetrics:
         pytest.importorskip("psutil")
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
         app.state.redis = None
 
         resp = TestClient(app).get("/metrics")

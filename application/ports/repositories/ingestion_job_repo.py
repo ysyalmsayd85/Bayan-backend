@@ -27,6 +27,14 @@ class IngestionJobRepo(Protocol):
         """
         ...
 
+    async def claim_pending(
+        self,
+        limit: int = 10,
+        kind: str = "file",
+    ) -> Result[list[dict], AppError]:
+        """Atomically claim pending jobs and mark them as processing."""
+        ...
+
     async def get_by_id(self, job_id: str) -> Result[dict | None, AppError]:
         """Return a single job dict, or ``None`` if not found."""
         ...
@@ -55,6 +63,7 @@ class IngestionJobRepo(Protocol):
         category_id: int | None = None,
         classification_confidence: float | None = None,
         error_detail: str | None = None,
+        expected_status: str | None = None,
     ) -> Result[None, AppError]:
         """Atomically update a job's status and optional result fields.
 

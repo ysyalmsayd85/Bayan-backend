@@ -62,7 +62,7 @@ class TokenOut(BaseModel):
     """Successful authentication/refresh response."""
 
     access_token: str
-    refresh_token: str
+    refresh_token: str | None = None
     token_type: str = "bearer"
     user_id: str
     expires_in: int
@@ -208,7 +208,7 @@ class Auth2faOut(BaseModel):
     """2FA authentication response — full session tokens."""
 
     access_token: str
-    refresh_token: str
+    refresh_token: str | None = None
     token_type: str = "bearer"
     user_id: str
     expires_in: int
@@ -242,7 +242,7 @@ class VerifyOtpOut(BaseModel):
     """OTP verification response — full session tokens."""
 
     access_token: str
-    refresh_token: str
+    refresh_token: str | None = None
     token_type: str = "bearer"
     user_id: str
     expires_in: int

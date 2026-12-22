@@ -28,7 +28,7 @@ from application.use_cases.auth.revoke_role_use_case import (
     RevokeRoleInput,
     RevokeRoleUseCase,
 )
-from presentation.api.auth import require_admin_any
+from presentation.api.auth import require_admin_permission
 from presentation.api.auth_deps import get_current_user
 from presentation.api.dependencies import (
     get_assign_role_use_case,
@@ -47,7 +47,7 @@ router = APIRouter(prefix="/roles", tags=["roles"])
 @router.get("")
 async def list_roles(
     list_uc: ListRolesUseCase = Depends(get_list_roles_use_case),
-    _admin: None = Depends(require_admin_any),
+    _admin: None = Depends(require_admin_permission("role.manage", "admin.users")),
 ) -> dict:
     """List every RBAC role in the system."""
     result = await list_uc(ListRolesInput())
@@ -76,7 +76,7 @@ async def assign_role(
     body: _AssignRoleBody,
     assign_uc: AssignRoleUseCase = Depends(get_assign_role_use_case),
     current_user: UserId = Depends(get_current_user),
-    _admin: None = Depends(require_admin_any),
+    _admin: None = Depends(require_admin_permission("role.manage", "admin.users")),
 ) -> dict:
     """Assign a role to a user (admin only)."""
     result = await assign_uc(
@@ -95,7 +95,7 @@ async def revoke_role(
     body: _RevokeRoleBody,
     revoke_uc: RevokeRoleUseCase = Depends(get_revoke_role_use_case),
     current_user: UserId = Depends(get_current_user),
-    _admin: None = Depends(require_admin_any),
+    _admin: None = Depends(require_admin_permission("role.manage", "admin.users")),
 ) -> dict:
     """Revoke a role from a user (admin only)."""
     result = await revoke_uc(

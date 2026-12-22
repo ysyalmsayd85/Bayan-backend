@@ -21,7 +21,7 @@ from application.use_cases.auth.assign_role_use_case import AssignRoleUseCase
 from application.use_cases.auth.revoke_role_use_case import RevokeRoleUseCase
 from domain.entities.user import User
 from domain.value_objects.user_status import UserStatus
-from presentation.api.auth import require_admin_any
+from presentation.api.auth import override_admin_permissions, require_admin_any
 from presentation.api.dependencies import get_container
 from presentation.api.routers.admin_router import router
 from shared.errors import AppError
@@ -133,6 +133,7 @@ def app(
         return None
 
     app.dependency_overrides[require_admin_any] = _bypass_admin
+    override_admin_permissions(app, _bypass_admin)
     return app
 
 

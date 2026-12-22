@@ -13,13 +13,14 @@ import shutil
 import time
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from redis.exceptions import RedisError, ResponseError
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
 from config.branding import APP_NAME, VERSION
 from infrastructure.database.engine import get_async_session_factory
+from presentation.api.auth import require_admin_permission
 from presentation.api.schemas.admin_system import (
     CacheInfoOut,
     CacheOperationOut,
@@ -55,7 +56,11 @@ def _get_sanitized_config() -> dict[str, object]:
 # ── Health & Metrics ──────────────────────────────────────────────────────
 
 
-@router.get("/health", response_model=SystemHealthOut)
+@router.get(
+    "/health",
+    response_model=SystemHealthOut,
+    dependencies=[Depends(require_admin_permission("admin.system", "admin.monitoring"))],
+)
 async def system_health(request: Request) -> SystemHealthOut:
     """System health check with DB, Redis, and service status."""
     redis = getattr(request.app.state, "redis", None)
@@ -103,7 +108,11 @@ async def system_health(request: Request) -> SystemHealthOut:
     )
 
 
-@router.get("/metrics", response_model=SystemMetricsOut)
+@router.get(
+    "/metrics",
+    response_model=SystemMetricsOut,
+    dependencies=[Depends(require_admin_permission("admin.system", "admin.monitoring"))],
+)
 async def system_metrics(request: Request) -> SystemMetricsOut:
     """System resource metrics — CPU, memory, disk, Redis, process."""
     redis = getattr(request.app.state, "redis", None)
@@ -194,7 +203,11 @@ async def system_metrics(request: Request) -> SystemMetricsOut:
 # ── Config & Cache ────────────────────────────────────────────────────────
 
 
-@router.get("/config", response_model=SystemConfigOut)
+@router.get(
+    "/config",
+    response_model=SystemConfigOut,
+    dependencies=[Depends(require_admin_permission("admin.system", "admin.monitoring"))],
+)
 async def system_config() -> SystemConfigOut:
     """Return sanitized system configuration."""
     from config.settings import get_settings
@@ -215,7 +228,11 @@ async def system_config() -> SystemConfigOut:
     )
 
 
-@router.get("/cache", response_model=CacheInfoOut)
+@router.get(
+    "/cache",
+    response_model=CacheInfoOut,
+    dependencies=[Depends(require_admin_permission("admin.system", "admin.monitoring"))],
+)
 async def cache_info(request: Request) -> CacheInfoOut:
     """Return Redis cache information."""
     redis = getattr(request.app.state, "redis", None)
@@ -236,7 +253,11 @@ async def cache_info(request: Request) -> CacheInfoOut:
         return CacheInfoOut(keys_total=0, memory_used_human="N/A", hit_rate=None, top_keys=[])
 
 
-@router.post("/cache/flush", response_model=CacheOperationOut)
+@router.post(
+    "/cache/flush",
+    response_model=CacheOperationOut,
+    dependencies=[Depends(require_admin_permission("admin.maintenance", "admin.system"))],
+)
 async def cache_flush(request: Request) -> CacheOperationOut:
     """Flush the entire Redis cache."""
     redis = getattr(request.app.state, "redis", None)
@@ -252,7 +273,11 @@ async def cache_flush(request: Request) -> CacheOperationOut:
         return CacheOperationOut(success=False, message=f"Cache flush unavailable: {exc}")
 
 
-@router.post("/cache/flush-pattern", response_model=CacheOperationOut)
+@router.post(
+    "/cache/flush-pattern",
+    response_model=CacheOperationOut,
+    dependencies=[Depends(require_admin_permission("admin.maintenance", "admin.system"))],
+)
 async def cache_flush_pattern(
     pattern: str = "*",
     request: Request = None,

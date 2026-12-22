@@ -12,12 +12,13 @@ import time
 import uuid
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from redis.exceptions import RedisError
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError, ProgrammingError
 
 from infrastructure.database.engine import get_async_session_factory
+from presentation.api.auth import require_admin_permission
 from presentation.api.schemas.admin_system import (
     MonitoringRuleIn,
     MonitoringRuleOut,
@@ -53,7 +54,11 @@ _REPORT_TYPES = [
 # ── Monitoring Rules ──────────────────────────────────────────────────────
 
 
-@router.get("/monitoring/rules", response_model=list[MonitoringRuleOut])
+@router.get(
+    "/monitoring/rules",
+    response_model=list[MonitoringRuleOut],
+    dependencies=[Depends(require_admin_permission("admin.monitoring"))],
+)
 async def list_monitoring_rules(request: Request) -> list[MonitoringRuleOut]:
     """List all monitoring rules from Redis."""
     redis = getattr(request.app.state, "redis", None)
@@ -82,7 +87,11 @@ async def list_monitoring_rules(request: Request) -> list[MonitoringRuleOut]:
         return []
 
 
-@router.post("/monitoring/rules", response_model=MonitoringRuleOut)
+@router.post(
+    "/monitoring/rules",
+    response_model=MonitoringRuleOut,
+    dependencies=[Depends(require_admin_permission("admin.monitoring"))],
+)
 async def create_or_update_monitoring_rule(
     payload: MonitoringRuleIn,
     request: Request,
@@ -150,7 +159,10 @@ async def create_or_update_monitoring_rule(
         )
 
 
-@router.delete("/monitoring/rules/{rule_id}")
+@router.delete(
+    "/monitoring/rules/{rule_id}",
+    dependencies=[Depends(require_admin_permission("admin.monitoring"))],
+)
 async def delete_monitoring_rule(
     rule_id: str,
     request: Request,
@@ -180,7 +192,10 @@ async def delete_monitoring_rule(
         )
 
 
-@router.get("/monitoring/alerts")
+@router.get(
+    "/monitoring/alerts",
+    dependencies=[Depends(require_admin_permission("admin.monitoring"))],
+)
 async def list_monitoring_alerts(request: Request) -> dict:
     """List recent triggered monitoring alerts from Redis."""
     redis = getattr(request.app.state, "redis", None)
@@ -207,7 +222,11 @@ async def list_monitoring_alerts(request: Request) -> dict:
 # ── Reports ───────────────────────────────────────────────────────────────
 
 
-@router.get("/reports/types", response_model=ReportConfigOut)
+@router.get(
+    "/reports/types",
+    response_model=ReportConfigOut,
+    dependencies=[Depends(require_admin_permission("admin.monitoring", "admin.stats"))],
+)
 async def list_report_types(request: Request) -> ReportConfigOut:
     """List available report types and previously generated reports."""
     redis = getattr(request.app.state, "redis", None)
@@ -231,7 +250,10 @@ async def list_report_types(request: Request) -> ReportConfigOut:
     )
 
 
-@router.post("/reports/generate")
+@router.post(
+    "/reports/generate",
+    dependencies=[Depends(require_admin_permission("admin.monitoring", "admin.stats"))],
+)
 async def generate_report(
     report_type: str,
     request: Request,

@@ -10,6 +10,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from presentation.api.auth import override_admin_permissions
 from presentation.api.routers.admin_backup_routes import router, validate_backup_name
 
 
@@ -17,6 +18,8 @@ from presentation.api.routers.admin_backup_routes import router, validate_backup
 def app() -> FastAPI:
     a = FastAPI()
     a.include_router(router)
+    override_admin_permissions(a, lambda: None)
+    override_admin_permissions(a, lambda: None)
     return a
 
 
@@ -33,6 +36,7 @@ class TestBackupStatus:
         with patch("presentation.api.routers.admin_backup_routes._get_backup_dir", return_value=empty_dir):
             app = FastAPI()
             app.include_router(router)
+            override_admin_permissions(app, lambda: None)
             app.state.redis = None
 
             client = TestClient(app)
@@ -60,6 +64,7 @@ class TestBackupStatus:
         with patch("presentation.api.routers.admin_backup_routes._get_backup_dir", return_value=empty_dir):
             app = FastAPI()
             app.include_router(router)
+            override_admin_permissions(app, lambda: None)
             app.state.redis = mock_redis
 
             client = TestClient(app)
@@ -83,6 +88,7 @@ class TestBackupStatus:
         with patch("presentation.api.routers.admin_backup_routes._get_backup_dir", return_value=backup_dir):
             app = FastAPI()
             app.include_router(router)
+            override_admin_permissions(app, lambda: None)
             app.state.redis = None
 
             client = TestClient(app)
@@ -109,6 +115,7 @@ class TestToggleAutoBackup:
 
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
         app.state.redis = mock_redis
 
         client = TestClient(app)
@@ -123,6 +130,7 @@ class TestToggleAutoBackup:
     def test_toggle_auto_no_redis(self) -> None:
         app = FastAPI()
         app.include_router(router)
+        override_admin_permissions(app, lambda: None)
         app.state.redis = None
 
         client = TestClient(app)
@@ -165,6 +173,7 @@ class TestDownloadBackup:
         with patch("presentation.api.routers.admin_backup_routes._get_backup_dir", return_value=empty_dir):
             app = FastAPI()
             app.include_router(router)
+            override_admin_permissions(app, lambda: None)
             app.state.redis = None
 
             client = TestClient(app)
@@ -181,6 +190,7 @@ class TestRestoreBackup:
         with patch("presentation.api.routers.admin_backup_routes._get_backup_dir", return_value=empty_dir):
             app = FastAPI()
             app.include_router(router)
+            override_admin_permissions(app, lambda: None)
             app.state.redis = None
 
             client = TestClient(app)
@@ -209,6 +219,7 @@ class TestCreateBackup:
         ):
             app = FastAPI()
             app.include_router(router)
+            override_admin_permissions(app, lambda: None)
             app.state.redis = None
 
             client = TestClient(app)
@@ -251,6 +262,7 @@ class TestCreateBackup:
         ):
             app = FastAPI()
             app.include_router(router)
+            override_admin_permissions(app, lambda: None)
             app.state.redis = mock_redis
 
             client = TestClient(app)
@@ -289,6 +301,7 @@ class TestCreateBackup:
         ):
             app = FastAPI()
             app.include_router(router)
+            override_admin_permissions(app, lambda: None)
             app.state.redis = None
 
             client = TestClient(app)
