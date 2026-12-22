@@ -169,7 +169,7 @@ class SqlalchemyIngestionJobRepo(IngestionJobRepo):
                 stmt = stmt.values(**values)
                 result = await session.execute(stmt)
                 await session.commit()
-                if expected_status is not None and (result.rowcount or 0) == 0:
+                if expected_status is not None and (getattr(result, "rowcount", 0) or 0) == 0:
                     return Err(AppError.CONFLICT)
             return Ok(None)
         except (SQLAlchemyError, ConnectionError, TimeoutError) as exc:

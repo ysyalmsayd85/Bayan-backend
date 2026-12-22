@@ -216,7 +216,7 @@ def _enforce_trusted_origin_for_cookie_auth(request: Request) -> None:
         raise http_error(AppError.FORBIDDEN, detail="Untrusted origin.")
 
 
-@router.post("/telegram", response_model=TokenOut)
+@router.post("/telegram", response_model=TokenOut, response_model_exclude_none=True)
 async def login_telegram(
     body: LoginTelegramIn,
     request: Request,
@@ -247,7 +247,7 @@ async def login_telegram(
     )
 
 
-@router.post("/google", response_model=TokenOut)
+@router.post("/google", response_model=TokenOut, response_model_exclude_none=True)
 async def login_google(
     body: LoginGoogleIn,
     request: Request,
@@ -280,7 +280,7 @@ async def login_google(
     )
 
 
-@router.post("/refresh", response_model=TokenOut)
+@router.post("/refresh", response_model=TokenOut, response_model_exclude_none=True)
 async def refresh_token(
     body: RefreshTokenIn,
     response: Response,
@@ -384,7 +384,7 @@ async def logout(
     return LogoutOut(was_revoked=result.unwrap().was_revoked)
 
 
-@router.post("/login")
+@router.post("/login", response_model=TokenOut, response_model_exclude_none=True)
 async def login_password(
     body: LoginPasswordIn,
     request: Request,
@@ -636,7 +636,7 @@ async def reset_password(
 # ── Phase 3.3: 2FA Auth Challenge ───────────────────────────────────────────
 
 
-@router.post("/2fa", response_model=Auth2faOut)
+@router.post("/2fa", response_model=Auth2faOut, response_model_exclude_none=True)
 async def auth_2fa(
     body: Auth2faIn,
     request: Request,
@@ -726,7 +726,7 @@ async def send_otp(
     )
 
 
-@router.post("/otp/verify", response_model=VerifyOtpOut)
+@router.post("/otp/verify", response_model=VerifyOtpOut, response_model_exclude_none=True)
 async def verify_otp(
     body: VerifyOtpIn,
     request: Request,

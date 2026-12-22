@@ -14,7 +14,7 @@ import re
 from datetime import UTC, datetime
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from redis.exceptions import RedisError
 
 from presentation.api.auth import require_admin_permission
@@ -68,7 +68,7 @@ def _parse_database_url() -> dict[str, str]:
 @router.get("/backup/status", response_model=BackupStatusOut)
 async def backup_status(
     request: Request,
-    _admin: None = Depends(require_admin_permission("admin.backup", "admin.system")),
+    _admin: None = Depends(require_admin_permission("admin.backup")),
 ) -> BackupStatusOut:
     """Get backup status and list available backups."""
     backup_dir = _get_backup_dir()
@@ -126,7 +126,7 @@ async def backup_status(
 async def create_backup(
     payload: BackupRequestIn | None = None,
     request: Request = None,  # type: ignore[assignment]
-    _admin: None = Depends(require_admin_permission("admin.backup", "admin.system")),
+    _admin: None = Depends(require_admin_permission("admin.backup")),
 ) -> dict:
     """Trigger a new database backup using pg_dump."""
     try:
@@ -204,7 +204,13 @@ async def create_backup(
         return {"success": False, "message": f"Backup failed: {type(exc).__name__}"}
 
 
-@router.post("/backup/restore/{backup_name}")
+@router.post(
+    "/backup/restore/{backup_name}",
+    dependencies=[
+        Depends(require_admin_permission("admin.backup")),
+        Depends(require_admin_permission("permission.assign")),
+    ],
+)
 async def restore_backup(
     backup_name: str,
     request: Request,
@@ -280,7 +286,7 @@ async def restore_backup(
 @router.post("/backup/toggle-auto")
 async def toggle_auto_backup(
     request: Request,
-    _admin: None = Depends(require_admin_permission("admin.backup", "admin.system")),
+    _admin: None = Depends(require_admin_permission("admin.backup")),
 ) -> dict:
     """Enable or disable automatic backups."""
     redis = getattr(request.app.state, "redis", None)
@@ -322,7 +328,7 @@ async def toggle_auto_backup(
 @router.get("/backup/download/{backup_name}")
 async def download_backup(
     backup_name: str,
-    _admin: None = Depends(require_admin_permission("admin.backup", "admin.system")),
+    _admin: None = Depends(require_admin_permission("admin.backup")),
 ):
     """Download a backup file."""
     # SECURITY: Validate backup name to prevent path traversal

@@ -31,7 +31,7 @@ from application.use_cases.process_ingestion_jobs_use_case import (
 )
 from config.settings import get_settings
 from presentation.api.admin_rate_limiter import check_admin_rate_limit
-from presentation.api.auth import require_admin_any
+from presentation.api.auth import require_admin_permission
 from presentation.api.auth_deps import get_current_user
 from presentation.api.dependencies import get_container, http_error, resolve_dep
 from presentation.api.schemas.admin import StatusMessageOut
@@ -58,7 +58,6 @@ router = APIRouter(
     prefix="/admin/books",
     tags=["admin-books"],
     dependencies=[
-        Depends(require_admin_any),
         Depends(check_admin_rate_limit),
     ],
 )
@@ -94,7 +93,11 @@ def get_manage_books_uc(
     return resolve_dep(container, ManageBooksUseCase, "ManageBooksUseCase")
 
 
-@router.post("/upload-urls", response_model=UploadUrlsOut)
+@router.post(
+    "/upload-urls",
+    response_model=UploadUrlsOut,
+    dependencies=[Depends(require_admin_permission("admin.books", "book.upload"))],
+)
 async def generate_upload_urls(
     body: UploadUrlsIn,
     uc: GenerateUploadUrlsUseCase = Depends(get_generate_upload_urls_uc),
@@ -200,7 +203,11 @@ async def create_ingestion_jobs(
     return IngestJobsOut(jobs=jobs_out)
 
 
-@router.get("/ingest-jobs", response_model=IngestJobsListOut)
+@router.get(
+    "/ingest-jobs",
+    response_model=IngestJobsListOut,
+    dependencies=[Depends(require_admin_permission("admin.books", "book.upload"))],
+)
 async def list_ingestion_jobs(
     status: str | None = None,
     page: int = Query(default=1, ge=1),
@@ -228,7 +235,11 @@ async def list_ingestion_jobs(
     )
 
 
-@router.put("/ingest-jobs/{job_id}", response_model=UpdateIngestJobOut)
+@router.put(
+    "/ingest-jobs/{job_id}",
+    response_model=UpdateIngestJobOut,
+    dependencies=[Depends(require_admin_permission("admin.books", "book.edit"))],
+)
 async def update_ingestion_job(
     job_id: str,
     body: UpdateIngestJobIn,
@@ -255,7 +266,11 @@ async def update_ingestion_job(
     )
 
 
-@router.post("/ingest-jobs/{job_id}/retry", response_model=StatusMessageOut)
+@router.post(
+    "/ingest-jobs/{job_id}/retry",
+    response_model=StatusMessageOut,
+    dependencies=[Depends(require_admin_permission("admin.books", "book.upload"))],
+)
 async def retry_ingestion_job(
     job_id: str,
     process_uc: ProcessIngestionJobsUseCase = Depends(get_process_ingestion_jobs_uc),
@@ -270,7 +285,11 @@ async def retry_ingestion_job(
     return StatusMessageOut(status="ok", message="Job re-queued")
 
 
-@router.delete("/ingest-jobs/{job_id}", response_model=StatusMessageOut)
+@router.delete(
+    "/ingest-jobs/{job_id}",
+    response_model=StatusMessageOut,
+    dependencies=[Depends(require_admin_permission("admin.books", "book.delete"))],
+)
 async def delete_ingestion_job(
     job_id: str,
     container: object = Depends(get_container),
@@ -301,7 +320,11 @@ async def delete_ingestion_job(
     return StatusMessageOut(status="ok", message="Job deleted")
 
 
-@router.put("/{book_id}", response_model=BookUpdateOut)
+@router.put(
+    "/{book_id}",
+    response_model=BookUpdateOut,
+    dependencies=[Depends(require_admin_permission("admin.books", "book.edit"))],
+)
 async def update_book_metadata(
     book_id: int,
     body: BookUpdateIn,
@@ -348,7 +371,11 @@ async def update_book_metadata(
     )
 
 
-@router.delete("/{book_id}", response_model=StatusMessageOut)
+@router.delete(
+    "/{book_id}",
+    response_model=StatusMessageOut,
+    dependencies=[Depends(require_admin_permission("admin.books", "book.delete"))],
+)
 async def delete_book(
     book_id: int,
     current_user: UserId = Depends(get_current_user),

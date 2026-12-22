@@ -25,8 +25,13 @@ from __future__ import annotations
 import hmac
 import logging
 import os
+from collections.abc import Awaitable, Callable
+from typing import TYPE_CHECKING
 
 from fastapi import Depends, Header, HTTPException, Request, status
+
+if TYPE_CHECKING:
+    from fastapi import FastAPI
 
 from config.settings import get_settings
 from presentation.api.auth_deps import get_current_user as _get_current_user_jwt
@@ -125,19 +130,21 @@ def _has_valid_admin_api_key(x_admin_key: str | None, authorization: str | None)
     return bool(presented and hmac.compare_digest(presented, expected))
 
 
-async def _jwt_has_any_permission(request: Request, authorization: str | None, permission_codes: tuple[str, ...]) -> bool:
+async def _jwt_has_any_permission(
+    request: Request, authorization: str | None, permission_codes: tuple[str, ...]
+) -> bool:
     if not authorization:
         return False
     scheme, _, token = authorization.partition(" ")
     if scheme.lower() != "bearer" or not token:
         return False
 
-    from presentation.api.dependencies import get_container, resolve_dep
     from application.ports.external.jwt_port import JwtPort
     from application.use_cases.auth.check_permission_use_case import (
         CheckPermissionInput,
         CheckPermissionUseCase,
     )
+    from presentation.api.dependencies import get_container, resolve_dep
     from shared.ids import UserId
 
     container = get_container(request)
@@ -183,7 +190,7 @@ async def check_admin_any(request: Request) -> bool:
     )
 
 
-def require_admin_permission(*permission_codes: str):
+def require_admin_permission(*permission_codes: str) -> Callable[..., Awaitable[None]]:
     """Require admin API key OR a JWT holding any of the given permissions."""
     required = tuple(permission_codes)
 
@@ -201,7 +208,37 @@ def require_admin_permission(*permission_codes: str):
             detail={"detail": "Admin credentials required.", "code": "UNAUTHENTICATED"},
         )
 
+    _dep.permission_codes = required
+    _dep.is_admin_permission_dep = True
     return _dep
+
+
+def override_admin_permissions(app: FastAPI, override: Callable[..., Awaitable[None]]) -> None:
+    """Register ``override`` for every ``require_admin_permission`` dependency on ``app``.
+
+    Test-only convenience: existing admin route tests bypass ``require_admin_any``
+    and must also bypass the endpoint-specific permission dependencies.
+    """
+    seen: set[int] = set()
+
+    def _register(candidates: object) -> None:
+        for dependency in candidates or []:
+            call = getattr(dependency, "dependency", None) or getattr(dependency, "call", None)
+            if getattr(call, "is_admin_permission_dep", False):
+                app.dependency_overrides[call] = override
+            _register(getattr(dependency, "dependencies", None))
+
+    def _walk(routes: object) -> None:
+        for route in routes or []:
+            if id(route) in seen:
+                continue
+            seen.add(id(route))
+            _register(getattr(route, "dependencies", None))
+            _register(getattr(getattr(route, "dependant", None), "dependencies", None))
+            _walk(getattr(route, "original_router", None) and getattr(route.original_router, "routes", None))
+            _walk(getattr(route, "routes", None))
+
+    _walk(app.routes)
 
 
 async def require_admin_any(

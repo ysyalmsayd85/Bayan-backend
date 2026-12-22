@@ -48,7 +48,6 @@ logger = logging.getLogger("bayan.api.admin_user_mgmt")
 
 router = APIRouter(
     tags=["admin-system"],
-    dependencies=[Depends(require_admin_permission("admin.users", "admin.system", "role.manage"))],
 )
 
 
@@ -72,7 +71,11 @@ async def _resolve_role_id(role_repo: RoleRepo, role_slug: str) -> RoleId:
 # ── User Presence ─────────────────────────────────────────────────────────
 
 
-@router.get("/users/presence", response_model=UserPresenceStatsOut)
+@router.get(
+    "/users/presence",
+    response_model=UserPresenceStatsOut,
+    dependencies=[Depends(require_admin_permission("admin.users"))],
+)
 async def user_presence(request: Request) -> UserPresenceStatsOut:
     """List users with online/offline status based on session data."""
     try:
@@ -149,7 +152,11 @@ async def user_presence(request: Request) -> UserPresenceStatsOut:
 # ── Queue Status ──────────────────────────────────────────────────────────
 
 
-@router.get("/queue", response_model=QueueStatusOut)
+@router.get(
+    "/queue",
+    response_model=QueueStatusOut,
+    dependencies=[Depends(require_admin_permission("admin.system", "admin.monitoring"))],
+)
 async def queue_status() -> QueueStatusOut:
     """Detailed queue status with recent items from daily_download_queue."""
     try:
@@ -204,7 +211,11 @@ async def queue_status() -> QueueStatusOut:
 # ── Admin Control Room ────────────────────────────────────────────────────
 
 
-@router.get("/admin-room/permissions", response_model=list[AdminPermissionItemOut])
+@router.get(
+    "/admin-room/permissions",
+    response_model=list[AdminPermissionItemOut],
+    dependencies=[Depends(require_admin_permission("role.manage", "admin.users"))],
+)
 async def list_admin_permissions() -> list[AdminPermissionItemOut]:
     """List all users with their roles and permissions."""
     try:
@@ -265,7 +276,10 @@ async def list_admin_permissions() -> list[AdminPermissionItemOut]:
         return []
 
 
-@router.post("/admin-room/assign")
+@router.post(
+    "/admin-room/assign",
+    dependencies=[Depends(require_admin_permission("role.manage"))],
+)
 async def assign_role(
     payload: AdminPermissionUpdateIn,
     request: Request,
@@ -314,7 +328,10 @@ async def assign_role(
         return {"message": f"Role assignment unavailable: {exc}", "success": False}
 
 
-@router.post("/admin-room/revoke")
+@router.post(
+    "/admin-room/revoke",
+    dependencies=[Depends(require_admin_permission("role.manage"))],
+)
 async def revoke_role(
     payload: AdminPermissionRevokeIn,
     request: Request,
@@ -361,7 +378,11 @@ async def revoke_role(
         return {"message": f"Role revocation unavailable: {exc}", "success": False}
 
 
-@router.get("/admin-room/audit", response_model=AdminChangeLogOut)
+@router.get(
+    "/admin-room/audit",
+    response_model=AdminChangeLogOut,
+    dependencies=[Depends(require_admin_permission("admin.audit"))],
+)
 async def admin_change_log(request: Request) -> AdminChangeLogOut:
     """Return admin change log from Redis."""
     redis = getattr(request.app.state, "redis", None)

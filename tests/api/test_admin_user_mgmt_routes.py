@@ -17,7 +17,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from presentation.api.auth import require_admin_any
+from presentation.api.auth import override_admin_permissions, require_admin_any
 from presentation.api.dependencies import (
     get_assign_role_use_case,
     get_revoke_role_use_case,
@@ -45,6 +45,7 @@ def client() -> TestClient:
     app = FastAPI()
     app.include_router(router)
     app.dependency_overrides[require_admin_any] = lambda: None
+    override_admin_permissions(app, lambda: None)
     return TestClient(app)
 
 

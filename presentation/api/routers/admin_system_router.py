@@ -22,7 +22,6 @@ import logging
 from fastapi import APIRouter, Depends
 
 from presentation.api.admin_rate_limiter import check_admin_rate_limit
-from presentation.api.auth import require_admin_permission
 from presentation.api.routers.admin_backup_routes import router as backup_router
 from presentation.api.routers.admin_metrics_routes import router as metrics_router
 from presentation.api.routers.admin_user_mgmt_routes import router as user_mgmt_router
@@ -32,10 +31,7 @@ logger = logging.getLogger("bayan.api.admin_system")
 router = APIRouter(
     prefix="/admin/system",
     tags=["admin-system"],
-    dependencies=[
-        Depends(require_admin_permission("admin.system", "admin.monitoring", "admin.maintenance", "admin.backup", "admin.users")),
-        Depends(check_admin_rate_limit),
-    ],
+    dependencies=[Depends(check_admin_rate_limit)],
 )
 
 # Include all sub-routers

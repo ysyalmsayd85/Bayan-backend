@@ -21,7 +21,6 @@ from domain.services.filename_parser import ParsedFilename, parse_filename
 from shared.constants import DEFAULT_TENANT_ID
 from shared.ids import BookId, TenantId
 from shared.result import Err, Ok, Result
-from shared.tenant_context import TenantContext
 from shared.time_utils import utc_now
 
 logger = logging.getLogger(__name__)
